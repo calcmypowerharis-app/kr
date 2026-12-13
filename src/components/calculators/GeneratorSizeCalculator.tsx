@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   ArrowRight,
   Flame,
-  Compass,
   ShoppingBag,
   ExternalLink,
   Copy,
@@ -37,6 +36,7 @@ import {
   formatGeneratorSummaryForClipboard,
   DEFAULT_APPLIANCES,
   GENERATOR_PRESETS,
+  GENERATOR_SIZE_FAQS,
   APPLIANCE_CATEGORIES,
   SelectedAppliance,
   ApplianceCategory,
@@ -334,9 +334,9 @@ export const GeneratorSizeCalculator: React.FC = () => {
       <div className="rounded-xl border border-amber-300 bg-amber-50/80 p-4 text-xs md:text-sm text-amber-900 flex items-start gap-3 shadow-xs">
         <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="font-bold text-amber-950">Important Planning Model Limitation:</p>
+          <p className="font-bold text-amber-950">Model limit</p>
           <p className="leading-relaxed">
-            This practical planning model assumes that only one significant motor-driven load starts at a time. If multiple large motors can start simultaneously, generator sizing may require a more detailed manufacturer or engineering analysis.
+            This model assumes only one large motor starts at a time. If several can start together, get a manufacturer or engineering analysis.
           </p>
         </div>
       </div>
@@ -349,7 +349,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
               Quick Scenario Presets
             </p>
             <p className="text-xs text-slate-600 mt-0.5">
-              Select an example outage scenario or build your load list from scratch.
+              Start from an example outage or build your own list.
             </p>
           </div>
           <button
@@ -398,7 +398,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
           <div className="text-[11px] text-blue-800 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <span>
-              <strong>Example Scenario (Editable):</strong> Pre-loaded with common essential home circuits. Adjust quantities below or add custom loads.
+              <strong>Example scenario:</strong> common essential circuits. Edit quantities or add loads below.
             </span>
           </div>
         )}
@@ -408,7 +408,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
               <span>
-                <strong>Loaded Storm Scenario:</strong> Winter Storm Essentials (5.1 kW Outage Scenario). Edit wattages or quantities below to model your home.
+                <strong>Loaded:</strong> Winter Storm Essentials (5.1 kW). Edit the values below to match your home.
               </span>
             </div>
             <button
@@ -426,7 +426,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
               <span>
-                <strong>Loaded Refrigerator Scenario:</strong> Kitchen Refrigerator Outage Plan (from Sizing Guide). Edit wattages or quantities below to model your home.
+                <strong>Loaded:</strong> Kitchen Refrigerator Outage Plan. Edit the values below to match your home.
               </span>
             </div>
             <button
@@ -447,7 +447,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             Selected Appliances &amp; Equipment ({selectedAppliances.length})
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Default wattages are typical estimates. Check equipment nameplates and edit values as needed.
+            Default wattages are typical estimates. Check nameplates and edit as needed.
           </p>
         </div>
 
@@ -456,7 +456,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             <Zap className="w-8 h-8 text-slate-400 mx-auto" />
             <p className="text-sm font-semibold text-slate-700">No appliances selected</p>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Select appliances from the library below or choose a preset scenario to compute your generator size.
+              Add appliances from the library below or choose a preset.
             </p>
           </div>
         ) : (
@@ -840,7 +840,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             Add Custom Equipment / Unlisted Appliance
           </h2>
           <p className="text-xs text-slate-500">
-            Enter specific nameplate wattages for appliances not listed in the library. We do not apply arbitrary multipliers.
+            Enter nameplate wattages for anything not in the library.
           </p>
         </div>
 
@@ -930,7 +930,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         <div className="flex items-center gap-2">
           <Info className="w-4 h-4 text-blue-400" />
           <h2 className="text-sm md:text-base font-bold">
-            How We Calculated Your Generator Size
+            How the Result Is Built
           </h2>
         </div>
 
@@ -941,7 +941,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
               {calculation.totalRunningWatts.toLocaleString()} W
             </p>
             <p className="text-[10px] text-slate-400">
-              Sum of all operational running watts.
+              Sum of running watts.
             </p>
           </div>
 
@@ -978,14 +978,11 @@ export const GeneratorSizeCalculator: React.FC = () => {
               W
             </p>
             <p className="text-[10px] text-blue-200">
-              Peak demand × 1.25 headroom factor.
+              Peak demand × 1.25.
             </p>
           </div>
         </div>
 
-        <p className="text-[11px] text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
-          <strong>Engineering Notice:</strong> Sizing with the 25% planning headroom factor prevents operating your generator at 100% continuous output, ensuring reserve capacity for engine wear, altitude derating, and voltage stability during motor inrush events.
-        </p>
       </div>
     </div>
   );
@@ -1013,8 +1010,8 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </div>
 
         <div className="text-xs text-blue-100/90 leading-relaxed pt-2 border-t border-blue-500/40">
-          Sized to support a <strong>{calculation.totalRunningWatts.toLocaleString()}W</strong> running load and absorb a{" "}
-          <strong>{calculation.largestAdditionalStartingWatts.toLocaleString()}W</strong> motor surge with 25% planning headroom.
+          Covers a <strong>{calculation.totalRunningWatts.toLocaleString()}W</strong> running load plus a{" "}
+          <strong>{calculation.largestAdditionalStartingWatts.toLocaleString()}W</strong> motor surge, with 25% headroom.
         </div>
 
         {/* Dynamic Matched Hardware Bar */}
@@ -1082,7 +1079,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </div>
 
         <p className="text-xs text-slate-600 leading-relaxed">
-          Copy this summary to share your calculated load with an electrician or contractor for equipment selection and transfer switch planning.
+          Copy your load summary to share with an electrician or contractor.
         </p>
 
         <button
@@ -1116,7 +1113,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </button>
 
         <p className="text-[11px] text-slate-400 leading-normal text-center">
-          Includes continuous load, surge drivers, voltage notes, and safety disclaimers.
+          Includes running load, surge driver, and safety notes.
         </p>
       </div>
 
@@ -1130,22 +1127,17 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </div>
 
         <div className="space-y-2 leading-relaxed">
-          <p>
-            When shopping for portable or standby generators, compare your calculated figures against manufacturer nameplates:
-          </p>
+          <p>Compare these figures with the generator nameplate:</p>
           <ul className="space-y-1.5 list-disc list-inside text-emerald-900 font-medium">
             <li>
-              <strong>Rated (Running) Watts:</strong> Must meet or exceed{" "}
-              <strong>{Math.round(calculation.planningCapacityWatts).toLocaleString()} W</strong> to operate continuously within safe engine duty limits.
+              <strong>Rated (running) watts:</strong> at least{" "}
+              <strong>{Math.round(calculation.planningCapacityWatts).toLocaleString()} W</strong>.
             </li>
             <li>
-              <strong>Surge (Starting) Watts:</strong> Must meet or exceed{" "}
-              <strong>{calculation.peakStartingDemand.toLocaleString()} W</strong> to start your largest motor without stalling the alternator.
+              <strong>Surge (starting) watts:</strong> at least{" "}
+              <strong>{calculation.peakStartingDemand.toLocaleString()} W</strong>.
             </li>
           </ul>
-          <p className="text-[11px] text-emerald-800 pt-1">
-            Always verify actual equipment specifications before purchasing or renting.
-          </p>
         </div>
       </div>
     </div>
@@ -1154,7 +1146,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
   return (
     <CalculatorShell
       title="Generator Size Calculator"
-      description="Calculate what size generator you need for home emergency backup, RV camping, or jobsite tools. Accounts for continuous running load, motor startup surges, and planning headroom."
+      description="Add your appliances to find the generator size you need for home backup, RV, or jobsite use. Covers running load, motor startup surge, and headroom."
       badge="Electrical Sizing Tool"
       category="Generator Sizing"
       calculatorSlug="generator-size-calculator"
@@ -1171,19 +1163,19 @@ export const GeneratorSizeCalculator: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <Info className="w-4 h-4 text-blue-600 shrink-0" />
             <p>
-              Need help understanding running watts, starting surge, and sizing? Read our{" "}
+              Deciding between portable and standby? Read the{" "}
               <Link
                 href="/what-size-generator-do-i-need-for-my-house"
                 className="font-bold text-blue-700 hover:text-blue-900 underline"
               >
-                House Generator Guide
+                whole-house generator guide
               </Link>
-              {" "}or our dedicated{" "}
+              {" "}or the{" "}
               <Link
                 href="/what-size-generator-to-run-a-refrigerator"
                 className="font-bold text-blue-700 hover:text-blue-900 underline"
               >
-                Refrigerator Sizing Guide
+                refrigerator sizing guide
               </Link>
               .
             </p>
@@ -1201,216 +1193,105 @@ export const GeneratorSizeCalculator: React.FC = () => {
 
         {/* Formula Section */}
         <FormulaSection
-          title="The Four-Step Generator Sizing Methodology"
+          title="Generator Sizing Formula"
           formulaDisplay="W_planning = (W_running + ΔW_max) × 1.25"
-          description="Generator planning capacity is calculated as total continuous running wattage plus the single largest motor startup surge delta, multiplied by the 25% CalcMyPower planning headroom factor."
+          description="Add all running watts, add the single largest motor surge, then multiply by 1.25."
           variables={[
             {
               symbol: "W_running",
               name: "Total Running Watts",
               unit: "Watts (W)",
               description:
-                "Sum of continuous active power across all operational equipment (Σ Q_i × W_{r,i}).",
+                "Sum of running watts for all loads (quantity × running watts).",
             },
             {
               symbol: "ΔW_max",
               name: "Largest Additional Starting Watts",
               unit: "Watts (W)",
               description:
-                "The maximum surge delta among active loads: max(Starting Watts - Running Watts).",
+                "Largest single surge: max(starting watts minus running watts).",
             },
             {
               symbol: "W_peak",
               name: "Peak Starting Demand",
               unit: "Watts (W)",
               description:
-                "The momentary electrical surge demand when the single largest motor cycles on: W_running + ΔW_max.",
+                "Demand at the moment the largest motor starts: W_running + ΔW_max.",
             },
             {
               symbol: "1.25",
-              name: "CalcMyPower Planning Headroom Factor",
+              name: "Planning Headroom",
               unit: "Multiplier",
               description:
-                "A 25% safety margin ensuring the generator operates within ~80% of its rated capacity for engine protection.",
+                "Keeps the generator near 80% of its rating, which manufacturers recommend for engine life, altitude loss, and voltage stability. This is an equipment guideline, not an NEC rule.",
             },
           ]}
         />
 
         {/* Worked Example */}
         <WorkedExampleSection
-          title="Worked Example: Mixed Residential Power Outage"
-          scenario="A homeowner needs emergency backup power during a winter storm for a modern refrigerator (180W running / 1,200W starting), a 1/2 HP gas furnace blower (800W running / 2,300W starting), a 1/3 HP sump pump (800W running / 1,800W starting), Wi-Fi router (25W), and 4 rooms of LED lighting (160W)."
+          title="Worked Example: Winter Storm Outage"
+          scenario="Loads: refrigerator (180W running, 1,200W starting), 1/2 HP furnace blower (800W, 2,300W), 1/3 HP sump pump (800W, 1,800W), Wi-Fi router (25W), and LED lighting (160W)."
           steps={[
             {
               stepNumber: 1,
-              title: "Sum Total Continuous Running Watts",
+              title: "Add the running watts",
               calculation: "W_running = 180 + 800 + 800 + 25 + 160 = 1,965 Watts",
-              explanation:
-                "Continuous load represents the steady-state electrical power needed to keep all active appliances operating simultaneously.",
+              explanation: "Everything runs at once, so all running watts count.",
             },
             {
               stepNumber: 2,
-              title: "Determine the Largest Single Motor Surge Delta",
+              title: "Find the largest single surge",
               calculation:
-                "Fridge delta = 1,200 - 180 = 1,020W; Sump delta = 1,800 - 800 = 1,000W; Furnace Blower delta = 2,300 - 800 = 1,500W. Max delta = 1,500 Watts (Furnace Blower).",
+                "Fridge: 1,020W. Sump pump: 1,000W. Furnace blower: 1,500W. Largest = 1,500 W (furnace blower).",
               explanation:
-                "Under standard asynchronous operation, only one significant motor draws inrush current at any given instant. Sizing for all surges simultaneously would severely oversize the generator.",
+                "Motors rarely start at the same instant, so only the largest surge is added.",
             },
             {
               stepNumber: 3,
-              title: "Compute Peak Starting Demand",
+              title: "Peak starting demand",
               calculation: "W_peak = 1,965 W + 1,500 W = 3,465 Watts",
-              explanation:
-                "This momentary peak represents the maximum electrical inrush event the generator alternator must support.",
+              explanation: "This is what the generator must supply when the furnace blower starts.",
             },
             {
               stepNumber: 4,
-              title: "Apply the CalcMyPower Planning Headroom Factor",
-              calculation: "W_planning = 3,465 W × 1.25 = 4,331.25 Watts (rounded to 4,331 W)",
-              explanation:
-                "The 25% planning margin ensures the generator does not operate at 100% capacity, providing fuel economy, engine protection, and transient reserve.",
+              title: "Apply 1.25 headroom",
+              calculation: "W_planning = 3,465 W × 1.25 = 4,331 Watts",
+              explanation: "This is the running-watt rating to shop for.",
             },
           ]}
-          conclusion="Based on this 1,965W continuous load and 3,465W peak demand, a generator with at least 3,500W rated running watts and 4,350W starting (surge) watts provides comfortable, safe emergency backup capacity to cover the 1,965W continuous load and 4,331W planning requirement."
+          conclusion="A generator with at least 4,331 running watts and a surge rating above 3,465 watts covers this load. A 4,500W to 5,000W unit is a common fit."
         />
 
-        {/* Generator Technology Educational Comparison */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-              <Compass className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold text-slate-900">
-                Comparing Generator Technologies
-              </h2>
-              <p className="text-xs md:text-sm text-slate-500">
-                Compare portable inverter, open-frame, dual-fuel, and standby generators by power quality (THD), noise level, portability, and fuel storage.
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs md:text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
-                  <th className="py-2.5 px-3">Technology</th>
-                  <th className="py-2.5 px-3">Power Quality (THD)</th>
-                  <th className="py-2.5 px-3">Noise Level</th>
-                  <th className="py-2.5 px-3">Portability</th>
-                  <th className="py-2.5 px-3">Fuel Flexibility</th>
-                  <th className="py-2.5 px-3">Typical Application</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 px-3 font-bold text-slate-900">
-                    Portable Inverter
-                  </td>
-                  <td className="py-3 px-3 text-emerald-700 font-semibold">
-                    Clean (&lt;3% THD)
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">Quiet (50 to 65 dBA)</td>
-                  <td className="py-3 px-3 text-slate-600">High (40 to 120 lbs)</td>
-                  <td className="py-3 px-3 text-slate-600">Gasoline / Dual-Fuel</td>
-                  <td className="py-3 px-3 text-slate-600">
-                    Electronics, camping, RVs, essential home circuits
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 px-3 font-bold text-slate-900">
-                    Conventional Open-Frame
-                  </td>
-                  <td className="py-3 px-3 text-amber-700 font-semibold">
-                    Distorted (10% to 25% THD)
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">Loud (68 to 80+ dBA)</td>
-                  <td className="py-3 px-3 text-slate-600">Moderate (Wheeled)</td>
-                  <td className="py-3 px-3 text-slate-600">Gasoline</td>
-                  <td className="py-3 px-3 text-slate-600">
-                    Jobsite power tools, compressors, sump pumps
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 px-3 font-bold text-slate-900">
-                    Dual-Fuel / Tri-Fuel
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">Varies by alternator</td>
-                  <td className="py-3 px-3 text-slate-600">Moderate to loud</td>
-                  <td className="py-3 px-3 text-slate-600">Moderate to heavy</td>
-                  <td className="py-3 px-3 text-blue-700 font-semibold">
-                    Gas, Propane (LPG), Natural Gas
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">
-                    Storm prep; propane stores indefinitely without carburetor clogging
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 px-3 font-bold text-slate-900">
-                    Home Standby (Stationary)
-                  </td>
-                  <td className="py-3 px-3 text-emerald-700 font-semibold">
-                    Utility grade (&lt;5% THD)
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">Baffled (60 to 70 dBA)</td>
-                  <td className="py-3 px-3 text-slate-600">Permanent outdoor pad</td>
-                  <td className="py-3 px-3 text-blue-700 font-semibold">
-                    Piped Natural Gas / LP
-                  </td>
-                  <td className="py-3 px-3 text-slate-600">
-                    Whole-house automatic backup via Automatic Transfer Switch
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Safety & Hazard Section */}
-        <section className="bg-rose-50/70 border border-rose-200 rounded-2xl p-6 md:p-8 space-y-6">
+        {/* Safety Section */}
+        <section className="bg-rose-50/70 border border-rose-200 rounded-2xl p-6 md:p-8 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-rose-100 text-rose-700 rounded-lg">
               <ShieldAlert className="w-6 h-6" />
             </div>
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold text-rose-950">
-                Critical Generator Safety &amp; Installation Rules
-              </h2>
-              <p className="text-xs md:text-sm text-rose-800">
-                Portable generators produce lethal carbon monoxide gas and severe electrical hazards if misused.
-              </p>
-            </div>
+            <h2 className="text-xl md:text-2xl font-bold text-rose-950">
+              Generator Safety Basics
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm text-rose-900">
-            {/* CO Hazard */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-rose-900">
             <div className="bg-white/80 p-5 rounded-xl border border-rose-200/80 space-y-2">
               <h3 className="font-bold text-rose-950 text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600" />
-                Carbon Monoxide (CO) Poisoning (CDC &amp; CPSC)
+                Carbon monoxide (CDC and CPSC)
               </h3>
               <p className="leading-relaxed">
-                <strong>NEVER</strong> operate a generator indoors, in a garage, in a basement, shed, or crawlspace, even if doors and windows are left open.
-              </p>
-              <p className="leading-relaxed">
-                Operate generators <strong>outdoors only, at least 20 feet away</strong> from all windows, doors, and fresh air intake vents, with the engine exhaust directed away from living spaces per current CDC and CPSC guidelines. Install working battery-powered CO alarms inside your home.
+                Run a generator outdoors only, at least 20 feet from windows, doors, and vents, with the exhaust pointed away. Never run one in a garage, basement, or shed, even with the doors open. Keep battery-powered CO alarms inside.
               </p>
             </div>
 
-            {/* Backfeeding Hazard */}
             <div className="bg-white/80 p-5 rounded-xl border border-rose-200/80 space-y-2">
               <h3 className="font-bold text-rose-950 text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600" />
-                Anti-Backfeeding &amp; Transfer Equipment
+                Backfeeding and transfer equipment
               </h3>
               <p className="leading-relaxed">
-                <strong>NEVER</strong> connect a generator directly to a wall outlet or dryer plug. This illegal practice (&quot;backfeeding&quot;) energizes outdoor power lines, creating lethal electrocution hazards for utility lineworkers.
-              </p>
-              <p className="leading-relaxed">
-                Use properly installed transfer equipment or an approved interlock arrangement where applicable to prevent unintended interconnection with utility power. Follow applicable NEC and local code requirements and use qualified electrical professionals for installation.
+                Never plug a generator into a wall outlet or dryer receptacle. It energizes utility lines and endangers lineworkers. Connect to house wiring only through a transfer switch or interlock installed by a licensed electrician (NEC Article 702).
               </p>
             </div>
           </div>
@@ -1418,117 +1299,87 @@ export const GeneratorSizeCalculator: React.FC = () => {
 
         {/* Assumptions Section */}
         <AssumptionsSection
-          title="Calculation Assumptions & Engineering Planning Model"
+          title="Assumptions"
           impactHeader="Effect on Generator Sizing"
-          description="Transparent electrical assumptions used in this generator sizing calculator:"
+          description="Defaults used in this calculator:"
           assumptions={[
             {
-              parameter: "Motor Startup Sequencing",
-              defaultVal: "Single Largest Surge",
-              realisticRange: "1 to 2 motors simultaneously",
+              parameter: "Motor start sequencing",
+              defaultVal: "Single largest surge",
+              realisticRange: "1 to 2 motors at once",
               impact:
-                "Assumes only one major motor starts at any instant; simultaneous starts require larger commercial sizing.",
+                "Simultaneous large motor starts need a bigger generator.",
             },
             {
-              parameter: "CalcMyPower Planning Headroom",
+              parameter: "Planning headroom",
               defaultVal: "25% (1.25×)",
               realisticRange: "10% to 30%",
               impact:
-                "Maintains engine operation near 80% rated continuous duty for thermal reserve and longevity.",
+                "A lower factor saves cost but leaves less reserve at altitude or in heat.",
             },
             {
-              parameter: "Apparent Power Factor (PF)",
-              defaultVal: "0.80 Lagging",
-              realisticRange: "0.80 (Standby) to 1.0 (Inverter)",
+              parameter: "Power factor (kVA estimate)",
+              defaultVal: "0.80",
+              realisticRange: "0.80 to 1.0",
               impact:
-                "Used for kVA apparent power estimates on standby and prime commercial generator sets.",
+                "Only changes the kVA figure, not the watt result.",
             },
             {
-              parameter: "Appliance Wattage Defaults",
-              defaultVal: "DOE / Energy Star Benchmarks",
-              realisticRange: "Varies by manufacturer",
+              parameter: "Appliance wattage",
+              defaultVal: "Typical estimates",
+              realisticRange: "Varies by model",
               impact:
-                "Serves as editable planning estimates; nameplate ratings should always be confirmed.",
+                "Edit values to match nameplates for a closer result.",
             },
           ]}
         />
 
         {/* Disclaimer Section */}
         <DisclaimerSection
-          title="Generator Sizing & Safety Disclaimer"
+          title="Disclaimer"
           points={[
-            "The generator capacity figures provided by this calculator are planning estimates for consumer guidance only.",
-            "Electrical loads, motor inrush characteristics (Locked Rotor Amps), altitude deratings, and local electrical codes vary. Sizing estimates do not substitute for professional engineering analysis, manufacturer-specific sizing software, or licensed electrical contractor assessment.",
-            "Always install equipment in compliance with applicable National Electrical Code (NEC) articles and local building codes.",
-            "Never operate portable generators indoors, in garages, or near open windows due to lethal carbon monoxide hazards.",
+            "Results are planning estimates for consumer guidance, not engineering analysis. Motor inrush, altitude derating, and local code all affect real sizing.",
+            "Have a licensed electrician or engineer confirm any physical installation, and follow the National Electrical Code (NEC) and local building codes.",
           ]}
         />
 
         {/* FAQ Section */}
-        <FaqSection
-          faqs={[
-            {
-              question: "What size generator do I need to run a refrigerator and a freezer?",
-              answer:
-                "A modern Energy Star refrigerator runs on approximately 180 Watts but requires 1,200 Watts during compressor startup. A separate freezer requires about 180 to 400 Watts running and 1,200 to 1,600 Watts starting. Total continuous running load is about 360 to 580 Watts, with the largest single startup surge contributing roughly 1,200 Watts above running draw, yielding a peak demand of about 1,560 Watts. Under the CalcMyPower planning model with a 25% headroom factor, a 2,000 to 2,500 Watt inverter generator provides reliable operation.",
-            },
-            {
-              question: "Can a 5,000-Watt generator run a whole house?",
-              answer:
-                "A 5,000W generator can easily power essential household circuits (refrigerator, sump pump, gas furnace blower, lights, Wi-Fi, television, and microwave) with planning capacity to spare. However, it cannot run large 240V central air conditioning compressors (3 to 5 tons) or electric water heaters simultaneously, which require large standby generators (14kW to 22kW).",
-            },
-            {
-              question: "What is the difference between starting watts and running watts?",
-              answer:
-                "Running watts (rated watts) is the continuous power an appliance consumes while operating normally. Starting watts (surge watts) is the temporary extra power (up to 3 times running watts) needed for 1 to 3 seconds by motor-driven equipment (refrigerators, pumps, air conditioners) to overcome mechanical inertia during startup.",
-            },
-            {
-              question: "How do I connect a generator to my house safely without backfeeding?",
-              answer:
-                "Use properly installed transfer equipment or an approved interlock arrangement where applicable to prevent unintended interconnection with utility power. Follow applicable NEC and local code requirements and use qualified electrical professionals for installation. Never attempt to 'backfeed' a generator through an ordinary wall outlet or dryer plug, which creates deadly electrocution hazards for utility lineworkers and can cause an electrical fire when utility power returns.",
-            },
-            {
-              question: "What size generator is needed for a 30-amp RV?",
-              answer:
-                "A 30-amp RV service operates at 120 Volts, representing a maximum electrical capacity of 3,600 Watts (30A × 120V). Sizing a generator with 3,500W to 4,500W starting surge and at least 3,000W continuous capacity allows you to start and run a 13,500 or 15,000 BTU rooftop air conditioner while running the internal RV converter charger and residential electronics.",
-            },
-          ]}
-        />
+        <FaqSection faqs={GENERATOR_SIZE_FAQS} />
 
         {/* Related Calculators */}
         <RelatedCalculators
           calculators={[
             {
               title: "Generator Fuel Consumption Calculator",
-              description: "Calculate how much gas, propane, or diesel your generator will consume per hour and per day.",
+              description: "Estimate fuel use per hour and per day.",
               href: "/generator-fuel-consumption-calculator",
               category: "Fuel & Runtime",
             },
             {
               title: "What Size Generator Do I Need for My House?",
               description:
-                "Step-by-step residential outage sizing guide for furnaces, sump pumps, well pumps, and central air conditioners.",
+                "Portable vs. standby, transfer switches, and typical house load tiers.",
               href: "/what-size-generator-do-i-need-for-my-house",
               category: "Sizing Guide",
             },
             {
               title: "Refrigerator Generator Sizing Guide",
               description:
-                "Size a generator for refrigerators and freezers using running watts and compressor startup surge ratings.",
+                "Running watts and startup surge for refrigerators and freezers.",
               href: "/what-size-generator-to-run-a-refrigerator",
               category: "Sizing Guide",
             },
             {
               title: "UPS Battery Backup Run-Time Hours Calculator",
               description:
-                "Estimate how long an uninterruptible power supply or battery bank will sustain electronics, Wi-Fi, or computers during an outage.",
+                "Estimate battery runtime for a router, computer, or CPAP.",
               href: "/ups-battery-backup-calculator",
               category: "Battery Backup",
             },
             {
               title: "Watts to Amps Electrical Calculator",
               description:
-                "Convert appliance nameplate Watts to Amperes across DC, 120V/240V single-phase, and balanced three-phase AC circuits.",
+                "Convert watts to amps for 120V and 240V circuits.",
               href: "/watts-to-amps-calculator",
               category: "Electrical Sizing",
             },

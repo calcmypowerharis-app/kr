@@ -847,3 +847,31 @@ export function calculateGeneratorSize(
     isValid,
   };
 }
+
+export const GENERATOR_SIZE_FAQS = [
+  {
+    question: "What size generator do I need to run a refrigerator and a freezer?",
+    answer:
+      "A refrigerator runs near 180 W and a freezer 180 to 400 W, with a compressor start surge around 1,200 W above running draw. That gives about 1,560 to 1,780 W of peak demand. With 25% headroom, a 2,000 to 2,500 W inverter generator is a typical fit.",
+  },
+  {
+    question: "Can a 5,000-watt generator run a whole house?",
+    answer:
+      "It can run essential circuits such as the refrigerator, sump pump, furnace blower, lights, Wi-Fi, and a microwave. It cannot also carry a 3 to 5 ton central air conditioner or an electric water heater. Those loads usually need a 14 kW to 22 kW standby unit.",
+  },
+  {
+    question: "What is the difference between starting watts and running watts?",
+    answer:
+      "Running watts are the continuous power an appliance draws in normal operation. Starting watts are the brief surge, often two to three times running watts for 1 to 3 seconds, that motors need to get moving.",
+  },
+  {
+    question: "How do I connect a generator to my house safely without backfeeding?",
+    answer:
+      "Use a transfer switch or an approved interlock installed by a licensed electrician, following NEC Article 702 and local code. Never feed a generator through a wall outlet or dryer plug. It energizes utility lines and can kill lineworkers or start a fire when power returns.",
+  },
+  {
+    question: "What size generator is needed for a 30-amp RV?",
+    answer:
+      "A 30-amp RV service is 120 V, so the maximum is 3,600 W (30 A × 120 V). A generator with at least 3,000 W running and 3,500 to 4,500 W surge can start a 13,500 or 15,000 BTU rooftop air conditioner while the converter and electronics run.",
+  },
+];
