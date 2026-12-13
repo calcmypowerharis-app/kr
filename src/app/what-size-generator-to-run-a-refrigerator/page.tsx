@@ -85,7 +85,7 @@ const FAQ_DATA = [
   {
     question: "Will a 2,000-watt generator run a refrigerator?",
     answer:
-      "Yes. A 2,000-watt inverter generator easily provides the 1,000 to 1,200 surge watts needed to start the compressor. Avoid running high-draw heating appliances like microwaves or coffee makers simultaneously to prevent tripping the breaker.",
+      "Yes. A 2,000-watt inverter generator covers the roughly 1,200-watt startup surge of a typical fridge compressor. Avoid running high-draw heating appliances like microwaves or coffee makers simultaneously to prevent tripping the breaker.",
   },
   {
     question: "How many watts does a standard refrigerator use?",
