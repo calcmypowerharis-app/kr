@@ -4,7 +4,12 @@ import {
   getHardwareClusterForSlug,
 } from "@/lib/monetization/hardware-catalog";
 import { getMatchRecommendation, getControllerMatch } from "@/components/monetization/ResultHardwareMatchBar";
-import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
+import {
+  getAmazonSearchUrl,
+  AMAZON_LINK_REL,
+  isHighIntentAffiliateSlug,
+  getAffiliateClusterForSlug,
+} from "@/config/affiliate";
 
 describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
   it("provides complete 3-tier clusters for all supported domains", () => {
@@ -23,7 +28,7 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
         expect(item.brand).toBeTruthy();
         expect(item.badge).toBeTruthy();
         expect(["amber", "blue", "emerald"]).toContain(item.ribbonColor);
-        expect(item.priceTier).toContain("Typical Range:");
+        expect("priceTier" in item).toBe(false);
         expect("rating" in item).toBe(false);
         expect(item.specs.length).toBe(3);
         expect(item.description).toBeTruthy();
@@ -35,6 +40,12 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
         expect(item.title).not.toContain("\u2013");
         expect(item.description).not.toContain("\u2014");
         expect(item.description).not.toContain("\u2013");
+
+        const url = getAmazonSearchUrl(item.searchQuery);
+        expect(url).toContain("tag=");
+        expect(AMAZON_LINK_REL).toContain("sponsored");
+        expect(AMAZON_LINK_REL).toContain("nofollow");
+        expect(AMAZON_LINK_REL).toContain("noopener");
       });
     }
   });
@@ -86,9 +97,40 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
 
       const large = getMatchRecommendation("generator-size-calculator", 8000);
       expect(large.label).toContain("7,500W-9,500W Home Backup");
+      expect(large.label).not.toContain("2,200W");
 
       const standby = getMatchRecommendation("generator-size-calculator", 14000);
       expect(standby.label).toContain("12kW-24kW Whole-House Standby");
+      expect(standby.label).not.toContain("2,200W");
+    });
+
+    it("gates affiliate boxes to the 8 high-intent calculators only", () => {
+      const highIntent = [
+        "generator-size-calculator",
+        "generator-fuel-consumption-calculator",
+        "battery-capacity-calculator",
+        "ups-battery-backup-calculator",
+        "inverter-size-calculator",
+        "solar-battery-calculator",
+        "solar-system-size-calculator",
+        "solar-charge-controller-calculator",
+      ];
+      const excluded = [
+        "watts-to-amps-calculator",
+        "amps-to-watts-calculator",
+        "three-phase-power-calculator",
+        "voltage-drop-calculator",
+        "electricity-cost-calculator",
+        "electricity-use-calculator",
+        "solar-panel-tilt-calculator",
+      ];
+      for (const slug of highIntent) {
+        expect(isHighIntentAffiliateSlug(slug)).toBe(true);
+        expect(getAffiliateClusterForSlug(slug)).toBeTruthy();
+      }
+      for (const slug of excluded) {
+        expect(isHighIntentAffiliateSlug(slug)).toBe(false);
+      }
     });
 
     it("dynamically sizes battery bank hardware to calculated Ah tiers", () => {

@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   AMAZON_ASSOCIATE_TAG,
+  AMAZON_CLUSTER_TAGS,
+  getAffiliateTagForCluster,
   getAmazonSearchUrl,
   AMAZON_LINK_REL,
 } from "@/config/affiliate";
@@ -33,5 +35,15 @@ describe("Amazon Associates Affiliate Configuration", () => {
     expect(AMAZON_LINK_REL).toContain("nofollow");
     expect(AMAZON_LINK_REL).toContain("noopener");
     expect(AMAZON_LINK_REL).toContain("noreferrer");
+  });
+
+  it("falls back to default tag when per-cluster tag is empty", () => {
+    for (const cluster of ["generators", "batteries", "solar", "electrical"] as const) {
+      expect(AMAZON_CLUSTER_TAGS[cluster]).toBe("");
+      expect(getAffiliateTagForCluster(cluster)).toBe(AMAZON_ASSOCIATE_TAG);
+      expect(getAmazonSearchUrl("solar charge controller", cluster)).toContain(
+        `tag=${AMAZON_ASSOCIATE_TAG}`
+      );
+    }
   });
 });

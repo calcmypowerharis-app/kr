@@ -2,7 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
-import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
+import {
+  getAmazonSearchUrl,
+  getAffiliateClusterForSlug,
+  AMAZON_LINK_REL,
+  AMAZON_DISCLOSURE_TEXT,
+} from "@/config/affiliate";
 
 interface ResultHardwareMatchBarProps {
   calculatorSlug?: string;
@@ -213,31 +218,37 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
     : getMatchRecommendation(calculatorSlug, calculatedValue);
 
   if (!isMounted || !match) return null;
-  const searchUrl = getAmazonSearchUrl(match.searchQuery);
+  const searchUrl = getAmazonSearchUrl(
+    match.searchQuery,
+    getAffiliateClusterForSlug(calculatorSlug)
+  );
 
   return (
-    <div
-      className={`bg-slate-50 border-t border-slate-200 p-3.5 sm:p-4 rounded-b-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${className}`}
-    >
-      <div className="flex items-start sm:items-center gap-2.5">
-        <div>
-          <span className="text-xs font-semibold text-slate-600 block sm:inline mr-2">
-            Matched Hardware
-          </span>
-          <p className="text-sm text-slate-900 font-medium leading-snug">
-            {match.label}
-          </p>
+    <div className={`bg-slate-50 border-t border-slate-200 p-3.5 sm:p-4 rounded-b-lg space-y-2.5 ${className}`}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-2.5">
+          <div>
+            <span className="text-xs font-semibold text-slate-600 block sm:inline mr-2">
+              Matched Hardware
+            </span>
+            <p className="text-sm text-slate-900 font-medium leading-snug">
+              {match.label}
+            </p>
+          </div>
         </div>
+        <a
+          href={searchUrl}
+          target="_blank"
+          rel={AMAZON_LINK_REL}
+          className="inline-flex items-center justify-center gap-1.5 shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3.5 py-2 rounded-lg text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        >
+          <span>{match.buttonText}</span>
+          <ExternalLink className="w-3.5 h-3.5 " />
+        </a>
       </div>
-      <a
-        href={searchUrl}
-        target="_blank"
-        rel={AMAZON_LINK_REL}
-        className="inline-flex items-center justify-center gap-1.5 shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3.5 py-2 rounded-lg text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-      >
-        <span>{match.buttonText}</span>
-        <ExternalLink className="w-3.5 h-3.5 " />
-      </a>
+      <p className="text-xs text-slate-600">
+        {AMAZON_DISCLOSURE_TEXT}
+      </p>
     </div>
   );
 };

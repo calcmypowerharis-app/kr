@@ -1,6 +1,10 @@
 import React from "react";
 import { ExternalLink } from "lucide-react";
-import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
+import {
+  getAmazonSearchUrl,
+  AMAZON_LINK_REL,
+  AMAZON_DISCLOSURE_TEXT,
+} from "@/config/affiliate";
 
 export interface SidebarHardwareItem {
   title: string;
@@ -76,7 +80,7 @@ export const SidebarHardwareReference: React.FC<SidebarHardwareReferenceProps> =
       </div>
 
       <p className="text-xs text-slate-600 pt-1 border-t border-slate-200 text-center">
-        As an Amazon Associate, CalcMyPower earns from qualifying purchases.
+        {AMAZON_DISCLOSURE_TEXT}
       </p>
     </div>
   );

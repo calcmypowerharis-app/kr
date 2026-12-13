@@ -15,7 +15,6 @@ export interface HardwareProduct {
   brand: string;
   badge: string;
   ribbonColor: "amber" | "blue" | "emerald";
-  priceTier: string;
   specs: [string, string, string];
   description: string;
   searchQuery: string;
@@ -39,7 +38,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Westinghouse / Champion",
         badge: "COMMON CHOICE",
         ribbonColor: "amber",
-        priceTier: "Typical Range: $450 - $650",
         specs: [
           "< 3% THD Clean Sine Wave",
           "52 dB Ultra-Quiet Enclosure",
@@ -56,7 +54,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Westinghouse / DuroMax",
         badge: "HOME USE",
         ribbonColor: "blue",
-        priceTier: "Typical Range: $850 - $1,200",
         specs: [
           "120V/240V L14-30R / 14-50R Outlets",
           "Electric Push-Button Start",
@@ -73,7 +70,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Reliance Controls / Generac",
         badge: "RELATED GEAR",
         ribbonColor: "emerald",
-        priceTier: "Typical Range: $280 - $420",
         specs: [
           "NEC 702 Break-Before-Make",
           "Prevents Utility Backfeeding",
@@ -97,7 +93,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "LiTime / Renogy",
         badge: "COMMON CHOICE",
         ribbonColor: "amber",
-        priceTier: "Typical Range: $190 - $260",
         specs: [
           "Built-in 100A Smart BMS",
           "4,000+ Deep Cycles @ 100% DoD",
@@ -114,7 +109,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "CyberPower / APC",
         badge: "HOME USE",
         ribbonColor: "blue",
-        priceTier: "Typical Range: $180 - $240",
         specs: [
           "Pure Sine Wave Output",
           "Automatic Voltage Regulation (AVR)",
@@ -131,7 +125,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Victron Energy / Renogy",
         badge: "RELATED GEAR",
         ribbonColor: "emerald",
-        priceTier: "Typical Range: $220 - $350",
         specs: [
           "92% Peak Electrical Efficiency",
           "Surge Capacity Up to 4,000W",
@@ -155,7 +148,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "P3 International",
         badge: "COMMON CHOICE",
         ribbonColor: "amber",
-        priceTier: "Typical Range: $28 - $38",
         specs: [
           "Real-Time Watts & Cumulative kWh",
           "Calculates Dollar Operating Cost",
@@ -172,7 +164,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Emporia Energy",
         badge: "HOME USE",
         ribbonColor: "blue",
-        priceTier: "Typical Range: $140 - $180",
         specs: [
           "16 Dedicated Circuit CT Clamps",
           "Real-Time iOS/Android App",
@@ -189,7 +180,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "TP-Link Kasa / Tapo",
         badge: "RELATED GEAR",
         ribbonColor: "emerald",
-        priceTier: "Typical Range: $18 - $30 (2-Pack)",
         specs: [
           "Automated Energy Schedules",
           "Tracks Peak vs Off-Peak kWh",
@@ -213,7 +203,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Klein Tools",
         badge: "COMMON CHOICE",
         ribbonColor: "amber",
-        priceTier: "Typical Range: $75 - $95",
         specs: [
           "True-RMS AC & DC Current Clamp",
           "Measures Inrush Motor Surge",
@@ -230,7 +219,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Southwire / Iron Forge",
         badge: "HOME USE",
         ribbonColor: "blue",
-        priceTier: "Typical Range: $55 - $75",
         specs: [
           "Pure Annealed Copper Strands",
           "< 3% Voltage Drop Over 50ft",
@@ -247,7 +235,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Klein Tools",
         badge: "RELATED GEAR",
         ribbonColor: "emerald",
-        priceTier: "Typical Range: $15 - $35",
         specs: [
           "Detects 6 Common Wiring Faults",
           "One-Touch GFCI Trip Test",
@@ -271,7 +258,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Victron Energy / Renogy",
         badge: "COMMON CHOICE",
         ribbonColor: "amber",
-        priceTier: "Typical Range: $130 - $220",
         specs: [
           "Ultra-Fast MPPT Tracking",
           "Built-In Bluetooth Telemetry",
@@ -288,7 +274,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "Renogy / BougeRV",
         badge: "HOME USE",
         ribbonColor: "blue",
-        priceTier: "Typical Range: $180 - $360",
         specs: [
           "21.5% Cell Conversion Efficiency",
           "Corrosion-Resistant Aluminum Frame",
@@ -305,7 +290,6 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         brand: "BougeRV / Renogy",
         badge: "RELATED GEAR",
         ribbonColor: "emerald",
-        priceTier: "Typical Range: $35 - $60",
         specs: [
           "Tinned Copper Low Resistance",
           "Pre-Crimped IP67 MC4 Connectors",

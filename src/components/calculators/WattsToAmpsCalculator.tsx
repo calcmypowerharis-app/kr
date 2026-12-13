@@ -22,7 +22,6 @@ import { AssumptionsSection } from "@/components/calculators/AssumptionsSection"
 import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
-import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
 import { AlertCircle } from "lucide-react";
 
 // Common appliance wattages shown in the reference table, with a typical load for each.
@@ -284,12 +283,6 @@ export const WattsToAmpsCalculator: React.FC = () => {
               },
             ]}
             warnings={results.warnings}
-            hardwareMatchBar={
-              <ResultHardwareMatchBar
-                calculatorSlug="watts-to-amps-calculator"
-                calculatedValue={results.isValid ? results.currentAmps : 0}
-              />
-            }
           />
 
           {/* Sister tool and wire note */}

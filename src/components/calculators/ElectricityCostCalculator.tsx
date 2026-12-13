@@ -10,7 +10,6 @@ import {
 } from "@/lib/calculators/electricity-cost";
 import { InputField } from "@/components/ui/InputField";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
-import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
 import { FormulaSection } from "@/components/calculators/FormulaSection";
 import { WorkedExampleSection } from "@/components/calculators/WorkedExampleSection";
 import { AssumptionsSection } from "@/components/calculators/AssumptionsSection";
@@ -334,12 +333,17 @@ export const ElectricityCostCalculator: React.FC = () => {
           </span>
         </div>
 
-        {/* Dynamic Matched Hardware Bar */}
-        <ResultHardwareMatchBar
-          calculatorSlug="electricity-cost-calculator"
-          calculatedValue={results.totalEstimatedBill}
-          className="-mx-6 -mb-6 md:-mx-7 md:-mb-7 mt-4"
-        />
+        <p className="text-xs text-slate-600 pt-2 border-t border-slate-100">
+          Want to estimate individual appliance kWh or offset your bill with solar? Try the{" "}
+          <Link href="/electricity-use-calculator" className="font-semibold text-blue-700 hover:underline">
+            Electricity Use Calculator
+          </Link>{" "}
+          or{" "}
+          <Link href="/solar-system-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            Solar System Size Calculator
+          </Link>
+          .
+        </p>
       </div>
 
       {/* Visual Breakdown Stacked Bar */}

@@ -22,7 +22,6 @@ import { AssumptionsSection } from "@/components/calculators/AssumptionsSection"
 import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
-import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
 import { AlertCircle } from "lucide-react";
 
 // Common breaker and service ratings shown in the reference table (values come from the lib).
@@ -277,12 +276,6 @@ export const AmpsToWattsCalculator: React.FC = () => {
               },
             ]}
             warnings={results.warnings}
-            hardwareMatchBar={
-              <ResultHardwareMatchBar
-                calculatorSlug="amps-to-watts-calculator"
-                calculatedValue={typeof currentAmps === "number" ? currentAmps : Number(currentAmps) || 0}
-              />
-            }
           />
 
           {/* Sister tool */}

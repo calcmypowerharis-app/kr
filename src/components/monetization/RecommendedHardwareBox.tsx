@@ -2,7 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
-import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
+import {
+  getAmazonSearchUrl,
+  getAffiliateClusterForSlug,
+  AMAZON_LINK_REL,
+  AMAZON_DISCLOSURE_TEXT,
+} from "@/config/affiliate";
 import {
   getHardwareClusterForSlug,
 } from "@/lib/monetization/hardware-catalog";
@@ -23,6 +28,7 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
   }, []);
 
   const cluster = getHardwareClusterForSlug(calculatorSlug, { controllerType });
+  const affiliateCluster = getAffiliateClusterForSlug(calculatorSlug);
 
   if (!isMounted) return null;
 
@@ -48,7 +54,7 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
       {/* Wirecutter / Buyer's Guide Product Cards */}
       <div className={`grid grid-cols-1 ${cluster.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-5`}>
         {cluster.items.map((item) => {
-          const searchUrl = getAmazonSearchUrl(item.searchQuery);
+          const searchUrl = getAmazonSearchUrl(item.searchQuery, affiliateCluster);
           return (
             <div
               key={item.id}
@@ -70,9 +76,6 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-600">
                       {item.brand}
-                    </span>
-                    <span className="text-xs font-medium text-slate-600">
-                      {item.priceTier}
                     </span>
                   </div>
 
@@ -117,10 +120,8 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
       </div>
 
       {/* FTC Associate Micro-Disclosure */}
-      <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2">
-        <p>
-          As an Amazon Associate, CalcMyPower earns from qualifying purchases. Pricing and availability subject to change.
-        </p>
+      <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 text-center sm:text-left">
+        <p>{AMAZON_DISCLOSURE_TEXT}</p>
       </div>
     </section>
   );

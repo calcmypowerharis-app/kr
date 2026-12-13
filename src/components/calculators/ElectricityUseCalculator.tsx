@@ -11,7 +11,6 @@ import { AssumptionsSection } from "@/components/calculators/AssumptionsSection"
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
-import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
 import {
   ApplianceInput,
   calculateTotalElectricityUse,
@@ -674,12 +673,17 @@ export const ElectricityUseCalculator: React.FC = () => {
           )}
         </button>
 
-        {/* Dynamic Matched Hardware Bar */}
-        <ResultHardwareMatchBar
-          calculatorSlug="electricity-use-calculator"
-          calculatedValue={calculation.totalMonthlyKwh}
-          className="-mx-6 -mb-6 md:-mx-7 md:-mb-7 mt-4"
-        />
+        <p className="text-xs text-slate-600 pt-2 border-t border-slate-100">
+          Next step: estimate your utility bill with the{" "}
+          <Link href="/electricity-cost-calculator" className="font-semibold text-blue-700 hover:underline">
+            Electricity Cost Calculator
+          </Link>{" "}
+          or size a solar array with the{" "}
+          <Link href="/solar-system-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            Solar System Size Calculator
+          </Link>
+          .
+        </p>
       </div>
 
       {/* Energy Consumption Breakdown Card */}

@@ -19,7 +19,6 @@ import {
 import { InputField } from "@/components/ui/InputField";
 import { SelectField } from "@/components/ui/SelectField";
 import { ResultCard } from "@/components/ui/ResultCard";
-import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { FormulaSection } from "@/components/calculators/FormulaSection";
 import {
@@ -467,13 +466,19 @@ export const VoltageDropCalculator: React.FC = () => {
                 subtext: "Per 1,000 ft @ 75°C stranded",
               },
             ]}
-            hardwareMatchBar={
-              <ResultHardwareMatchBar
-                calculatorSlug="voltage-drop-calculator"
-                calculatedValue={currentAmps}
-              />
-            }
           />
+
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Sizing PV array wiring or an inverter feed? Check your{" "}
+            <Link href="/solar-charge-controller-calculator" className="font-semibold text-blue-700 hover:text-blue-900 underline">
+              Solar Charge Controller Calculator
+            </Link>{" "}
+            or{" "}
+            <Link href="/inverter-size-calculator" className="font-semibold text-blue-700 hover:text-blue-900 underline">
+              Inverter Size Calculator
+            </Link>
+            .
+          </p>
 
           {/* Threshold Comparison Status Badge */}
           <div

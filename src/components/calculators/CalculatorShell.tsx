@@ -6,6 +6,7 @@ import { RotateCcw } from "lucide-react";
 import { formatEditorialDate, getCalculatorBySlug } from "@/lib/seo/registry";
 import { RecommendedHardwareBox } from "@/components/monetization/RecommendedHardwareBox";
 import { FieldNotesCallout } from "@/components/calculators/FieldNotesCallout";
+import { isHighIntentAffiliateSlug } from "@/config/affiliate";
 
 interface CalculatorShellProps {
   title: string;
@@ -112,8 +113,10 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
       {/* Practical Engineering Field Notes Callout */}
       <FieldNotesCallout calculatorSlug={calculatorSlug} />
 
-      {/* Recommended Equipment & Hardware Box */}
-      <RecommendedHardwareBox calculatorSlug={calculatorSlug} controllerType={controllerType} />
+      {/* Recommended Equipment & Hardware Box (high-intent calculators only) */}
+      {isHighIntentAffiliateSlug(calculatorSlug) && (
+        <RecommendedHardwareBox calculatorSlug={calculatorSlug} controllerType={controllerType} />
+      )}
 
       {/* Supporting Sections (Methodology, Worked Example, Assumptions, FAQ, Disclaimer, Related Tools) */}
       {children && <div className="space-y-8 pt-4">{children}</div>}
