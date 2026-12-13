@@ -526,7 +526,11 @@ export const ElectricityCostCalculator: React.FC = () => {
               How to Calculate Your Electricity Bill
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Learn how electric utilities calculate statements from meter reads, unpack supply vs delivery tariffs, and discover why your true effective $/kWh is higher than quoted rates.
+              Learn how electric utilities calculate statements from meter reads, unpack supply vs delivery tariffs, and explore{" "}
+              <Link href="/solar-system-size-calculator" className="font-semibold text-blue-700 hover:underline">
+                offsetting your monthly electric bill with solar panels
+              </Link>
+              .
             </p>
           </div>
           <div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   calculateThreePhasePower,
@@ -901,6 +902,18 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           description="Standard electrical equations assume ideal laboratory conditions. Real-world commercial and industrial installations encounter system unbalance, harmonic distortion, and thermal resistance."
           assumptions={ASSUMPTIONS}
         />
+
+        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700">
+          Planning feeder runs or standby equipment for these three-phase loads? Continue with{" "}
+          <Link href="/voltage-drop-calculator" className="font-semibold text-blue-700 hover:underline">
+            checking three-phase conductor voltage drop
+          </Link>{" "}
+          or{" "}
+          <Link href="/generator-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            sizing a commercial backup generator
+          </Link>
+          .
+        </div>
 
         {/* FAQs */}
         <FaqSection

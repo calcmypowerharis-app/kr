@@ -43,7 +43,15 @@ export const WattsToAmpsGuideSection: React.FC = () => {
       <div className="p-5 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
         <h3 className="text-base font-bold text-slate-900">Motor loads draw more than watts divided by volts</h3>
         <p className="text-sm text-slate-600 leading-relaxed">
-          A 1,800W air conditioner on 120V draws {rvAcUnity.currentAmps.toFixed(2)} A at PF 1.0 but {rvAc.currentAmps.toFixed(2)} A at PF 0.85. That is over a 15A breaker, so enter the nameplate power factor before choosing a circuit.
+          A 1,800W air conditioner on 120V draws {rvAcUnity.currentAmps.toFixed(2)} A at PF 1.0 but {rvAc.currentAmps.toFixed(2)} A at PF 0.85. That is over a 15A breaker, so enter the nameplate power factor before choosing a circuit. When{" "}
+          <Link href="/generator-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            estimating total backup generator capacity
+          </Link>{" "}
+          or{" "}
+          <Link href="/inverter-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            sizing an inverter for your AC loads
+          </Link>
+          , start from running and surge watts.
         </p>
       </div>
 

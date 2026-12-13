@@ -71,7 +71,15 @@ export const AmpsToWattsGuideSection: React.FC = () => {
       <div className="p-5 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
         <h3 className="text-base font-bold text-slate-900">Why power factor changes the answer</h3>
         <p className="text-sm text-slate-600 leading-relaxed">
-          A resistive heater drawing 10A at 120V uses {resistive.peak}. A motor drawing the same 10A at PF 0.85 does {motor.peak} of real work, though the wiring still carries the full current.
+          A resistive heater drawing 10A at 120V uses {resistive.peak}. A motor drawing the same 10A at PF 0.85 does {motor.peak} of real work, though the wiring still carries the full current. Once you have each appliance&apos;s wattage, use it when{" "}
+          <Link href="/generator-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            adding up watts to size a generator
+          </Link>{" "}
+          or{" "}
+          <Link href="/inverter-size-calculator" className="font-semibold text-blue-700 hover:underline">
+            selecting an inverter rating
+          </Link>
+          .
         </p>
       </div>
 

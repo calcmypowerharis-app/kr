@@ -649,6 +649,13 @@ export const VoltageDropCalculator: React.FC = () => {
                 >
                   Solar Panels Series vs Parallel Guide
                   <ArrowRight className="w-3 h-3" />
+                </Link>{" "}
+                before{" "}
+                <Link
+                  href="/solar-charge-controller-calculator"
+                  className="font-bold underline hover:text-blue-950"
+                >
+                  sizing your solar charge controller
                 </Link>
                 .
               </p>
