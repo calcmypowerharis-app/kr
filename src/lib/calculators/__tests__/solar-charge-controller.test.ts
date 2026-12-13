@@ -194,9 +194,62 @@ describe("Solar Charge Controller Calculator Engine", () => {
 
       expect(result.isValid).toBe(true);
       expect(result.nominalCurrentAmps).toBe(11.5);
-      expect(result.planningCurrentAmps).toBeCloseTo(11.5 * 1.2, 2); // 13.8 A
+      // A 20% request is raised to the NEC 690.8(A)(1) floor of Isc x 1.25 for PWM.
+      expect(result.planningCurrentAmps).toBeCloseTo(11.5 * 1.25, 2); // 14.375 A
+      expect(result.bufferPercentUsed).toBe(25);
       expect(result.recommendedControllerRatingAmps).toBe(15);
       expect(result.technologySummary).toContain("PWM direct-coupling estimate");
+      expect(result.warnings.some((w) => w.includes("NEC 690.8(A)(1)"))).toBe(true);
+    });
+
+    it("keeps the Isc x 1.25 PWM floor even when the buffer is switched off", () => {
+      const result = calculateSolarChargeController({
+        arrayWatts: 200,
+        systemVoltage: 12,
+        controllerType: "pwm",
+        enableBuffer: false,
+        bufferPercent: 20,
+        arrayIsc: 12.4,
+        enableVoltageCheck: false,
+      });
+
+      expect(result.isValid).toBe(true);
+      expect(result.planningCurrentAmps).toBeCloseTo(15.5, 2);
+      expect(result.isBufferEnabled).toBe(true);
+      expect(result.bufferPercentUsed).toBe(25);
+      // 15.5 A exceeds 15 A, so the next standard class is 20 A.
+      expect(result.recommendedControllerRatingAmps).toBe(20);
+    });
+
+    it("uses a PWM buffer above 25% as entered, without the floor warning", () => {
+      const result = calculateSolarChargeController({
+        arrayWatts: 200,
+        systemVoltage: 12,
+        controllerType: "pwm",
+        enableBuffer: true,
+        bufferPercent: 40,
+        arrayIsc: 10,
+        enableVoltageCheck: false,
+      });
+
+      expect(result.planningCurrentAmps).toBeCloseTo(14, 2);
+      expect(result.bufferPercentUsed).toBe(40);
+      expect(result.warnings.some((w) => w.includes("NEC 690.8(A)(1)"))).toBe(false);
+    });
+
+    it("does not apply the PWM floor to MPPT sizing", () => {
+      const result = calculateSolarChargeController({
+        arrayWatts: 400,
+        systemVoltage: 12,
+        controllerType: "mppt",
+        enableBuffer: false,
+        bufferPercent: 20,
+        enableVoltageCheck: false,
+      });
+
+      expect(result.planningCurrentAmps).toBeCloseTo(33.333, 2);
+      expect(result.isBufferEnabled).toBe(false);
+      expect(result.recommendedControllerRatingAmps).toBe(40);
     });
 
     it("warns when PWM is selected for large arrays (>300W)", () => {
@@ -328,7 +381,7 @@ describe("Solar Charge Controller Calculator Engine", () => {
       }
     });
 
-    it("correctly sizes 100W 12V PWM Portable Kit preset with 20% planning buffer", () => {
+    it("correctly sizes 100W 12V PWM Portable Kit preset (20% request raised to the 25% PWM floor)", () => {
       const pwmPreset = SOLAR_ARRAY_PRESETS.find((p) => p.id === "pwm-portable-100w")!;
       const result = calculateSolarChargeController({
         arrayWatts: pwmPreset.watts,
@@ -343,8 +396,8 @@ describe("Solar Charge Controller Calculator Engine", () => {
       expect(result.isValid).toBe(true);
       expect(result.nominalCurrentAmps).toBe(5.8);
       expect(result.formattedNominalCurrent).toBe("5.8 A");
-      expect(result.planningCurrentAmps).toBeCloseTo(6.96, 2);
-      expect(result.formattedPlanningCurrent).toBe("7.0 A");
+      expect(result.planningCurrentAmps).toBeCloseTo(7.25, 2);
+      expect(result.formattedPlanningCurrent).toBe("7.3 A");
       expect(result.recommendedControllerRatingAmps).toBe(10);
     });
 

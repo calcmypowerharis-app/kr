@@ -17,6 +17,9 @@
  * 2. PWM Charge Controller Sizing:
  *    I_charge_pwm ≈ I_array_operating <= I_array_sc
  *    (PWM switches the array directly to the battery and does not perform voltage-to-current conversion.)
+ *    Because PWM input and output current are the same PV circuit current, the planning value
+ *    never drops below Isc x 1.25 (NEC 690.8(A)(1) maximum PV circuit current), even when the
+ *    optional buffer is off or set lower than 25%.
  *
  * 3. Cold-Temperature Open-Circuit Voltage Check (NEC 690.7):
  *    Delta_T = T_min - 25°C
@@ -31,6 +34,9 @@ export type TemperatureUnit = "c" | "f";
 export type VoltageCheckStatus = "within_limit" | "exceeded" | "not_calculated";
 
 export const STANDARD_CONTROLLER_SIZES = [10, 15, 20, 30, 40, 50, 60, 80, 100, 120];
+
+/** NEC 690.8(A)(1): maximum PV source circuit current = Isc x 1.25. Applied as a floor for PWM sizing. */
+export const PWM_MIN_ISC_MARGIN_PERCENT = 25;
 
 export interface ArrayPreset {
   id: string;
@@ -253,7 +259,7 @@ export function calculateSolarChargeController(inputs: SolarChargeControllerInpu
       formattedNominalCurrent: "0.0 A",
       planningCurrentAmps: 0,
       formattedPlanningCurrent: "0.0 A",
-      bufferPercentUsed: inputs.bufferPercent || 20,
+      bufferPercentUsed: inputs.bufferPercent ?? 20,
       isBufferEnabled: inputs.enableBuffer,
       recommendedControllerRatingAmps: 0,
       controllerType: inputs.controllerType,
@@ -300,7 +306,17 @@ export function calculateSolarChargeController(inputs: SolarChargeControllerInpu
     }
   }
 
-  const bufferMultiplier = enableBuffer ? 1 + bufferPercent / 100 : 1;
+  const requestedBufferPercent = enableBuffer ? bufferPercent : 0;
+  const effectiveBufferPercent =
+    controllerType === "pwm"
+      ? Math.max(requestedBufferPercent, PWM_MIN_ISC_MARGIN_PERCENT)
+      : requestedBufferPercent;
+  if (controllerType === "pwm" && effectiveBufferPercent > requestedBufferPercent) {
+    warnings.push(
+      `PWM sizing uses at least Isc × 1.25 (+${PWM_MIN_ISC_MARGIN_PERCENT}%), the NEC 690.8(A)(1) maximum PV circuit current, because a PWM controller passes array current straight through to the battery.`
+    );
+  }
+  const bufferMultiplier = 1 + effectiveBufferPercent / 100;
   const planningCurrent = nominalCurrent * bufferMultiplier;
 
   // Determine recommended standard controller size
@@ -363,8 +379,8 @@ export function calculateSolarChargeController(inputs: SolarChargeControllerInpu
     formattedNominalCurrent: formatAmps(nominalCurrent),
     planningCurrentAmps: Math.round((planningCurrent + Number.EPSILON) * 10000) / 10000,
     formattedPlanningCurrent: formatAmps(planningCurrent),
-    bufferPercentUsed: bufferPercent,
-    isBufferEnabled: enableBuffer,
+    bufferPercentUsed: effectiveBufferPercent,
+    isBufferEnabled: effectiveBufferPercent > 0,
     recommendedControllerRatingAmps: recommendedRating,
     controllerType,
     technologySummary,

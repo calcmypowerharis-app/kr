@@ -671,9 +671,12 @@ export const SolarChargeControllerCalculator: React.FC = () => {
               {
                 label: `Planning Current (${result.isBufferEnabled ? `+${result.bufferPercentUsed}%` : "No"} Buffer)`,
                 value: result.formattedPlanningCurrent,
-                subtext: result.isBufferEnabled
-                  ? "Illustrative planning buffer, not code requirement."
-                  : "Baseline nominal current without extra margin.",
+                subtext:
+                  result.controllerType === "pwm"
+                    ? "Includes at least Isc × 1.25 (NEC 690.8(A)(1))."
+                    : result.isBufferEnabled
+                      ? "Illustrative planning buffer, not code requirement."
+                      : "Baseline nominal current without extra margin.",
               },
               {
                 label: "Technology",
@@ -840,7 +843,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
             symbol: "Buffer%",
             name: "Planning Buffer",
             unit: "Percent (%)",
-            description: "Illustrative engineering margin (default 20%). Illustrative planning buffer, not a universal code requirement.",
+            description: "Illustrative engineering margin (default 20%). Illustrative planning buffer, not a universal code requirement. PWM mode uses at least 25% (Isc × 1.25).",
           },
           {
             symbol: "Voc_cold",
@@ -852,6 +855,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
         notes={[
           "MPPT controllers step down high solar array voltage to battery charging voltage, increasing charging amperage proportionally.",
           "PWM controllers clamp panel voltage down to battery voltage and cannot step down voltage into extra current; size PWM controllers from array short-circuit current (Isc).",
+          "For PWM, the planning current never drops below Isc × 1.25, the NEC 690.8(A)(1) maximum PV circuit current, because array current passes straight through the controller. A buffer below 25% (or a disabled buffer) is raised to 25% in PWM mode.",
           "Open-circuit voltage increases as temperature drops below 25°C. Cold Voc must remain strictly below the controller maximum DC input voltage.",
           "The 20% buffer is an illustrative planning buffer, not a universal code requirement.",
         ]}
