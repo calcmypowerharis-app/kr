@@ -272,6 +272,10 @@ export default function GeneratorSizingGuidePage() {
               </div>
 
               <p className="text-sm text-slate-600">
+                Each row adds the running watts from our appliance library, adds the single largest motor startup surge, and applies a 25% planning margin. Homes with 240V well pumps or central air conditioning also require a dual-voltage 120V/240V generator rather than a 120V-only inverter unit.
+              </p>
+
+              <p className="text-sm text-slate-600">
                 These figures are planning estimates from our appliance library; enter your own loads in the{" "}
                 <Link
                   href="/generator-size-calculator"

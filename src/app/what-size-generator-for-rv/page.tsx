@@ -99,6 +99,16 @@ const FAQ_DATA = [
     answer:
       "No. Never use an ungrounded cheater plug or a homemade male-to-male cord. Always use a properly rated RV adapter (such as L5-30P to TT-30R or 14-50P) with an intact equipment ground.",
   },
+  {
+    question: "Can I run a 50-amp RV on a 3,500-watt generator?",
+    answer:
+      "Yes, using a proper 30A-to-50A adapter, as long as you manage loads and run only one rooftop AC at a time. The 50-amp plug is a maximum service ceiling, not a minimum generator requirement.",
+  },
+  {
+    question: "Why does my RV AC trip a 2,000-watt generator even though it runs at 1,500 watts?",
+    answer:
+      "A 13,500 BTU rooftop AC draws 1,500 W only after the compressor is spinning. During the first second of startup, locked-rotor inrush jumps near 3,200 W, which trips the overload protection on most 2,000 W generators unless a soft starter is installed.",
+  },
 ];
 
 export default function RvGeneratorSizingPage() {
@@ -258,6 +268,45 @@ export default function RvGeneratorSizingPage() {
               <p>
                 That plug rating is an upper ceiling, not the generator size you must buy. You can safely plug a 3,500 W generator into a 50-amp rig with an adapter, as long as your active loads stay below the generator&apos;s output.
               </p>
+
+              <div className="overflow-x-auto my-4">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+                  <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                    <tr>
+                      <th className="p-3">RV Service</th>
+                      <th className="p-3">Receptacle</th>
+                      <th className="p-3">Hot Legs</th>
+                      <th className="p-3">Max Ceiling</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">30-Amp RV</td>
+                      <td className="p-3 font-mono">NEMA TT-30</td>
+                      <td className="p-3">One 120V leg (30A)</td>
+                      <td className="p-3 font-mono">3,600 W</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">50-Amp RV</td>
+                      <td className="p-3 font-mono">NEMA 14-50</td>
+                      <td className="p-3">Two 120V legs (50A each)</td>
+                      <td className="p-3 font-mono">12,000 W</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
+              </p>
+
+              <p>
+                Your 45-amp DC converter also changes load over the day. When recharging a deeply discharged house battery bank, it draws near 600 W continuously, then tapers down once batteries reach absorption voltage.
+              </p>
+
+              <p>
+                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
+              </p>
             </section>
 
             {/* RV Appliance Loads */}
@@ -317,6 +366,18 @@ export default function RvGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
+
+              <p>
+                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
+              </p>
+
+              <p>
+                Your 45-amp DC converter also changes load over the day. When recharging a deeply discharged house battery bank, it draws near 600 W continuously, then tapers down once batteries reach absorption voltage.
+              </p>
+
+              <p>
+                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
+              </p>
             </section>
 
             {/* Worked Examples */}
@@ -375,6 +436,14 @@ export default function RvGeneratorSizingPage() {
               <p>
                 Notice how the second example reaches 3,650 W running (with a 1,700 W AC startup delta, 5,350 W peak, and 6,688 W planning capacity), which exceeds a 30-amp 3,600 W shore cord. Turning off the AC or switching the fridge to propane keeps a 30-amp rig inside its limit.
               </p>
+
+              <p>
+                In the first scenario, one 13,500 BTU AC, a 45A converter, and an electric absorption fridge total {exBasic.runningWatts.toLocaleString("en-US")} W running and {exBasic.startingWatts.toLocaleString("en-US")} W peak starting, giving a {exBasic.planningWatts.toLocaleString("en-US")} W planning target. Switching the absorption fridge to propane drops running demand by 350 W immediately.
+              </p>
+
+              <p>
+                For a 50-amp motorhome running both a 15,000 BTU and a 13,500 BTU rooftop AC simultaneously with the converter and fridge, running load climbs to {exDualAc.runningWatts.toLocaleString("en-US")} W and peak starting demand reaches {exDualAc.startingWatts.toLocaleString("en-US")} W, which puts the 25% planning capacity at {exDualAc.planningWatts.toLocaleString("en-US")} W.
+              </p>
             </section>
 
             {/* Soft Starters */}
@@ -392,6 +461,10 @@ export default function RvGeneratorSizingPage() {
 
               <p>
                 An aftermarket soft starter ramps compressor voltage over a fraction of a second to lower that startup surge. Check the soft starter manufacturer&apos;s spec sheet for your exact AC model before downsizing a generator.
+              </p>
+
+              <p>
+                Hot afternoon ambient temperatures and high-elevation campsites also raise compressor head pressure and reduce small-engine generator output. Leave extra headroom if you camp in desert heat or above 5,000 feet.
               </p>
             </section>
 
@@ -411,6 +484,52 @@ export default function RvGeneratorSizingPage() {
               <p>
                 Many 2,000 to 2,200 W inverter generators also support parallel kits, letting you link two compact units together when you need 30-amp AC capacity while keeping single-unit portability for dry camping.
               </p>
+
+              <div className="overflow-x-auto my-4">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+                  <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                    <tr>
+                      <th className="p-3">Factor</th>
+                      <th className="p-3">Inverter Generator</th>
+                      <th className="p-3">Conventional Open-Frame</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">Campground noise</td>
+                      <td className="p-3">Quieter; throttles RPM down at light loads</td>
+                      <td className="p-3">Louder; runs at constant 3,600 RPM</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">Power quality</td>
+                      <td className="p-3">Clean sine wave safe for RV electronics</td>
+                      <td className="p-3">Higher harmonic distortion under load steps</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">Parallel option</td>
+                      <td className="p-3">Many 2,000W units link with a parallel kit</td>
+                      <td className="p-3">Single-unit output only</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">Best RV fit</td>
+                      <td className="p-3">Campgrounds, boondocking, 30A rigs</td>
+                      <td className="p-3">Remote job/boondock sites needing high wattage</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
+              </p>
+
+              <p>
+                Your 45-amp DC converter also changes load over the day. When recharging a deeply discharged house battery bank, it draws near 600 W continuously, then tapers down once batteries reach absorption voltage.
+              </p>
+
+              <p>
+                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
+              </p>
             </section>
 
             {/* Safety */}
@@ -424,6 +543,14 @@ export default function RvGeneratorSizingPage() {
 
               <p>
                 RV electrical systems fall under NEC Article 551 (Recreational Vehicles and Recreational Vehicle Parks) and NFPA 1192 (Standard on Recreational Vehicles). Always follow manufacturer instructions and campground rules.
+              </p>
+
+              <p>
+                Many RV Energy Management Systems (EMS) and surge protectors test for a bonded neutral or intact ground before closing the relay. Some portable inverter generators use a floating neutral, so check your EMS manual to see if a bonding plug is required.
+              </p>
+
+              <p>
+                Campgrounds also enforce quiet hours and generator placement rules. Position the unit away from slide-outs, roof vents, and neighboring campsites so exhaust fumes cannot drift indoors.
               </p>
 
               <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-5 sm:p-6 space-y-2 text-amber-900">
