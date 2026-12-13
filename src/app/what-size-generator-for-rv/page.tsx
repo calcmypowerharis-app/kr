@@ -367,6 +367,14 @@ export default function RvGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
+
+              <p>
+                Most RV interior lights, exhaust fans, and water pumps run on 12V DC through the converter rather than directly on 120V AC. Together they usually add 50 to 150 W, which is already covered when the 45-amp converter is included in your load list.
+              </p>
+
+              <p>
+                Always check the rooftop AC data plate for rated load amps (RLA) and locked-rotor amps (LRA). Older compressors can draw higher startup current than newer high-efficiency units of the same BTU rating.
+              </p>
             </section>
 
             {/* Worked Examples */}
@@ -507,6 +515,14 @@ export default function RvGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
+
+              <p>
+                Because inverter generators throttle engine speed down during light evening loads, they burn less fuel per hour when only the converter, refrigerator, and lights are running. Conventional open-frame units run at a fixed 3,600 RPM regardless of load.
+              </p>
+
+              <p>
+                When linking two inverter generators in parallel, use a manufacturer-approved parallel kit with an integrated 30A TT-30R or 50A 14-50R outlet. Never combine generator outputs with homemade cords or unapproved adapters.
+              </p>
             </section>
 
             {/* Safety */}
