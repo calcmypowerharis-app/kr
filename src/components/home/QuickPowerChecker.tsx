@@ -3,6 +3,10 @@
 import React, { useState, useId } from "react";
 import Link from "next/link";
 import { Zap, BatteryCharging, ShieldAlert, ArrowRight } from "lucide-react";
+import {
+  continuousLoadMinimumBreakerAmps,
+  nextStandardBreakerAmps,
+} from "@/lib/units";
 
 interface ApplianceSurgeData {
   name: string;
@@ -66,6 +70,9 @@ export function QuickPowerChecker() {
   const [convVolts, setConvVolts] = useState<number>(120);
   const [convWatts, setConvWatts] = useState<number>(1500);
   const [convAmps, setConvAmps] = useState<number>(12.5);
+
+  const minBreakerAmps = continuousLoadMinimumBreakerAmps(convAmps);
+  const standardBreakerAmps = nextStandardBreakerAmps(minBreakerAmps);
 
   const handleWattsChange = (val: number) => {
     setConvWatts(val);
@@ -236,10 +243,16 @@ export function QuickPowerChecker() {
             </div>
 
             {/* Quick Result Line */}
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
-              <span className="text-slate-600 font-medium">80% NEC Continuous Limit:</span>
-              <span className="font-mono font-bold text-slate-900 tabular-nums">
-                {(convAmps * 1.25).toFixed(1)}A Breaker Required
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-3">
+              <span className="text-slate-600 font-medium">Continuous load (125%):</span>
+              <span className="font-mono font-bold text-slate-900 tabular-nums text-right">
+                {convAmps > 0
+                  ? `${minBreakerAmps.toFixed(1)}A min${
+                      convVolts !== 12 && standardBreakerAmps !== null
+                        ? ` / ${standardBreakerAmps}A breaker`
+                        : ""
+                    }`
+                  : "Enter a load"}
               </span>
             </div>
 
