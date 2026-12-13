@@ -630,6 +630,18 @@ export const GENERATOR_SCENARIO_PRESETS: Record<string, GeneratorScenarioPreset>
       },
     ],
   },
+  "rv-30a-summer": {
+    id: "rv-30a-summer",
+    name: "RV 30-Amp Summer",
+    description:
+      "13.5k BTU RV rooftop air conditioner, 45A DC converter, absorption refrigerator, and microwave.",
+    appliances: [
+      { id: "rv_rooftop_ac_135k", name: "RV Rooftop Air Conditioner (13,500 BTU)", category: "rv", quantity: 1, runningWatts: 1500, startingWatts: 3200, isCustom: false },
+      { id: "rv_converter_charger", name: "RV Converter / Battery Charger (45A DC)", category: "rv", quantity: 1, runningWatts: 600, startingWatts: 600, isCustom: false },
+      { id: "rv_absorption_refrigerator", name: "RV Absorption Refrigerator (Electric Mode)", category: "rv", quantity: 1, runningWatts: 350, startingWatts: 350, isCustom: false },
+      { id: "microwave_oven", name: "Microwave Oven", category: "kitchen", quantity: 1, runningWatts: 1200, startingWatts: 1500, isCustom: false },
+    ],
+  },
 };
 
 /**

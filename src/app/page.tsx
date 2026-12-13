@@ -287,6 +287,11 @@ export default function Home() {
               summary="Starting surge versus running watts for refrigerators and chest freezers."
             />
             <GuideRow
+              href="/what-size-generator-for-rv"
+              title="What Size Generator for an RV or Camper?"
+              summary="30A vs. 50A shore power limits, rooftop AC startup surge, and worked RV load examples."
+            />
+            <GuideRow
               href="/how-long-will-a-100ah-battery-last"
               title="How Long Will a 100Ah Battery Last?"
               summary="Delivered runtime for common loads on LiFePO4 and lead-acid batteries."

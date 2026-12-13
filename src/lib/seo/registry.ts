@@ -151,7 +151,8 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     ],
     relatedGuidePaths: [
       '/what-size-generator-do-i-need-for-my-house',
-      '/what-size-generator-to-run-a-refrigerator'
+      '/what-size-generator-to-run-a-refrigerator',
+      '/what-size-generator-for-rv'
     ],
   },
   {
@@ -560,7 +561,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
       '/ups-battery-backup-calculator'
     ],
     relatedGuidePaths: [
-      '/what-size-generator-to-run-a-refrigerator'
+      '/what-size-generator-to-run-a-refrigerator',
+      '/what-size-generator-for-rv'
     ],
   },
   {
@@ -586,6 +588,32 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     ],
     relatedGuidePaths: [
       '/what-size-generator-do-i-need-for-my-house'
+    ],
+  },
+  {
+    slug: "what-size-generator-for-rv",
+    path: "/what-size-generator-for-rv",
+    title: "What Size Generator for an RV or Camper?",
+    shortTitle: "RV Generator Sizing Guide",
+    metaTitle: "What Size Generator for an RV? (30A & 50A)",
+    metaDescription:
+      "What size generator for a 30-amp or 50-amp RV? A 30A service caps at 3,600 W and 50A at 12,000 W. Free sizing guide with worked examples.",
+    cluster: "generators",
+    parentCalculatorPath: "/generator-size-calculator",
+    scenarioLink: "/generator-size-calculator",
+    primaryKeyword: "what size generator for 30 amp rv",
+    readingTime: "8 min read",
+    datePublished: "2026-12-13",
+    lastModified: "2026-12-13",
+    heroImage: "/images/articles/rv-30a-vs-50a-shore-power.svg",
+    relatedCalculatorPaths: [
+      '/generator-size-calculator',
+      '/generator-fuel-consumption-calculator',
+      '/watts-to-amps-calculator'
+    ],
+    relatedGuidePaths: [
+      '/what-size-generator-do-i-need-for-my-house',
+      '/what-size-generator-to-run-a-refrigerator'
     ],
   },
   {

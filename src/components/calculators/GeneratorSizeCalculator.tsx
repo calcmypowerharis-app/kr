@@ -1150,12 +1150,19 @@ export const GeneratorSizeCalculator: React.FC = () => {
               >
                 whole-house generator guide
               </Link>
-              {" "}or the{" "}
+              , the{" "}
               <Link
                 href="/what-size-generator-to-run-a-refrigerator"
                 className="font-bold text-blue-700 hover:text-blue-900 underline"
               >
                 refrigerator sizing guide
+              </Link>
+              , or the{" "}
+              <Link
+                href="/what-size-generator-for-rv"
+                className="font-bold text-blue-700 hover:text-blue-900 underline"
+              >
+                RV generator sizing guide
               </Link>
               .
             </p>

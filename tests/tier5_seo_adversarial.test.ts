@@ -591,10 +591,10 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
       ])
     );
 
-    it("verifies sitemap returns exactly 32 unique canonical URLs", () => {
-      expect(sitemapEntries.length).toBe(32);
+    it("verifies sitemap returns exactly 33 unique canonical URLs", () => {
+      expect(sitemapEntries.length).toBe(33);
       const urlSet = new Set(sitemapEntries.map((e) => e.url));
-      expect(urlSet.size).toBe(32);
+      expect(urlSet.size).toBe(33);
     });
 
     it.each(indexablePaths)(

@@ -167,6 +167,7 @@ describe("Editorial & Image Quality Gate (Sections 22, 26, 28)", () => {
   const ARTICLE_SCENARIO_MAP: Record<string, string> = {
     "/what-size-generator-do-i-need-for-my-house": "winter-essentials",
     "/what-size-generator-to-run-a-refrigerator": "refrigerator-outage",
+    "/what-size-generator-for-rv": "rv-30a-summer",
   };
 
   describe("4. Article Worked Example ↔ Calculator Scenario Single Source of Truth (Section 26-C)", () => {
