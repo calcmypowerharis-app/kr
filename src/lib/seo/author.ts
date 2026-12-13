@@ -12,6 +12,7 @@ export const AUTHOR = {
   jobTitle: "Software Engineer",
   url: `${AUTHOR_SITE_URL}/about`,
   path: "/about",
+  sameAs: [] as readonly string[],
 } as const;
 
 export const AUTHOR_ID = `${AUTHOR_SITE_URL}/about#author`;
@@ -24,6 +25,7 @@ export function generateAuthorPersonNode() {
     name: AUTHOR.name,
     jobTitle: AUTHOR.jobTitle,
     url: AUTHOR.url,
+    ...(AUTHOR.sameAs.length > 0 ? { sameAs: [...AUTHOR.sameAs] } : {}),
   };
 }
 
