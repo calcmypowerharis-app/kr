@@ -118,7 +118,10 @@ export const ElectricityUsageGuideSection: React.FC = () => {
         </h3>
         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
           Use the nameplate for a maximum. If only volts and amps are printed, multiply them to get
-          watts. A plug-in meter such as a Kill A Watt shows actual kWh over 24 to 48 hours. Once you know your daily kWh, you can move on to{" "}
+          watts. A plug-in meter such as a Kill A Watt shows actual kWh over 24 to 48 hours.
+        </p>
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Once you know your daily kWh, you can move on to{" "}
           <Link href="/solar-system-size-calculator" className="font-semibold text-blue-700 hover:underline">
             sizing a solar array from your daily kWh
           </Link>{" "}
