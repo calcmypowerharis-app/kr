@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AUTHOR } from "@/lib/seo/author";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://calcmypower.com"),
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
     "Practical electrical, battery backup, solar, and power calculators with transparent formulas and clear engineering baselines.",
   authors: [
     {
-      name: "CalcMyPower Technical Publishing",
-      url: "https://calcmypower.com/about",
+      name: AUTHOR.name,
+      url: AUTHOR.url,
     },
   ],
   creator: "CalcMyPower",

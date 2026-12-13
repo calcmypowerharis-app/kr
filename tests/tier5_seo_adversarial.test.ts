@@ -488,7 +488,7 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
           expect(modTime).toBeGreaterThanOrEqual(pubTime);
 
           // Author attribution
-          expect(schema.author["@type"]).toBe("Organization");
+          expect(schema.author["@type"]).toBe("Person");
           expect(schema.author.name).toBe(DEFAULT_AUTHOR_NAME);
           expect(schema.author.url).toBe(DEFAULT_AUTHOR_URL);
 
@@ -496,7 +496,7 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
           expect(schema.publisher["@id"]).toBe(ORGANIZATION_ID);
           expect(schema.publisher.name).toBe(SITE_NAME);
           expect(schema.publisher.url).toBe(SITE_URL);
-          expect(schema.publisher.logo.url).toBe(`${SITE_URL}/icon.svg`);
+          expect(schema.publisher.logo.url).toBe(`${SITE_URL}/apple-icon.png`);
         }
       );
     });
@@ -520,7 +520,7 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
           expect(schema.isPartOf["@id"]).toBe(WEBSITE_ID);
 
           // Author attribution
-          expect(schema.author["@type"]).toBe("Organization");
+          expect(schema.author["@type"]).toBe("Person");
           expect(schema.author.url).toBe(DEFAULT_AUTHOR_URL);
           expect(schema.publisher["@id"]).toBe(ORGANIZATION_ID);
 
@@ -537,7 +537,7 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
       expect(orgSchema["@id"]).toBe(ORGANIZATION_ID);
       expect(orgSchema.name).toBe(SITE_NAME);
       expect(orgSchema.url).toBe(SITE_URL);
-      expect(orgSchema.logo.url).toBe(`${SITE_URL}/icon.svg`);
+      expect(orgSchema.logo.url).toBe(`${SITE_URL}/apple-icon.png`);
 
       const webSiteSchema = generateWebSiteSchema();
       expect(webSiteSchema["@id"]).toBe(WEBSITE_ID);

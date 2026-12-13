@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/seo/schema";
+import { AUTHOR, generatePersonSchema } from "@/lib/seo/author";
 import { SITE_URL } from "@/lib/seo/registry";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -18,6 +19,7 @@ export default function AboutPage() {
   ]);
 
   const organizationSchema = generateOrganizationSchema();
+  const personSchema = generatePersonSchema();
 
   return (
     <>
@@ -28,6 +30,10 @@ export default function AboutPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12">
@@ -50,6 +56,26 @@ export default function AboutPage() {
             US electrical, solar, battery backup, and generator sizing calculators for homeowners, off-grid builders, and installers.
           </p>
         </header>
+
+        {/* Author identity */}
+        <section id="author" className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-900">Who builds CalcMyPower</h2>
+          <div className="space-y-3 text-slate-700 text-sm leading-relaxed">
+            <p>
+              CalcMyPower is built and maintained by {AUTHOR.name}, a {AUTHOR.jobTitle.toLowerCase()}. {AUTHOR.name} is not a licensed electrician or electrical engineer. The calculators are built from published standards and references, including NEC / NFPA 70, NREL, DOE, EIA, and manufacturer data.
+            </p>
+            <p>
+              Each formula is covered by Vitest unit tests that check results against worked examples from the cited references. Results are planning estimates, so have a licensed electrician confirm any installation.
+            </p>
+            <p>
+              Found a wrong number or an unclear step? Please{" "}
+              <Link href="/contact" className="font-semibold text-blue-700 hover:underline">
+                report it through the contact page
+              </Link>{" "}
+              with the page and the figure in question.
+            </p>
+          </div>
+        </section>
 
         {/* Mission Card */}
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-4">

@@ -4,6 +4,7 @@
  */
 
 import { SITE_NAME, SITE_URL } from "./registry";
+import { generateAuthorPersonNode } from "./author";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -11,7 +12,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export function generateOrganizationSchema({
   name = SITE_NAME,
   url = SITE_URL,
-  logoUrl = `${SITE_URL}/icon.svg`,
+  logoUrl = `${SITE_URL}/apple-icon.png`,
   description = "US-focused electrical, battery backup, generator, and solar power engineering calculators and sizing guides.",
 }: {
   name?: string;
@@ -26,6 +27,7 @@ export function generateOrganizationSchema({
     name,
     url,
     description,
+    founder: generateAuthorPersonNode(),
     logo: {
       "@type": "ImageObject",
       url: logoUrl,
@@ -95,15 +97,11 @@ export function generateWebApplicationSchema({
   description,
   url,
   applicationCategory = "UtilitiesApplication",
-  authorName = "CalcMyPower Technical Publishing",
-  authorUrl = `${SITE_URL}/about`,
 }: {
   name: string;
   description: string;
   url: string;
   applicationCategory?: string;
-  authorName?: string;
-  authorUrl?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -118,12 +116,7 @@ export function generateWebApplicationSchema({
     isPartOf: {
       "@id": WEBSITE_ID,
     },
-    author: {
-      "@type": "Organization",
-      "@id": ORGANIZATION_ID,
-      name: authorName,
-      url: authorUrl,
-    },
+    author: generateAuthorPersonNode(),
     publisher: {
       "@id": ORGANIZATION_ID,
     },
@@ -186,8 +179,6 @@ export function generateArticleSchema({
   url,
   datePublished,
   dateModified,
-  authorName = "CalcMyPower Technical Publishing",
-  authorUrl,
   publisherName = SITE_NAME,
   publisherUrl = SITE_URL,
   images = [],
@@ -197,13 +188,10 @@ export function generateArticleSchema({
   url: string;
   datePublished: string;
   dateModified: string;
-  authorName?: string;
-  authorUrl?: string;
   publisherName?: string;
   publisherUrl?: string;
   images?: string[];
 }) {
-  const resolvedAuthorUrl = authorUrl ?? `${publisherUrl}/about`;
   const normalizedImages = (
     images && images.length > 0 ? images : [`${publisherUrl}/og-image.jpg`]
   ).map((img) =>
@@ -228,11 +216,7 @@ export function generateArticleSchema({
     url,
     datePublished: normalizeIsoDate(datePublished),
     dateModified: normalizeIsoDate(dateModified),
-    author: {
-      "@type": "Organization",
-      name: authorName,
-      url: resolvedAuthorUrl,
-    },
+    author: generateAuthorPersonNode(),
     publisher: {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
@@ -240,7 +224,7 @@ export function generateArticleSchema({
       url: publisherUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${publisherUrl}/icon.svg`,
+        url: `${publisherUrl}/apple-icon.png`,
       },
     },
     image: normalizedImages,

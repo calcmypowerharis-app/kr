@@ -6,10 +6,12 @@
  * and automated SEO verification tests.
  */
 
+import { AUTHOR } from "./author";
+
 export const SITE_URL = "https://calcmypower.com";
 export const SITE_NAME = "CalcMyPower";
-export const DEFAULT_AUTHOR_NAME = "CalcMyPower Technical Publishing";
-export const DEFAULT_AUTHOR_URL = `${SITE_URL}/about`;
+export const DEFAULT_AUTHOR_NAME: string = AUTHOR.name;
+export const DEFAULT_AUTHOR_URL: string = AUTHOR.url;
 
 export type ClusterId =
   | "generators"

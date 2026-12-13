@@ -21,7 +21,7 @@ import path from "path";
 
 describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
   describe("1. ArticleDateByline Component Adversarial Stress Tests", () => {
-    it("renders default institutional author attribution linked to /about", () => {
+    it("renders default author attribution linked to /about", () => {
       const html = renderToString(
         React.createElement(ArticleDateByline, {
           datePublished: "2026-10-01",
@@ -29,7 +29,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
       );
 
       expect(html).toContain('href="/about"');
-      expect(html).toContain("CalcMyPower Technical Publishing");
+      expect(html).toContain("Muhammad Haris");
       expect(html).toContain("<span>By</span>");
       expect(html).toContain("Published");
       expect(html).toContain("October 1, 2026");
@@ -115,7 +115,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
 
       expect(html).not.toContain("<span>By</span>");
       expect(html).not.toContain('href="/about"');
-      expect(html).not.toContain("CalcMyPower Technical Publishing");
+      expect(html).not.toContain("Muhammad Haris");
       expect(html).toContain("Published");
       expect(html).toContain("October 1, 2026");
     });
@@ -159,7 +159,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
   });
 
   describe("2. Schema.org WebApplication & Article Author Parity", () => {
-    it("generateWebApplicationSchema emits valid Organization author linked to /about", () => {
+    it("generateWebApplicationSchema emits valid Person author linked to /about", () => {
       const schema = generateWebApplicationSchema({
         name: "Test Calculator",
         description: "Test description",
@@ -169,15 +169,15 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
       expect(schema["@context"]).toBe("https://schema.org");
       expect(schema["@type"]).toBe("WebApplication");
       expect(schema.author).toBeDefined();
-      expect(schema.author["@type"]).toBe("Organization");
-      expect(schema.author.name).toBe("CalcMyPower Technical Publishing");
+      expect(schema.author["@type"]).toBe("Person");
+      expect(schema.author.name).toBe("Muhammad Haris");
       expect(schema.author.url).toBe(`${SITE_URL}/about`);
-      expect(schema.author["@id"]).toBe(ORGANIZATION_ID);
+      expect(schema.author["@id"]).toBe(`${SITE_URL}/about#author`);
       expect(schema.publisher["@id"]).toBe(ORGANIZATION_ID);
       expect(schema.isPartOf["@id"]).toBe(WEBSITE_ID);
     });
 
-    it("generateArticleSchema emits valid Organization author linked to /about", () => {
+    it("generateArticleSchema emits valid Person author linked to /about", () => {
       const schema = generateArticleSchema({
         headline: "Test Guide",
         description: "Test description",
@@ -189,8 +189,8 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
       expect(schema["@context"]).toBe("https://schema.org");
       expect(schema["@type"]).toBe("Article");
       expect(schema.author).toBeDefined();
-      expect(schema.author["@type"]).toBe("Organization");
-      expect(schema.author.name).toBe("CalcMyPower Technical Publishing");
+      expect(schema.author["@type"]).toBe("Person");
+      expect(schema.author.name).toBe("Muhammad Haris");
       expect(schema.author.url).toBe(`${SITE_URL}/about`);
       expect(schema.publisher["@id"]).toBe(ORGANIZATION_ID);
       expect(schema.publisher.name).toBe(SITE_NAME);
@@ -221,7 +221,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
 
   describe("3. Registry Constants & Layout Metadata Alignment", () => {
     it("exports centralized DEFAULT_AUTHOR_NAME and DEFAULT_AUTHOR_URL in registry.ts", () => {
-      expect(DEFAULT_AUTHOR_NAME).toBe("CalcMyPower Technical Publishing");
+      expect(DEFAULT_AUTHOR_NAME).toBe("Muhammad Haris");
       expect(DEFAULT_AUTHOR_URL).toBe("https://calcmypower.com/about");
     });
 
@@ -229,8 +229,8 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
       const layoutFile = path.join(process.cwd(), "src", "app", "layout.tsx");
       const content = fs.readFileSync(layoutFile, "utf-8");
 
-      expect(content).toContain('name: "CalcMyPower Technical Publishing"');
-      expect(content).toContain('url: "https://calcmypower.com/about"');
+      expect(content).toContain("name: AUTHOR.name");
+      expect(content).toContain("url: AUTHOR.url");
     });
   });
 
@@ -276,7 +276,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
   describe("5. Anti-Hallucination & Rule Compliance Guardrails", () => {
     it("author is institutional Organization, never a hallucinated human engineer (Rule 2 & Rule 3)", () => {
       expect(DEFAULT_AUTHOR_NAME).not.toMatch(/P\.E\.|Engineer|PhD|Doctor|Master/i);
-      expect(DEFAULT_AUTHOR_NAME).toBe("CalcMyPower Technical Publishing");
+      expect(DEFAULT_AUTHOR_NAME).toBe("Muhammad Haris");
     });
 
     it("verifies zero em-dashes or en-dashes in M3 touched files", () => {

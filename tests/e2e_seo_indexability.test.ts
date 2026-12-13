@@ -630,9 +630,9 @@ describe("E2E SEO & Indexability Test Suite", () => {
 
       expect(
         bylineContent.includes('href="/about"') ||
-          bylineContent.includes("CalcMyPower Technical Publishing") ||
+          bylineContent.includes("Muhammad Haris") ||
           bylineContent.includes("CalcMyPower"),
-        "ArticleDateByline.tsx must render visible institutional author attribution linked to /about (E-E-A-T Quality Gate)"
+        "ArticleDateByline.tsx must render visible author attribution linked to /about (E-E-A-T Quality Gate)"
       ).toBe(true);
     });
 

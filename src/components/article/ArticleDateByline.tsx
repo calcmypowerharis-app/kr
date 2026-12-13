@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { formatEditorialDate } from "@/lib/seo/registry";
+import { AUTHOR } from "@/lib/seo/author";
 
 interface ArticleDateBylineProps {
   datePublished: string;
@@ -15,15 +16,15 @@ interface ArticleDateBylineProps {
 
 /**
  * Editorial Article Date and Author Byline component.
- * Renders visible institutional author attribution linked to /about (E-E-A-T Quality Gate)
+ * Renders visible author attribution (Muhammad Haris) linked to /about (E-E-A-T Quality Gate)
  * and formatted publication and update dates with 1:1 schema parity.
  * Default link target: href="/about"
  */
 export function ArticleDateByline({
   datePublished,
   lastModified,
-  authorName = "CalcMyPower Technical Publishing",
-  authorUrl = "/about",
+  authorName = AUTHOR.name,
+  authorUrl = AUTHOR.path,
   authorHref,
   showAuthor = true,
   codeStandard,
