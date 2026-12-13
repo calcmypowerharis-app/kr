@@ -24,6 +24,24 @@ describe("House & RV Generator Size Charts (Single Source of Truth)", () => {
     });
   });
 
+  it("ensures every house chart suggested class range contains its calculated planning watts", () => {
+    for (const row of HOUSE_GENERATOR_SIZE_CHART) {
+      const roundedPlanning = Math.round(row.planningWatts);
+      if (!row.exceptionReason) {
+        expect(
+          roundedPlanning,
+          `${row.id} planningWatts (${roundedPlanning}) is below minWatts (${row.minWatts})`
+        ).toBeGreaterThanOrEqual(row.minWatts);
+        expect(
+          roundedPlanning,
+          `${row.id} planningWatts (${roundedPlanning}) exceeds maxWatts (${row.maxWatts})`
+        ).toBeLessThanOrEqual(row.maxWatts);
+      }
+      expect(row.suggestedClass).toContain(row.minWatts.toLocaleString("en-US"));
+      expect(row.suggestedClass).toContain(row.maxWatts.toLocaleString("en-US"));
+    }
+  });
+
   it("computes every RV worked example directly from DEFAULT_APPLIANCES and calculateGeneratorSize", () => {
     expect(RV_GENERATOR_WORKED_EXAMPLES.length).toBe(3);
     RV_WORKED_EXAMPLE_SPECS.forEach((spec, idx) => {

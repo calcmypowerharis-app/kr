@@ -7,7 +7,10 @@ import {
 export interface HouseChartSpec {
   id: string;
   label: string;
-  suggestedClass: string;
+  minWatts: number;
+  maxWatts: number;
+  unitLabel: string;
+  exceptionReason?: string;
   items: { id: string; quantity: number }[];
 }
 
@@ -17,14 +20,27 @@ export interface HouseChartRow {
   runningWatts: number;
   startingWatts: number;
   planningWatts: number;
+  minWatts: number;
+  maxWatts: number;
+  exceptionReason?: string;
   suggestedClass: string;
+}
+
+export function formatClassRange(
+  minWatts: number,
+  maxWatts: number,
+  unitLabel: string
+): string {
+  return `${minWatts.toLocaleString("en-US")} to ${maxWatts.toLocaleString("en-US")} W ${unitLabel}`;
 }
 
 export const HOUSE_CHART_SPECS: HouseChartSpec[] = [
   {
     id: "essentials_only",
     label: "Essentials only (fridge, LED lights, Wi-Fi, phone)",
-    suggestedClass: "2,000 to 3,000 W inverter portable",
+    minWatts: 1700,
+    maxWatts: 2500,
+    unitLabel: "inverter portable",
     items: [
       { id: "refrigerator_freezer_modern", quantity: 1 },
       { id: "led_lighting_room", quantity: 4 },
@@ -35,7 +51,9 @@ export const HOUSE_CHART_SPECS: HouseChartSpec[] = [
   {
     id: "essentials_well_pump",
     label: "Essentials plus 1/2 HP well pump",
-    suggestedClass: "3,500 to 5,000 W dual-voltage portable",
+    minWatts: 3500,
+    maxWatts: 5000,
+    unitLabel: "dual-voltage portable",
     items: [
       { id: "refrigerator_freezer_modern", quantity: 1 },
       { id: "well_pump_half_hp", quantity: 1 },
@@ -47,7 +65,9 @@ export const HOUSE_CHART_SPECS: HouseChartSpec[] = [
   {
     id: "essentials_window_ac",
     label: "Essentials plus 12,000 BTU window AC",
-    suggestedClass: "4,000 to 5,500 W portable",
+    minWatts: 3800,
+    maxWatts: 5500,
+    unitLabel: "portable",
     items: [
       { id: "refrigerator_freezer_modern", quantity: 1 },
       { id: "window_ac_12k", quantity: 1 },
@@ -59,7 +79,9 @@ export const HOUSE_CHART_SPECS: HouseChartSpec[] = [
   {
     id: "central_ac_managed",
     label: "3-ton central AC with load management",
-    suggestedClass: "14,000 to 16,000 W standby",
+    minWatts: 13500,
+    maxWatts: 16000,
+    unitLabel: "standby",
     items: [
       { id: "refrigerator_freezer_modern", quantity: 1 },
       { id: "furnace_blower_half_hp", quantity: 1 },
@@ -71,7 +93,9 @@ export const HOUSE_CHART_SPECS: HouseChartSpec[] = [
   {
     id: "whole_house_managed",
     label: "Whole house with load management",
-    suggestedClass: "22,000 to 26,000 W standby",
+    minWatts: 24000,
+    maxWatts: 28000,
+    unitLabel: "standby",
     items: [
       { id: "refrigerator_freezer_modern", quantity: 1 },
       { id: "furnace_blower_half_hp", quantity: 1 },
@@ -117,7 +141,10 @@ export const HOUSE_GENERATOR_SIZE_CHART: HouseChartRow[] = HOUSE_CHART_SPECS.map
       runningWatts: output.totalRunningWatts,
       startingWatts: output.peakStartingDemand,
       planningWatts: output.planningCapacityWatts,
-      suggestedClass: spec.suggestedClass,
+      minWatts: spec.minWatts,
+      maxWatts: spec.maxWatts,
+      exceptionReason: spec.exceptionReason,
+      suggestedClass: formatClassRange(spec.minWatts, spec.maxWatts, spec.unitLabel),
     };
   }
 );

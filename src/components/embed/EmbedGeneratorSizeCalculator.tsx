@@ -125,7 +125,7 @@ export function EmbedGeneratorSizeCalculator() {
                 Recommended Generator Capacity (with 25% headroom)
               </p>
               <p className="text-2xl sm:text-3xl font-bold text-slate-900 font-mono">
-                {result.planningCapacityWatts.toLocaleString("en-US")} W
+                {Math.round(result.planningCapacityWatts).toLocaleString("en-US")} W
               </p>
             </div>
             <p className="text-sm font-semibold text-blue-700 font-mono">
