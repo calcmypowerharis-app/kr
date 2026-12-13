@@ -25,7 +25,7 @@ export interface HardwareProduct {
 export interface HardwareCluster {
   clusterTitle: string;
   subtitle: string;
-  items: [HardwareProduct, HardwareProduct, HardwareProduct];
+  items: HardwareProduct[];
 }
 
 export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
