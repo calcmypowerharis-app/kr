@@ -247,7 +247,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition"
+                className="min-h-[24px] inline-flex items-center text-xs font-semibold text-blue-600 hover:text-blue-800 transition"
               >
                 Reset to Defaults
               </button>

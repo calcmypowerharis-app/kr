@@ -351,7 +351,7 @@ export const InverterSizeCalculator: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedAppliances([])}
-                  className="text-xs font-semibold text-red-600 hover:text-red-700 transition"
+                  className="min-h-[24px] inline-flex items-center text-xs font-semibold text-red-600 hover:text-red-700 transition"
                 >
                   Clear All
                 </button>

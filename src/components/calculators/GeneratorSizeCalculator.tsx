@@ -704,7 +704,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleRemoveItem(item.id)}
-                            className="text-slate-400 hover:text-red-600 p-1 rounded-md transition"
+                            className="text-slate-400 hover:text-red-600 min-w-[24px] min-h-[24px] inline-flex items-center justify-center p-1.5 rounded-md transition"
                             title={`Remove ${item.name}`}
                             aria-label={`Remove ${item.name}`}
                           >
@@ -881,7 +881,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label htmlFor="custom-no-surge" className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+            <label htmlFor="custom-no-surge" className="inline-flex items-center gap-2 min-h-[24px] text-xs text-slate-600 cursor-pointer">
               <input
                 type="checkbox"
                 id="custom-no-surge"

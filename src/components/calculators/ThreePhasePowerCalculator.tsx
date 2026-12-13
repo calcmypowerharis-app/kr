@@ -494,7 +494,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                 setPowerFactor(parseFloat(e.target.value));
                 setActiveScenarioId("");
               }}
-              className="w-full accent-blue-600 cursor-pointer"
+              className="w-full min-h-[24px] accent-blue-600 cursor-pointer"
             />
 
             {/* Quick PF helper buttons */}

@@ -375,7 +375,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
+              className="min-h-[24px] flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
             >
               <span>{showAdvanced ? "Hide Equipment & Loss Parameters" : "Adjust Panel Wattage & Planning Performance Factor"}</span>
             </button>

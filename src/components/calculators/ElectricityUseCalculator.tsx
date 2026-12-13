@@ -286,7 +286,7 @@ export const ElectricityUseCalculator: React.FC = () => {
               <label htmlFor="elec-rate" className="font-semibold text-slate-700 flex items-center gap-1.5">
                 <span>Optional Utility Rate</span>
               </label>
-              <label htmlFor="enable-cost" className="inline-flex items-center gap-1 cursor-pointer">
+              <label htmlFor="enable-cost" className="inline-flex items-center gap-1.5 min-h-[24px] cursor-pointer">
                 <input
                   id="enable-cost"
                   name="enableCost"
@@ -398,7 +398,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                         onChange={(e) => handleUpdateAppliance(app.id, "name", e.target.value)}
                         placeholder="Appliance Name"
                         aria-label={`Appliance ${index + 1} Name`}
-                        className="font-bold text-slate-900 text-sm bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-hidden w-full max-w-xs transition"
+                        className="min-h-[24px] font-bold text-slate-900 text-sm bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-hidden w-full max-w-xs transition"
                       />
                     </div>
 
@@ -538,7 +538,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           step="0.05"
                           value={app.dutyCycle ?? 1.0}
                           onChange={(e) => handleUpdateAppliance(app.id, "dutyCycle", e.target.value)}
-                          className="w-full accent-blue-600 cursor-pointer"
+                          className="w-full min-h-[24px] accent-blue-600 cursor-pointer"
                         />
                         <p className="text-xs text-slate-600 leading-tight">
                           For cycling appliances like refrigerators and air conditioners. Effective average power:{" "}

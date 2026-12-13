@@ -280,7 +280,7 @@ export const VoltageDropCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCustomVoltage(!isCustomVoltage)}
-                className="text-xs text-blue-600 hover:underline font-semibold"
+                className="min-h-[24px] inline-flex items-center text-xs text-blue-600 hover:underline font-semibold"
               >
                 {isCustomVoltage ? "Choose Preset" : "Enter Custom Voltage"}
               </button>
