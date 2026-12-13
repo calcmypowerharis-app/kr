@@ -18,12 +18,18 @@ import {
 } from "@/lib/calculators/generator-size";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
 import { ContinuousPowerGuideSection } from "@/components/content/ContinuousPowerGuideSection";
-import { HOUSE_GENERATOR_SIZE_CHART } from "@/lib/calculators/generator-size-chart";
+import {
+  HOUSE_GENERATOR_SIZE_CHART,
+  HOUSE_QUICK_ANSWER_SUMMARY,
+  HOUSE_FAQ_DATA,
+} from "@/lib/calculators/generator-size-chart";
+
+const HOUSE_META_DESC =
+  "Minimal essentials fit 1,700-2,500 W; essentials with a furnace and well pump need 4,500-6,500 W; load-managed whole-house standby runs 18-22 kW.";
 
 export const metadata: Metadata = {
   title: "What Size Generator Do I Need for My House?",
-  description:
-    "Most homes need 3,500-5,000 running watts for essentials, 5,000-7,500 with a well pump. Free guide with worked example - 5.1 kW model.",
+  description: HOUSE_META_DESC,
   alternates: {
     canonical: "https://calcmypower.com/what-size-generator-do-i-need-for-my-house",
   },
@@ -40,8 +46,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "What Size Generator Do I Need for My House? | CalcMyPower",
-    description:
-      "Most homes need 3,500-5,000 running watts for essentials, 5,000-7,500 with a well pump. Free guide with worked example - 5.1 kW model.",
+    description: HOUSE_META_DESC,
     url: "https://calcmypower.com/what-size-generator-do-i-need-for-my-house",
     type: "article",
     publishedTime: "2026-09-27T08:00:00Z",
@@ -58,41 +63,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "What Size Generator Do I Need for My House? | CalcMyPower",
-    description:
-      "Most homes need 3,500-5,000 running watts for essentials, 5,000-7,500 with a well pump. Free guide with worked example - 5.1 kW model.",
+    description: HOUSE_META_DESC,
     images: [
       "https://calcmypower.com/images/articles/standby-generator-home-installation.webp",
     ],
   },
 };
 
-const FAQ_DATA = [
-  {
-    question: "What size generator do I need for a house?",
-    answer:
-      "Essential circuits need 3,500 to 5,000 running watts, or 5,000 to 7,500 watts with a sump or well pump. Adding central air conditioning takes a portable unit to 9,000 to 12,000 watts, and whole-home standby systems run 18 to 24 kW.",
-  },
-  {
-    question: "Is a 5,000-watt generator enough for a house?",
-    answer:
-      "Yes, for essential circuits such as refrigeration, a gas furnace fan, a sump pump, and lighting. It cannot also run a central air conditioner, electric water heater, or electric clothes dryer.",
-  },
-  {
-    question: "How many watts does a house need during a power outage?",
-    answer:
-      "It depends on which circuits you connect. Critical loads need roughly 2,500 to 4,000 watts, partial backup with pumps 5,000 to 7,500 watts, and whole-home backup with central HVAC 14,000 to 22,000 watts or more.",
-  },
-  {
-    question: "What size generator do I need for a 2,000 sq ft house?",
-    answer:
-      "Square footage does not set the load. A gas-heated 2,000 sq ft home often needs 4,500 to 6,500 watts for essentials, while an all-electric one may need an 18 to 22 kW standby unit for whole-home backup.",
-  },
-  {
-    question: "What is the difference between running watts and starting watts?",
-    answer:
-      "Running watts are the continuous power during normal operation. Starting watts are the 1 to 3 second surge, often two to three times running power, that a motor needs to start from a stop.",
-  },
-];
+const FAQ_DATA = HOUSE_FAQ_DATA;
 
 export default function GeneratorSizingGuidePage() {
   const articleSchema = generateArticleSchema({
@@ -224,7 +202,7 @@ export default function GeneratorSizingGuidePage() {
             {/* Direct Answer / Opening Section */}
             <section className="space-y-4">
               <p className="text-lg font-medium text-slate-900 leading-relaxed">
-                Most homes need <strong>3,500 to 5,000 running watts</strong> for essentials, <strong>5,000 to 7,500 watts</strong> with a well pump, and <strong>18 to 24 kW</strong> for whole-house standby backup.
+                {HOUSE_QUICK_ANSWER_SUMMARY.text}
               </p>
 
               <p>
@@ -473,8 +451,8 @@ export default function GeneratorSizingGuidePage() {
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Backup size</td>
-                      <td className="p-3">About 3,500 to 4,500 W</td>
-                      <td className="p-3">About 18,000 to 22,000 W for whole-home backup</td>
+                      <td className="p-3">About {HOUSE_QUICK_ANSWER_SUMMARY.wellPumpRange} (with furnace)</td>
+                      <td className="p-3">About {HOUSE_QUICK_ANSWER_SUMMARY.wholeHouseRange} (load-managed)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -503,8 +481,8 @@ export default function GeneratorSizingGuidePage() {
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3">Feature</th>
-                      <th className="p-3">Portable (3 to 12 kW)</th>
-                      <th className="p-3">Standby (14 to 26 kW)</th>
+                      <th className="p-3">Portable (1.7 to 12 kW)</th>
+                      <th className="p-3">Standby ({HOUSE_QUICK_ANSWER_SUMMARY.wholeHouseKwRange} load-managed)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
@@ -578,13 +556,13 @@ export default function GeneratorSizingGuidePage() {
                   <tbody className="divide-y divide-slate-200 bg-white">
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">200A (240V)</td>
-                      <td className="p-3">14 to 22 kW</td>
-                      <td className="p-3">Managed essential or whole-house loads with HVAC shedding</td>
+                      <td className="p-3">{HOUSE_QUICK_ANSWER_SUMMARY.wholeHouseKwRange}</td>
+                      <td className="p-3">Load-managed whole-house backup (13.5 to 16 kW for 3-ton AC essentials)</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">400A (240V)</td>
-                      <td className="p-3">22 to 26 kW (with shedding) or larger</td>
-                      <td className="p-3">Dual 200A transfer switches or NEC 220 load calculation</td>
+                      <td className="p-3">{HOUSE_QUICK_ANSWER_SUMMARY.wholeHouseKwRange} (shedding) or 26+ kW</td>
+                      <td className="p-3">Dual 200A transfer switches or NEC 220 load calculation for larger all-electric homes</td>
                     </tr>
                   </tbody>
                 </table>

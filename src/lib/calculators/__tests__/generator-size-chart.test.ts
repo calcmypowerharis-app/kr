@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import {
   HOUSE_CHART_SPECS,
   HOUSE_GENERATOR_SIZE_CHART,
+  HOUSE_QUICK_ANSWER_SUMMARY,
+  HOUSE_FAQ_DATA,
   RV_WORKED_EXAMPLE_SPECS,
   RV_GENERATOR_WORKED_EXAMPLES,
   buildAppliancesFromSpec,
@@ -40,6 +42,53 @@ describe("House & RV Generator Size Charts (Single Source of Truth)", () => {
       expect(row.suggestedClass).toContain(row.minWatts.toLocaleString("en-US"));
       expect(row.suggestedClass).toContain(row.maxWatts.toLocaleString("en-US"));
     }
+  });
+
+  it("ensures all house FAQ and quick-answer ranges overlap their matching chart row", () => {
+    const parseWattRanges = (text: string): [number, number][] => {
+      const out: [number, number][] = [];
+      const wMatches = text.matchAll(/(\d[\d,]*)\s+to\s+(\d[\d,]*)\s+W\b/g);
+      for (const m of wMatches) {
+        out.push([Number(m[1].replace(/,/g, "")), Number(m[2].replace(/,/g, ""))]);
+      }
+      const kwMatches = text.matchAll(/(\d[\d,]*)\s+to\s+(\d[\d,]*)\s+kW\b/g);
+      for (const m of kwMatches) {
+        out.push([
+          Number(m[1].replace(/,/g, "")) * 1000,
+          Number(m[2].replace(/,/g, "")) * 1000,
+        ]);
+      }
+      return out;
+    };
+
+    const rowMap = new Map(HOUSE_GENERATOR_SIZE_CHART.map((r) => [r.id, r]));
+    const overlaps = (a: [number, number], b: [number, number]) =>
+      a[0] <= b[1] && b[0] <= a[1];
+
+    const textsToCheck = [
+      HOUSE_QUICK_ANSWER_SUMMARY.text,
+      ...HOUSE_FAQ_DATA.map((f) => f.answer),
+    ];
+
+    for (const txt of textsToCheck) {
+      const ranges = parseWattRanges(txt);
+      for (const range of ranges) {
+        const matchingRows = HOUSE_GENERATOR_SIZE_CHART.filter((r) =>
+          overlaps(range, [r.minWatts, r.maxWatts])
+        );
+        expect(
+          matchingRows.length,
+          `Range ${range[0]}-${range[1]} W in "${txt}" does not overlap any house chart row`
+        ).toBeGreaterThanOrEqual(1);
+      }
+    }
+
+    expect(
+      overlaps(
+        [rowMap.get("whole_house_managed")!.minWatts, rowMap.get("whole_house_managed")!.maxWatts],
+        [18000, 22000]
+      )
+    ).toBe(true);
   });
 
   it("computes every RV worked example directly from DEFAULT_APPLIANCES and calculateGeneratorSize", () => {

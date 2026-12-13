@@ -546,7 +546,7 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     shortTitle: "House Generator Sizing Guide",
     metaTitle: "What Size Generator Do I Need for My House?",
     metaDescription:
-      "Most homes need 3,500-5,000 running watts for essentials, 5,000-7,500 with a well pump. Free guide with worked example - 5.1 kW model.",
+      "Minimal essentials fit 1,700-2,500 W; essentials with a furnace and well pump need 4,500-6,500 W; load-managed whole-house standby runs 18-22 kW.",
     cluster: "generators",
     parentCalculatorPath: "/generator-size-calculator",
     scenarioLink: "/generator-size-calculator",
