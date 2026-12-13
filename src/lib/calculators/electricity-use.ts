@@ -513,39 +513,33 @@ export function calculateElectricityCost(
  */
 export const ELECTRICITY_USE_FAQS = [
   {
-    question: "How do I calculate electricity usage from Watts and hours?",
+    question: "How do I calculate electricity usage from watts and hours?",
     answer:
-      "Multiply the device wattage by the number of hours it runs per day to find daily Watt-hours (Wh). Divide that number by 1,000 to convert to kilowatt-hours (kWh): Daily kWh = (Watts × Hours) ÷ 1,000. For example, a 200-watt computer running for 8 hours uses (200 × 8) ÷ 1,000 = 1.6 kWh per day.",
-  },
-  {
-    question: "How do I calculate kWh from appliance Watts?",
-    answer:
-      "Because 1 kilowatt equals 1,000 Watts, divide the appliance wattage by 1,000 to find kilowatts (kW), then multiply by operating hours: kWh = (Watts ÷ 1,000) × Hours. A 1,500-watt heater running for 2 hours equals 1.5 kW × 2 hours = 3.0 kWh.",
+      "Multiply watts by hours to get watt-hours, then divide by 1,000 for kWh: kWh = (Watts × Hours) ÷ 1,000. A 200-watt computer running 8 hours uses (200 × 8) ÷ 1,000 = 1.6 kWh per day.",
   },
   {
     question: "How do I calculate monthly electricity usage?",
     answer:
-      "Multiply daily kilowatt-hours by the number of days in the month (typically 30 for standardized planning): Monthly kWh = Daily kWh × 30. If your home uses 30 kWh per day, your monthly consumption is 30 × 30 = 900 kWh per month.",
+      "Multiply daily kWh by the days in the month, usually 30: Monthly kWh = Daily kWh × 30. A home using 30 kWh per day uses about 900 kWh per month.",
   },
   {
-    question: "How do I calculate electricity cost from kilowatt-hours?",
+    question: "How do I calculate electricity cost from kWh?",
     answer:
-      "Multiply total kilowatt-hours by your utility company volumetric rate in dollars per kilowatt-hour: Cost ($) = kWh × ($/kWh). If your air conditioner consumes 300 kWh in July and your rate is $0.16 per kWh, the energy charge is 300 × $0.16 = $48.00.",
+      "Multiply kWh by your rate in dollars per kWh: Cost = kWh × rate. An air conditioner that uses 300 kWh in July at $0.16 per kWh adds 300 × $0.16 = $48.00 in energy charges.",
   },
   {
-    question: "Why does an appliance not always consume its rated wattage?",
+    question: "Why does an appliance not always use its rated wattage?",
     answer:
-      "Nameplate ratings represent the maximum power an appliance draws under peak operating stress. In practice, devices with variable motors, inverter compressors, or electronic power management modulate power draw based on workload and temperature, consuming less than nameplate maximums during normal operation.",
+      "A nameplate shows maximum draw. Variable-speed motors, inverter compressors, and thermostat cycling often draw less, so a plug-in meter gives a more accurate number than the label.",
   },
   {
-    question: "What is the difference between power in Watts and energy in Watt-hours?",
+    question: "What is the difference between watts and watt-hours?",
     answer:
-      "Watts (W) and kilowatts (kW) measure power, which is the instantaneous rate of electrical energy flow. Watt-hours (Wh) and kilowatt-hours (kWh) measure energy, which is the total quantity of electricity consumed over duration. A 1,000W microwave running for 6 minutes (0.1 hours) consumes only 100 Watt-hours (0.1 kWh).",
+      "Watts measure power, the rate of energy use at one moment. Watt-hours measure energy used over time. A 1,000-watt microwave running 6 minutes (0.1 hour) uses 100 Wh, or 0.1 kWh.",
   },
   {
     question: "How many kWh does the average American home use per month?",
     answer:
-      "About 890 to 900 kWh per month, according to the U.S. Energy Information Administration (EIA Form EIA-861M), with an average electric bill of roughly $155 to $165 per month depending on state rates and climate.",
+      "About 890 to 900 kWh per month, according to the U.S. Energy Information Administration (EIA). The average bill is roughly $155 to $165, depending on state rates and climate.",
   },
 ];
-

@@ -19,7 +19,6 @@ import {
   Lightbulb,
   Snowflake,
   Layers,
-  HelpCircle,
 } from "lucide-react";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { FormulaSection } from "@/components/calculators/FormulaSection";
@@ -276,7 +275,7 @@ export const ElectricityUseCalculator: React.FC = () => {
               >
                 <div className="font-bold truncate">{preset.name}</div>
                 <div className={`text-[10px] truncate mt-0.5 ${isActive ? "text-blue-100" : "text-slate-500"}`}>
-                  {preset.appliances.length} items
+                  {preset.appliances.length} {preset.appliances.length === 1 ? "item" : "items"}
                 </div>
               </button>
             );
@@ -289,7 +288,7 @@ export const ElectricityUseCalculator: React.FC = () => {
         <div className="flex items-center justify-between text-xs font-bold text-slate-800 border-b border-slate-200 pb-2">
           <span className="flex items-center gap-1.5">
             <Sliders className="w-3.5 h-3.5 text-blue-600" />
-            <span>Calculation Planning Parameters</span>
+            <span>Period and Rate</span>
           </span>
           <span className="text-slate-400 font-normal">Applicable to all rows</span>
         </div>
@@ -357,7 +356,7 @@ export const ElectricityUseCalculator: React.FC = () => {
           </div>
         </div>
         <p className="text-[11px] text-slate-500 leading-relaxed">
-          Note: An illustrative rate of $0.16/kWh is preloaded for quick estimation. Electricity rates vary significantly by state and utility.
+          The $0.16/kWh starting rate is an example. Replace it with the rate on your bill.
         </p>
       </div>
 
@@ -799,32 +798,6 @@ export const ElectricityUseCalculator: React.FC = () => {
         </div>
       )}
 
-      {/* Helpful Companion Educational Guide Card */}
-      <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200/90 space-y-2 text-xs">
-        <div className="font-bold text-blue-950 flex items-center gap-1.5">
-          <HelpCircle className="w-4 h-4 text-blue-600" />
-          <span>Understanding Watt-Hours vs. Power Costs</span>
-        </div>
-        <p className="text-slate-600 leading-relaxed">
-          Learn how to measure appliance draw and convert watts to watt-hours in our educational guide, or calculate your utility bill expenses directly:
-        </p>
-        <div className="flex flex-col gap-1.5 pt-1">
-          <Link
-            href="/what-is-a-watt-hour"
-            className="inline-flex items-center gap-1 text-blue-700 font-bold hover:underline"
-          >
-            <span>What Is a Watt-Hour (Wh)? Guide &rarr;</span>
-          </Link>
-          <Link
-            href="/electricity-cost-calculator"
-            className="inline-flex items-center gap-1 text-blue-700 font-bold hover:underline"
-          >
-            <span>Electricity Bill &amp; Cost Calculator &rarr;</span>
-          </Link>
-        </div>
-      </div>
-
-
     </div>
   );
 
@@ -832,7 +805,7 @@ export const ElectricityUseCalculator: React.FC = () => {
     <CalculatorShell
       title="Electricity Usage Calculator"
       badge="Appliance Energy & kWh Audit"
-      description="Calculate appliance electricity usage in Watt-hours (Wh) and kilowatt-hours (kWh) from running wattage, daily hours, quantities, and duty cycles. Select starter scenarios or customize individual appliances to audit daily and monthly energy consumption and optional power costs."
+      description="Electricity use in kWh = watts × hours ÷ 1,000. A 200 W computer running 8 hours uses 1.6 kWh per day, or about 48 kWh per month. Enter your own appliances below to get daily kWh, monthly kWh, and an optional cost."
       category="Electrical Circuits"
       calculatorSlug="electricity-use-calculator"
       onReset={handleReset}
@@ -852,230 +825,89 @@ export const ElectricityUseCalculator: React.FC = () => {
           />
         </div>
         <p className="text-xs text-slate-500 text-center py-1">
-          Figure 1: Evaluating residential electricity consumption across major appliances and monitoring cumulative kilowatt-hours (kWh).
+          Figure 1: Household appliances and a home energy monitor showing cumulative kWh.
         </p>
       </div>
 
       {/* Methodology & Formulas */}
       <FormulaSection
-        title="Electricity Consumption Formulas & Units Explained"
-        description="Electrical energy measures the accumulated power consumed by a circuit over time. Grounded in basic electrical physics and U.S. Department of Energy (DOE) accounting standards."
+        title="Electricity Use Formula"
+        description="Energy is power multiplied by time. Utilities bill in kWh, so watt-hours are divided by 1,000."
         formulaDisplay="Daily Energy (Wh) = Power (W) × Duty Cycle × Hours per Day × Quantity | Daily kWh = Wh ÷ 1,000 | Monthly kWh = (Daily kWh) × Days"
         variables={[
-          {
-            symbol: "P",
-            name: "Rated Power",
-            unit: "Watts (W)",
-            description: "Instantaneous rate of electrical power consumed by the device, stated on the equipment nameplate.",
-          },
-          {
-            symbol: "t",
-            name: "Operating Duration",
-            unit: "Hours per Day (h)",
-            description: "Number of active run-time hours the equipment operates during a typical 24-hour day.",
-          },
-          {
-            symbol: "DC",
-            name: "Cycling Duty Factor",
-            unit: "Decimal (0.01 to 1.0)",
-            description: "Fraction of time that thermostatically controlled cycling loads (like refrigerators and air conditioners) actively run.",
-          },
-          {
-            symbol: "Qty",
-            name: "Unit Count",
-            unit: "Count",
-            description: "Total number of identical electrical devices operating simultaneously on the circuit or within the household.",
-          },
-          {
-            symbol: "Days",
-            name: "Planning Period",
-            unit: "Days (Typically 30)",
-            description: "Standardized planning duration, typically 30 days for a monthly utility billing cycle.",
-          },
-          {
-            symbol: "Rate",
-            name: "Utility Energy Rate",
-            unit: "$ / kWh",
-            description: "Volumetric energy charge per kilowatt-hour billed by your electric utility provider.",
-          },
+          { symbol: "P", name: "Rated Power", unit: "Watts (W)", description: "Running power from the nameplate or a plug-in meter." },
+          { symbol: "t", name: "Operating Time", unit: "Hours per day", description: "Hours the appliance actually runs in a typical day." },
+          { symbol: "DC", name: "Duty Cycle", unit: "Decimal (0.01 to 1.0)", description: "Share of the time a cycling load, such as a refrigerator compressor, is running." },
+          { symbol: "Qty", name: "Unit Count", unit: "Count", description: "Number of identical devices." },
+          { symbol: "Days", name: "Period", unit: "Days (30 default)", description: "Days in the billing period." },
+          { symbol: "Rate", name: "Utility Rate", unit: "$ / kWh", description: "Energy charge on your bill." },
         ]}
         notes={[
-          "Instantaneous Power vs Cumulative Energy: Power (Watts or kW) measures the instantaneous flow rate of electricity. Energy (Watt-hours or kWh) measures the accumulated volume of work performed over time.",
-          "Thermostatic Duty Cycles: Cycling appliances like refrigerators, freezers, and heat pumps do not draw continuous maximum nameplate power for 24 hours. A refrigerator rated at 150W with a 33% duty cycle averages roughly 50W over time.",
+          "A refrigerator rated at 150 W with a 35% duty cycle averages about 52 W, or roughly 1.26 kWh per day, not 3.6 kWh.",
         ]}
       />
-
-      {/* Power vs Energy Direct Educational Comparison */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <Zap className="w-5 h-5 text-amber-500" />
-          <span>Understanding Power vs. Energy: Watts vs. Watt-Hours</span>
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div className="font-bold text-slate-900 flex items-center justify-between">
-              <span>Electrical Power (Watts / kW)</span>
-              <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-[11px]">Instantaneous Rate</span>
-            </div>
-            <p className="text-slate-600 leading-relaxed">
-              Power is the speed at which electrical energy flows right now. A 100-watt light bulb demands 100 Joules of energy per second while illuminated. 1 kilowatt (kW) equals 1,000 Watts.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div className="font-bold text-slate-900 flex items-center justify-between">
-              <span>Electrical Energy (Watt-Hours / kWh)</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[11px]">Cumulative Volume</span>
-            </div>
-            <p className="text-slate-600 leading-relaxed">
-              Energy is the total accumulated volume of electrical work delivered over time. If that 100-watt bulb runs for 10 hours, it consumes 1,000 Watt-hours (Wh), which equals 1.0 kilowatt-hour (kWh). Utility companies bill for energy (kWh), not instantaneous power.
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Worked Example Section */}
       <WorkedExampleSection
-        title="Step-by-Step Worked Example: Living Room Entertainment Center"
-        scenario="A household operates an entertainment center consisting of a 100-Watt LED television used 5 hours daily, a 150-Watt audio amplifier used 3 hours daily, and a 15-Watt streaming box operating continuously (24 hours daily). Calculate daily energy, monthly energy, and monthly electricity cost at an illustrative utility rate of $0.16 per kWh."
+        title="Worked Example: Living Room Entertainment Center"
+        scenario="A 100 W television runs 5 hours a day, a 150 W amplifier runs 3 hours, and a 15 W streaming box runs 24 hours. Find daily kWh, monthly kWh, and cost at $0.16 per kWh."
         steps={[
           {
             stepNumber: 1,
-            title: "Calculate Television Daily & Monthly Energy",
-            calculation: "Daily Wh = 100W × 5h = 500 Wh (0.50 kWh/day) | Monthly = 0.50 × 30 = 15.0 kWh",
-            explanation: "Multiply television rated power by daily viewing hours, then multiply by 30 days.",
+            title: "Television",
+            calculation: "100 W × 5 h = 500 Wh = 0.50 kWh/day | × 30 = 15.0 kWh/month",
+            explanation: "Multiply watts by hours, divide by 1,000, then multiply by 30 days.",
           },
           {
             stepNumber: 2,
-            title: "Calculate Audio Amplifier Energy",
-            calculation: "Daily Wh = 150W × 3h = 450 Wh (0.45 kWh/day) | Monthly = 0.45 × 30 = 13.5 kWh",
-            explanation: "Multiply amplifier power by daily operating hours to find daily and monthly kilowatt-hours.",
+            title: "Amplifier",
+            calculation: "150 W × 3 h = 450 Wh = 0.45 kWh/day | × 30 = 13.5 kWh/month",
+            explanation: "Same method with the amplifier's wattage and hours.",
           },
           {
             stepNumber: 3,
-            title: "Calculate Streaming Device Continuous Energy",
-            calculation: "Daily Wh = 15W × 24h = 360 Wh (0.36 kWh/day) | Monthly = 0.36 × 30 = 10.8 kWh",
-            explanation: "Low-wattage devices operating 24 hours continuously accumulate significant energy over a monthly cycle.",
+            title: "Streaming box",
+            calculation: "15 W × 24 h = 360 Wh = 0.36 kWh/day | × 30 = 10.8 kWh/month",
+            explanation: "A small load that runs all day still adds up over a month.",
           },
           {
             stepNumber: 4,
-            title: "Sum Total Consumption and Compute Monthly Cost",
-            calculation: "Total Monthly kWh = 15.0 + 13.5 + 10.8 = 39.3 kWh | Cost = 39.3 × $0.16 = $6.29",
-            explanation: "Summing all appliances provides total energy demand and the estimated electric utility line item.",
+            title: "Total and cost",
+            calculation: "15.0 + 13.5 + 10.8 = 39.3 kWh | 39.3 × $0.16 = $6.29",
+            explanation: "Add the monthly kWh, then multiply by your rate.",
           },
         ]}
-        conclusion="The complete entertainment setup consumes 1,310 Watt-hours (1.31 kWh) per day, resulting in 39.3 kWh per month. At $0.16 per kWh, running this entertainment setup accounts for approximately $6.29 on the monthly electric bill."
+        conclusion="The setup uses 1.31 kWh per day and 39.3 kWh per month, about $6.29 at $0.16 per kWh."
       />
-
-      {/* Common Appliances kWh Usage Reference Table */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
-        <div>
-          <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-            Common appliances: how many kWh do they use?
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed mt-1">
-            Reference table showing daily electrical consumption for standard household appliances based on continuous wattage, daily run time, and duty cycles:
-          </p>
-        </div>
-
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
-            <thead className="bg-slate-50 text-slate-700 font-bold">
-              <tr>
-                <th className="py-3 px-4">Appliance</th>
-                <th className="py-3 px-4">Running Power</th>
-                <th className="py-3 px-4">Daily Usage / Duty Cycle</th>
-                <th className="py-3 px-4">Calculation</th>
-                <th className="py-3 px-4 font-mono">Daily Energy</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">LED TV</td>
-                <td className="py-2.5 px-4 font-mono">100W</td>
-                <td className="py-2.5 px-4">5 hours/day</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">100W × 5h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">0.50 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Audio amplifier</td>
-                <td className="py-2.5 px-4 font-mono">150W</td>
-                <td className="py-2.5 px-4">3 hours/day</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">150W × 3h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">0.45 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Streaming box</td>
-                <td className="py-2.5 px-4 font-mono">15W</td>
-                <td className="py-2.5 px-4">24 hours/day (continuous)</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">15W × 24h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">0.36 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Computer</td>
-                <td className="py-2.5 px-4 font-mono">200W</td>
-                <td className="py-2.5 px-4">8 hours/day</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">200W × 8h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">1.60 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Space heater</td>
-                <td className="py-2.5 px-4 font-mono">1500W</td>
-                <td className="py-2.5 px-4">2 hours/day</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">1500W × 2h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">3.00 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Microwave</td>
-                <td className="py-2.5 px-4 font-mono">1000W</td>
-                <td className="py-2.5 px-4">0.1 hour/day (6 min)</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">1000W × 0.1h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">0.10 kWh/day</td>
-              </tr>
-              <tr className="hover:bg-slate-50/70 transition">
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Refrigerator</td>
-                <td className="py-2.5 px-4 font-mono">150W (nameplate)</td>
-                <td className="py-2.5 px-4">33% duty cycle (~50W average)</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">~50W × 24h</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-blue-700">~1.20 kWh/day</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-xs text-slate-500 italic">
-          These are the same figures used in the worked example above: add your own appliances in the calculator.
-        </p>
-      </section>
 
       {/* Assumptions Section */}
       <AssumptionsSection
-        title="Calculation Assumptions & Engineering Limitations"
-        description="Standard energy accounting provides dependable preliminary planning figures. Real-world utility billing and appliance consumption involve the following operational factors:"
+        title="Assumptions That Change the Answer"
+        description="These inputs move the result most."
         assumptions={[
           {
-            parameter: "Standardized Monthly Planning Period",
-            defaultVal: "30 Days",
-            realisticRange: "28 to 31 Days",
-            impact: "Utility billing cycles vary from 28 to 33 calendar days. Calculations use 30 days as a standard reference month.",
+            parameter: "Days in the period",
+            defaultVal: "30 days",
+            realisticRange: "28 to 31 days",
+            impact: "Billing cycles vary, so a 30-day month is a reference value.",
           },
           {
-            parameter: "Appliance Nameplate vs Actual Draw",
-            defaultVal: "Nameplate Rating",
-            realisticRange: "50% to 100% of Nameplate",
-            impact: "Nameplate labels indicate maximum rated power draw under full design load. Real running power is typically lower unless under peak stress.",
+            parameter: "Nameplate vs actual draw",
+            defaultVal: "Nameplate rating",
+            realisticRange: "50% to 100% of nameplate",
+            impact: "A nameplate shows maximum draw. Most devices run below it, so a plug-in meter gives a better number.",
           },
           {
-            parameter: "Thermostatic Compressor Duty Cycle",
-            defaultVal: "30% to 50%",
+            parameter: "Compressor duty cycle",
+            defaultVal: "35% (refrigerator)",
             realisticRange: "15% to 90%",
-            impact: "Refrigerators, freezers, and air conditioners cycle intermittently. Duty cycle varies with ambient temperature, insulation, and door openings.",
+            impact: "Duty cycle rises with heat, door openings, and poor insulation.",
           },
           {
-            parameter: "Electric Utility Energy Charge",
+            parameter: "Utility rate",
             defaultVal: "$0.16 / kWh",
             realisticRange: "$0.10 to $0.45 / kWh",
-            impact: "Calculations reflect volumetric energy consumption charges. Actual utility bills include fixed base connection fees, demand charges, and local taxes.",
+            impact: "The estimate covers energy charges only. Fixed fees, demand charges, and taxes are extra.",
           },
         ]}
       />
@@ -1085,12 +917,11 @@ export const ElectricityUseCalculator: React.FC = () => {
 
       {/* Safety & Compliance Disclaimer */}
       <DisclaimerSection
-        title="Electrical Planning & Sizing Disclaimer"
+        title="Planning Disclaimer"
         points={[
-          "This calculator estimates electrical energy consumption (Watt-hours and kilowatt-hours) for preliminary planning, budgeting, and energy conservation purposes.",
-          "Energy consumption calculations (kWh) do not size electrical conductors, circuit breakers, or service entrance equipment. Conductor wire gauge and overcurrent protection must be sized based on peak continuous current under the National Electrical Code (NEC Article 210 and 215).",
-          "Actual utility bills may differ due to tiered rate brackets, time-of-use (TOU) peak pricing schedules, fuel adjustments, and fixed customer distribution fees.",
-          "For physical electrical wiring, circuit additions, panel upgrades, or solar battery storage sizing, always consult a licensed electrician or qualified professional engineer.",
+          "This calculator estimates energy use (Wh and kWh) for budgeting and planning. It does not size conductors, breakers, or service equipment, which depend on peak continuous current under the National Electrical Code (NEC Articles 210 and 215).",
+          "Actual bills can differ because of tiered rates, time-of-use pricing, fuel adjustments, and fixed fees.",
+          "For wiring, circuit additions, panel upgrades, or battery storage sizing, consult a licensed electrician or qualified engineer.",
         ]}
       />
 
@@ -1099,37 +930,37 @@ export const ElectricityUseCalculator: React.FC = () => {
         calculators={[
           {
             title: "Watts to Amps Electrical Calculator",
-            description: "Convert electrical power (Watts) to circuit current (Amps) across DC, single-phase 120V/240V, and 3-phase AC systems.",
+            description: "Convert watts to amps for DC, single-phase, and 3-phase circuits.",
             href: "/watts-to-amps-calculator",
             category: "Electrical Circuits",
           },
           {
             title: "Amps to Watts Electrical Calculator",
-            description: "Convert circuit current in Amperes to real electrical power (Watts) and apparent power (Volt-Amperes).",
+            description: "Convert amps to watts and volt-amperes.",
             href: "/amps-to-watts-calculator",
             category: "Electrical Circuits",
           },
           {
             title: "Battery Capacity & Sizing Calculator",
-            description: "Calculate required battery capacity in Amp-hours and Watt-hours to support your daily appliance energy loads.",
+            description: "Size a battery bank in amp-hours and watt-hours for your daily load.",
             href: "/battery-capacity-calculator",
             category: "UPS & Battery",
           },
           {
             title: "Solar System Size Calculator",
-            description: "Estimate how many solar panels you need based on your calculated monthly kilowatt-hour electricity consumption.",
+            description: "Estimate the panels needed to cover your monthly kWh.",
             href: "/solar-system-size-calculator",
             category: "Solar PV",
           },
           {
             title: "Electricity Cost & Utility Bill Calculator",
-            description: "Calculate total electric bill charges from monthly kilowatt-hour consumption with fixed service charges and tiered rates.",
+            description: "Turn monthly kWh into a bill with fixed charges and tiered rates.",
             href: "/electricity-cost-calculator",
             category: "Electrical Circuits",
           },
           {
             title: "What Is a Watt-Hour? (Guide)",
-            description: "Understand the crucial difference between Watts and Watt-Hours, and how energy consumption determines utility billing and battery runtime.",
+            description: "How watts differ from watt-hours, and why it matters for bills and battery runtime.",
             href: "/what-is-a-watt-hour",
             category: "Energy Guide",
           },
