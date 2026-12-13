@@ -32,7 +32,7 @@ export interface HardwareCluster {
 export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
   generators: {
     clusterTitle: "Recommended Power Backup Equipment (Amazon)",
-    subtitle: "Field-tested portable inverter generators, dual-fuel home backup, and transfer switch gear",
+    subtitle: "Portable inverter generators, dual-fuel home backup units, and transfer switch gear",
     items: [
       {
         id: "gen-inverter-quiet",
