@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     url: "https://calcmypower.com/how-long-will-a-100ah-battery-last",
     type: "article",
     publishedTime: "2026-09-29T00:00:00Z",
-    modifiedTime: "2026-09-29T00:00:00Z",
+    modifiedTime: "2026-12-13T00:00:00Z",
     images: [
       {
         url: "https://calcmypower.com/images/articles/12v-100ah-battery-runtime-comparison.webp",
@@ -134,7 +134,7 @@ export default function BatteryRuntimeGuidePage() {
       "Find out how long a 12V 100Ah battery runs a refrigerator, TV, CPAP, or inverter. See realistic runtime hours for LiFePO4 and lead-acid battery banks.",
     url: "https://calcmypower.com/how-long-will-a-100ah-battery-last",
     datePublished: "2026-09-29T00:00:00Z",
-    dateModified: "2026-09-29T00:00:00Z",
+    dateModified: "2026-12-13T00:00:00Z",
     images: [
       "https://calcmypower.com/images/articles/12v-100ah-battery-runtime-comparison.webp",
     ],
@@ -214,7 +214,7 @@ export default function BatteryRuntimeGuidePage() {
                 <span className="text-slate-400">•</span>
                 <ArticleDateByline
                   datePublished="2026-09-29"
-                  lastModified="2026-09-29"
+                  lastModified="2026-12-13"
                   codeStandard="NFPA 70 (NEC) & IEEE Std 485"
                 />
               </div>
@@ -227,7 +227,7 @@ export default function BatteryRuntimeGuidePage() {
                 A 12V 100Ah deep-cycle battery is a standard capacity rating for American backup systems, off-grid cabins, RVs, and marine setups.
               </p>
               <p className="text-base md:text-lg text-slate-600 leading-relaxed font-normal">
-                Yet determining real-world runtime is rarely a single number. Operating hours hinge on battery chemistry, inverter efficiency, discharge rates, and appliance duty cycles.
+                When estimating how long will a battery last, operating hours hinge on battery chemistry, inverter efficiency, discharge rates, and appliance duty cycles.
               </p>
             </header>
 

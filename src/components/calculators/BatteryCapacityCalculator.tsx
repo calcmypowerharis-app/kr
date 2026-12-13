@@ -366,7 +366,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
       badge="Battery Bank Engineering"
       category="Battery & Storage"
       calculatorSlug="battery-capacity-calculator"
-      description="Calculate battery bank voltage, Amp-hours (Ah), nominal energy in Watt-hours (Wh) and kWh, and estimated usable capacity across single, series, parallel, and 2S2P series-parallel configurations. Evaluate an existing battery bank or size required capacity from appliance load wattage and backup runtime."
+      description="Find out how long will a battery last under your load, or calculate battery bank voltage, Amp-hours (Ah), nominal Watt-hours (Wh), and usable capacity across single, series, parallel, and 2S2P configurations."
       onReset={handleReset}
       inputSection={
         <div className="space-y-6">

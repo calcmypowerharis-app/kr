@@ -193,7 +193,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["electricity", "solar", "rv-power"],
     primaryKeyword: "battery capacity calculator",
     formula: "Wh = V × Ah | Wh_usable = Wh × DoD | Ah_req = (P × t) ÷ (V × η × DoD)",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/solar-battery-calculator',
       '/ups-battery-backup-calculator',
@@ -691,7 +691,7 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     primaryKeyword: "12v 100ah battery",
     readingTime: "12 min read",
     datePublished: "2026-09-29",
-    lastModified: "2026-09-29",
+    lastModified: "2026-12-13",
     heroImage: "/images/articles/12v-100ah-battery-runtime-comparison.webp",
     relatedCalculatorPaths: [
       '/ups-battery-backup-calculator',
