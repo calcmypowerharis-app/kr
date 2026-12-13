@@ -484,6 +484,7 @@ describe("CalcMyPower SEO Foundation Guardrails", () => {
         "/terms",
         "/about",
         "/contact",
+        "/embed",
       ]);
     });
   });

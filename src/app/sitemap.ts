@@ -21,13 +21,14 @@ interface SitemapSignal {
 }
 
 const CORE_ROUTE_SIGNALS: Record<
-  "/" | "/calculators" | "/about" | "/contact" | "/privacy" | "/terms",
+  "/" | "/calculators" | "/about" | "/contact" | "/privacy" | "/terms" | "/embed",
   SitemapSignal
 > = {
   "/": { changeFrequency: "weekly", priority: 1.0 },
   "/calculators": { changeFrequency: "weekly", priority: 0.9 },
   "/about": { changeFrequency: "monthly", priority: 0.5 },
   "/contact": { changeFrequency: "monthly", priority: 0.5 },
+  "/embed": { changeFrequency: "monthly", priority: 0.5 },
   "/privacy": { changeFrequency: "monthly", priority: 0.3 },
   "/terms": { changeFrequency: "monthly", priority: 0.3 },
 };
