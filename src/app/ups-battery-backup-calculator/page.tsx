@@ -38,22 +38,22 @@ export default function UpsCalculatorPage() {
     {
       question: "How many hours will a 100Ah battery run an uninterruptible power supply (UPS)?",
       answer:
-        "A 12V 100Ah LiFePO4 battery providing 918 usable Watt-hours will run a 100W load for approximately 9.1 hours. A standard lead-acid 100Ah battery with a 50% depth of discharge will run that same 100W load for approximately 5.1 hours.",
+        "A 12V 100Ah LiFePO4 battery (1,200 Wh) at 85% DoD and 90% inverter efficiency gives 918 usable Wh, or about 9.1 hours at 100W. A lead-acid battery of the same size at 50% DoD and 85% efficiency gives 510 Wh, or about 5.1 hours.",
     },
     {
       question: "What size inverter do I need for my UPS backup?",
       answer:
-        "As a practical planning margin, size your standalone inverter or UPS continuous wattage rating at least 25% above your total continuous load (Continuous Load × 1.25). For example, a 400W continuous load calls for at least a 500W continuous-rated inverter. While NEC branch-circuit rules apply a 125% factor to continuous circuit loads running 3 hours or more, actual UPS and inverter sizing also depends on manufacturer continuous ratings, power factor (VA), and appliance startup surges.",
+        "A practical margin is 25% above your continuous load, so a 400W load calls for at least a 500W continuous-rated inverter. NEC applies a similar 125% factor to continuous circuit loads, but UPS sizing also depends on the manufacturer's continuous rating, VA rating, and startup surges.",
     },
     {
       question: "Why does my lead-acid UPS battery die faster than the calculator says?",
       answer:
-        "Lead-acid batteries suffer from Peukert's effect: the faster you discharge them (high wattage loads), the lower their effective capacity becomes. If you pull a heavy load in under 2 hours, effective capacity can drop by up to 30%.",
+        "Peukert's effect: lead-acid batteries lose effective capacity at high discharge rates, so a heavy load that drains the battery in under 2 hours can run noticeably shorter than the calculation. Age and cold also reduce capacity.",
     },
     {
       question: "Can I replace standard UPS lead-acid batteries with LiFePO4 batteries?",
       answer:
-        "In many consumer UPS units, drop-in replacement 12V LiFePO4 batteries work well if the built-in charging voltage profile is compatible (typically 13.8V float). Verify that the battery's Battery Management System (BMS) can support the maximum discharge current.",
+        "Sometimes. The UPS charger must be compatible with LiFePO4 (typically around 13.8V float for a 12V battery), and the battery's BMS must support the maximum discharge current. Check the UPS and battery manufacturers' documentation first.",
     },
   ]);
 

@@ -411,31 +411,31 @@ export const SOLAR_CHARGE_CONTROLLER_FAQS: ChargeControllerFaqItem[] = [
   {
     question: "How do I calculate what size solar charge controller I need?",
     answer:
-      "For a simplified MPPT planning estimate, divide your total solar array wattage by your battery bank's nominal voltage to estimate charging current. For example, a 400-watt solar array charging a 12-volt battery produces an estimated 33.3 amps of charging current (400W ÷ 12V = 33.3A). An optional illustrative planning buffer (such as 20%) may then be added for planning purposes (resulting in 40A), but the final controller rating and operational limits must always be verified against the manufacturer's official specifications.",
+      "For MPPT, divide array watts by battery voltage to get charging current. A 400W array on a 12V battery gives 33.3A (400 ÷ 12). Adding an optional 20% buffer gives 40A. For PWM, use array short-circuit current (Isc) times 1.25 instead. Confirm the final rating against the manufacturer's datasheet.",
   },
   {
     question: "What size charge controller do I need for a 400W solar array?",
     answer:
-      "For a 400W solar array charging a 12V battery bank, estimated charging current is approximately 33.3 amps (400W ÷ 12V). With an illustrative 20% planning buffer, the planning value is 40.0 amps, meaning an entered controller rating of at least 40A may be appropriate under these stated assumptions. If the battery bank operates at 24V, estimated current drops to 16.7 amps (400W ÷ 24V), where a 20A controller rating is commonly considered. Actual controller selection depends on the manufacturer's specifications and system design.",
+      "On a 12V battery, a 400W array produces about 33.3A, or 40A with a 20% buffer, so choose a 40A class MPPT controller or larger. On a 24V battery the current drops to about 16.7A, and a 20A class controller covers it. Check the controller's maximum PV input voltage as well.",
   },
   {
     question: "What is the difference between MPPT and PWM charge controllers?",
     answer:
-      "An MPPT (Maximum Power Point Tracking) charge controller functions as an intelligent DC-to-DC buck converter. It accepts high array voltage and converts it down to battery charging voltage while increasing charging current, capturing peak module wattage. A PWM (Pulse Width Modulation) controller acts as a direct electronic switch, clamping the solar panel's voltage down near battery voltage. Because PWM cannot convert excess voltage into current, using high-voltage panels with a PWM controller results in unharvested potential energy.",
+      "An MPPT controller is a DC-to-DC converter that steps higher array voltage down to battery voltage and raises current to match. A PWM controller switches the array directly onto the battery, pulling panel voltage down to battery voltage. High-voltage panels on a PWM controller therefore leave usable power unharvested.",
   },
   {
     question: "How does battery voltage affect charge controller current?",
     answer:
-      "Increasing the battery bank voltage reduces the required charging current for the exact same solar wattage. For an 800-watt solar array on a 12V battery, estimated current is 66.7 amps (800W ÷ 12V), requiring a large 70A to 80A controller. On a 24V battery, the current drops to 33.3 amps (800W ÷ 24V), allowing a 40A controller. On a 48V battery, current drops to 16.7 amps (800W ÷ 48V). Higher system voltage allows for smaller conductor gauges and less expensive charge controllers.",
+      "Higher battery voltage means lower current for the same array. An 800W array is 66.7A at 12V, 33.3A at 24V, and 16.7A at 48V. Lower current allows a smaller controller and thinner wire between controller and battery.",
   },
   {
     question: "Why does solar panel voltage increase in cold weather?",
     answer:
-      "Photovoltaic silicon cells have a negative temperature coefficient of open-circuit voltage (Voc). When ambient temperatures drop below Standard Test Conditions (25°C or 77°F), the panel's open-circuit voltage rises. In freezing winter weather, an array's voltage can rise 10% to 15% above its nameplate STC rating. Sizing must calculate the worst-case cold Voc using the module's temperature coefficient (NEC 690.7) to ensure array voltage never exceeds the charge controller's maximum DC input limit.",
+      "Silicon cells have a negative open-circuit voltage (Voc) temperature coefficient, so Voc rises as temperature falls below the 25°C (77°F) test condition. Freezing weather can raise array voltage 10% to 15% or more above nameplate. NEC 690.7 requires accounting for this using the module coefficient or the code table.",
   },
   {
     question: "How do I check solar panel Voc against a charge controller?",
     answer:
-      "First, take the total open-circuit voltage (Voc) of your series-connected solar string at Standard Test Conditions (25°C). Next, calculate the cold-adjusted Voc based on your location's lowest expected ambient temperature and the manufacturer's Voc temperature coefficient (%/°C). Finally, verify that the cold-adjusted Voc is lower than the charge controller's maximum PV input voltage rating (e.g. 100V, 150V, or 250V). Exceeding the controller's maximum PV input voltage can damage the controller and must be avoided.",
+      "Add the Voc of the modules in one series string at 25°C. Multiply by the cold correction for your lowest expected temperature, using the datasheet coefficient. The result must stay below the controller's maximum PV input voltage, such as 100V, 150V, or 250V.",
   },
 ];

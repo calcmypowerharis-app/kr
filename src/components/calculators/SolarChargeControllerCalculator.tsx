@@ -54,71 +54,37 @@ import {
 const RELATED_TOOLS: RelatedTool[] = [
   {
     title: "Solar System Size Calculator",
-    description:
-      "Calculate the solar system size in kW and approximate panel count required to power your home based on monthly kWh electricity consumption.",
+    description: "Estimate array size in kW and panel count from monthly kWh use.",
     href: "/solar-system-size-calculator",
     category: "Solar PV",
   },
   {
     title: "Solar Panels Series vs Parallel Guide",
-    description:
-      "Complete MPPT vs PWM sizing guide covering cold-weather Voc calculations, battery voltage matching, and overpaneling.",
+    description: "How wiring affects array voltage, current, and controller compatibility.",
     href: "/solar-panels-series-vs-parallel",
     category: "Solar Engineering Guide",
   },
   {
     title: "Inverter Size Calculator",
-    description:
-      "Calculate continuous and surge wattage, DC battery current draw, cable gauge (AWG), and fuse sizing across 12V, 24V, and 48V systems.",
+    description: "Continuous and surge watts, DC current, cable gauge, and fuse sizing.",
     href: "/inverter-size-calculator",
     category: "Inverters & DC Sizing",
   },
   {
     title: "Solar Battery Sizing Calculator",
-    description:
-      "Size your off-grid or hybrid battery bank in Amp-hours and Watt-hours based on daily energy consumption and days of autonomy.",
+    description: "Size a battery bank in amp-hours and watt-hours from daily use.",
     href: "/solar-battery-calculator",
     category: "Battery Storage",
   },
   {
     title: "Solar Battery Charging Time Guide",
-    description:
-      "Calculate how long it takes to charge a battery with solar panels. Covers peak sun hours, MPPT vs PWM efficiency, and chemistry absorption stages.",
+    description: "How long solar panels take to charge a battery.",
     href: "/how-long-does-it-take-to-charge-a-battery-with-solar-panels",
     category: "Solar Engineering Guide",
   },
   {
-    title: "Solar Panels in Series vs Parallel",
-    description:
-      "Understand how series and parallel wiring strings affect array operating voltage, short-circuit current, and charge controller compatibility.",
-    href: "/solar-panels-series-vs-parallel",
-    category: "Solar Engineering Guide",
-  },
-  {
-    title: "Solar Panel Tilt Angle Calculator",
-    description:
-      "Calculate optimal seasonal tilt angles and compass orientation for your specific latitude to maximize PV generation.",
-    href: "/solar-panel-tilt-calculator",
-    category: "Solar PV",
-  },
-  {
-    title: "Battery Capacity & Sizing Calculator",
-    description:
-      "Convert battery Amp-hours to Watt-hours, calculate usable storage based on Depth of Discharge, and estimate runtimes.",
-    href: "/battery-capacity-calculator",
-    category: "Battery Storage",
-  },
-  {
-    title: "Watts to Amps Electrical Calculator",
-    description:
-      "Convert real power in Watts to circuit current in Amperes across DC, 120V/240V single-phase, and three-phase circuits.",
-    href: "/watts-to-amps-calculator",
-    category: "Electrical",
-  },
-  {
     title: "Voltage Drop Calculator",
-    description:
-      "Calculate circuit voltage drop and size conductors between solar PV arrays, charge controllers, and battery banks.",
+    description: "Size conductors between the array, controller, and battery.",
     href: "/voltage-drop-calculator",
     category: "Electrical Circuits",
   },
@@ -215,76 +181,57 @@ export const SolarChargeControllerCalculator: React.FC = () => {
   const workedSteps: WorkedStep[] = [
     {
       stepNumber: 1,
-      title: "Identify Total Solar Array Nameplate Wattage",
-      calculation: "Array Power = 400 Watts STC",
-      explanation:
-        "Sum the rated peak power of all solar modules in the array under Standard Test Conditions (STC: 1,000 W/m², 25°C cell temperature).",
+      title: "Array power and battery voltage",
+      calculation: "400 W array, 12 V battery bank",
+      explanation: "Use the total nameplate wattage of all modules and the nominal battery voltage.",
     },
     {
       stepNumber: 2,
-      title: "Determine Nominal Battery Bus Voltage",
-      calculation: "Battery Bus = 12 Volts DC Nominal",
-      explanation:
-        "Select the nominal direct-current operating voltage of the battery storage bank (12V, 24V, or 48V DC).",
+      title: "Nominal charging current (MPPT)",
+      calculation: "400 W ÷ 12 V = 33.33 A",
+      explanation: "An MPPT controller converts higher string voltage down to battery voltage, so current is power divided by battery voltage.",
     },
     {
       stepNumber: 3,
-      title: "Calculate Nominal Charging Current (MPPT DC-DC Conversion)",
-      calculation: "400 Watts ÷ 12 Volts = 33.33 Amps",
-      explanation:
-        "An MPPT charge controller performs step-down DC-to-DC conversion, converting higher PV string voltage down to battery charging voltage while increasing amperage.",
+      title: "Add the optional 20% buffer",
+      calculation: "33.33 A × 1.20 = 40.00 A",
+      explanation: "The buffer covers brief irradiance spikes on cold, clear days. Set it to 0% if you prefer the bare estimate.",
     },
     {
       stepNumber: 4,
-      title: "Apply Illustrative Planning Buffer (20%)",
-      calculation: "33.33 Amps × 1.20 = 40.00 Amps Planning Current",
-      explanation:
-        "An illustrative 20% planning margin accounts for edge-of-cloud irradiance spikes, cool panel operating conditions, and prevents prolonged continuous operation at 100% capacity. This is an illustrative planning buffer, not a universal code requirement.",
+      title: "Choose the next standard size",
+      calculation: "40.00 A → 40A class",
+      explanation: "Pick a controller with a continuous output rating at or above this value, such as 40A, 50A, or 60A.",
     },
     {
       stepNumber: 5,
-      title: "Select Next Standard Charge Controller Size Class",
-      calculation: "40.00 Amps Planning → 40A Rating Class",
-      explanation:
-        "Select a charge controller with a continuous output rating meeting or exceeding the planning amperage (e.g. 40A, 50A, or 60A class).",
-    },
-    {
-      stepNumber: 6,
-      title: "Verify Cold-Weather Open-Circuit Voltage Headroom (NEC 690.7)",
-      calculation: "48.6V Voc × [1 + (-0.0030 × (-10°C - 25°C))] = 48.6V × 1.105 = 53.7V Cold Voc < 100V Max PV",
-      explanation:
-        "As ambient temperature drops, silicon photovoltaic voltage increases. Sizing must verify that the cold-temperature open-circuit voltage never exceeds the charge controller's maximum DC input voltage.",
+      title: "Check cold Voc (NEC 690.7)",
+      calculation: "48.6 V × [1 + (-0.0030 × (-10 - 25))] = 53.7 V < 100 V",
+      explanation: "Panel voltage rises in the cold. The cold Voc must stay below the controller's maximum PV input voltage.",
     },
   ];
 
   const assumptions: AssumptionItem[] = [
     {
-      parameter: "Nominal vs. Real-World Charging Voltage",
-      defaultVal: "12V, 24V, or 48V Nominal DC",
-      realisticRange: "Bulk/absorption charging voltages reach 14.4V (12V bank), 28.8V (24V bank), or 57.6V (48V bank)",
+      parameter: "Nominal battery voltage",
+      defaultVal: "12V, 24V, or 48V",
+      realisticRange: "Charging voltage reaches about 14.4V, 28.8V, or 57.6V during absorption",
       impact:
-        "The simplified formula uses nominal battery voltage for conservative baseline current sizing. During actual absorption or equalization stages, battery terminal voltage is higher, which causes real-world amperage to be slightly lower for a given wattage.",
+        "The formula divides by nominal voltage, which gives a slightly high current estimate. Actual charging current is a little lower at absorption voltage.",
     },
     {
-      parameter: "Illustrative Planning Buffer",
-      defaultVal: "20% Margin (Editable: 0% to 100%)",
-      realisticRange: "0% to 25% depending on system design preferences",
+      parameter: "Optional MPPT buffer",
+      defaultVal: "20% (adjustable 0% to 100%)",
+      realisticRange: "0% to 25% is common",
       impact:
-        "Photovoltaic panels can occasionally exceed 1,000 W/m² irradiance during cloud-edge reflection phenomena, cold sunny mornings, or high snow-albedo conditions. An illustrative planning buffer provides engineering headroom. It is an illustrative planning buffer, not a universal code requirement.",
+        "Panels can briefly exceed 1,000 W/m² under cloud-edge reflection or snow. A larger buffer raises the recommended class. PWM sizing is never below Isc × 1.25.",
     },
     {
-      parameter: "MPPT vs. PWM Conversion Physics",
-      defaultVal: "MPPT (Step-down DC-DC buck converter)",
-      realisticRange: "MPPT efficiency typically 95% to 98% | PWM limited to array short-circuit current (Isc)",
+      parameter: "Voc temperature coefficient",
+      defaultVal: "-0.30%/°C from a 25°C reference",
+      realisticRange: "-0.26%/°C to -0.36%/°C for silicon modules",
       impact:
-        "PWM controllers clamp module voltage directly to the battery bus without stepping down voltage into current. Sizing a PWM controller requires knowing the array short-circuit current (Isc) rather than array wattage.",
-    },
-    {
-      parameter: "Cold-Temperature Open-Circuit Voltage Deration",
-      defaultVal: "STC Cell Temp: 25°C | Default Voc Coeff: -0.30%/°C",
-      realisticRange: "-0.26%/°C to -0.36%/°C depending on panel silicon specification",
-      impact:
-        "Open-circuit voltage increases as temperature drops. Exceeding a charge controller's maximum DC input voltage even for milliseconds can cause irreversible internal semiconductor damage. Always obtain the exact temperature coefficient from your panel datasheet.",
+        "Cold voltage above the controller's PV input limit can damage it. Use the coefficient printed on your module datasheet.",
     },
   ];
 
@@ -408,15 +355,15 @@ export const SolarChargeControllerCalculator: React.FC = () => {
               </div>
             )}
 
-            {/* Illustrative Planning Buffer Toggle */}
+            {/* Optional Buffer Toggle */}
             <div className="border-t border-slate-100 pt-4 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <label className="text-xs font-semibold text-slate-800">
-                    Include Illustrative Planning Buffer
+                    Include optional buffer
                   </label>
                   <p className="text-[11px] text-slate-500">
-                    Illustrative planning buffer, not a universal code requirement.
+                    Extra margin on top of the nominal current.
                   </p>
                 </div>
                 <button
@@ -440,14 +387,14 @@ export const SolarChargeControllerCalculator: React.FC = () => {
                 <div className="pt-2">
                   <InputField
                     id="bufferPercent"
-                    label="Planning Buffer Percentage"
+                    label="Buffer Percentage"
                     min={0}
                     max={100}
                     step={5}
                     value={bufferPercent}
                     onChange={(val) => setBufferPercent(val)}
                     unit="Percent (%)"
-                    helpText="Typical illustrative engineering margin is 20% to account for cold sunny conditions."
+                    helpText="20% is a common starting point for cold, sunny conditions."
                   />
                 </div>
               )}
@@ -744,7 +691,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
               System Voltage Current Comparison
             </div>
             <p>
-              Doubling battery bus voltage cuts charge controller current requirement in half:
+              Doubling battery voltage halves the controller current:
             </p>
             <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px] text-center">
               <div className="bg-white p-1.5 rounded border border-slate-200">
@@ -768,12 +715,12 @@ export const SolarChargeControllerCalculator: React.FC = () => {
             <div className="space-y-1.5">
               <span className="font-bold">Need help choosing between MPPT and PWM?</span>
               <p className="text-blue-800 leading-relaxed">
-                Learn how series stringing, cold-weather voltage spikes, and overpaneling limits affect controller choice in our complete{" "}
+                See how series stringing, cold-weather voltage, and overpaneling affect controller choice in{" "}
                 <Link
                   href="/solar-panels-series-vs-parallel"
                   className="font-bold underline hover:text-blue-950 inline-flex items-center gap-0.5"
                 >
-                  Solar Panels in Series vs. Parallel Wiring Guide
+                  our series vs. parallel wiring guide
                   <ArrowRight className="w-3 h-3" />
                 </Link>
                 .
@@ -794,8 +741,8 @@ export const SolarChargeControllerCalculator: React.FC = () => {
           priority
         />
         <div className="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 leading-relaxed">
-          <span className="font-bold text-slate-800">Figure 1: Solar Charge Controller System Architecture: </span>
-          Photovoltaic string routing DC power through an MPPT step-down controller into a nominal battery bank, highlighting current transformation and cold-temperature open-circuit voltage headroom.
+          <span className="font-bold text-slate-800">Figure 1: </span>
+          PV string, MPPT controller, and battery bank, with current conversion and cold-Voc headroom.
         </div>
       </div>
 
@@ -818,7 +765,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
       {/* Formula & Calculation Methodology */}
       <FormulaSection
         title="Solar Charge Controller Sizing Formulas"
-        description="The mathematical formulas required to calculate nominal charging current, apply illustrative planning buffers, and verify cold-weather open-circuit voltage headroom."
+        description="Nominal charging current, optional buffer, and cold-weather Voc."
         formulaDisplay="I_nominal = P_array ÷ V_battery | I_planning = I_nominal × (1 + Buffer% ÷ 100) | Voc_cold = Voc_STC × [1 + (α ÷ 100) × (T_min - 25°C)]"
         variables={[
           {
@@ -841,9 +788,9 @@ export const SolarChargeControllerCalculator: React.FC = () => {
           },
           {
             symbol: "Buffer%",
-            name: "Planning Buffer",
+            name: "Buffer",
             unit: "Percent (%)",
-            description: "Illustrative engineering margin (default 20%). Illustrative planning buffer, not a universal code requirement. PWM mode uses at least 25% (Isc × 1.25).",
+            description: "Optional margin, default 20%. PWM mode uses at least 25% (Isc × 1.25).",
           },
           {
             symbol: "Voc_cold",
@@ -853,20 +800,19 @@ export const SolarChargeControllerCalculator: React.FC = () => {
           },
         ]}
         notes={[
-          "MPPT controllers step down high solar array voltage to battery charging voltage, increasing charging amperage proportionally.",
-          "PWM controllers clamp panel voltage down to battery voltage and cannot step down voltage into extra current; size PWM controllers from array short-circuit current (Isc).",
-          "For PWM, the planning current never drops below Isc × 1.25, the NEC 690.8(A)(1) maximum PV circuit current, because array current passes straight through the controller. A buffer below 25% (or a disabled buffer) is raised to 25% in PWM mode.",
-          "Open-circuit voltage increases as temperature drops below 25°C. Cold Voc must remain strictly below the controller maximum DC input voltage.",
-          "The 20% buffer is an illustrative planning buffer, not a universal code requirement.",
+          "MPPT controllers convert high array voltage to battery voltage, raising charging current in proportion. PWM controllers pass array current straight through, so size them from short-circuit current (Isc).",
+          "For PWM, the planning current never drops below Isc × 1.25, the NEC 690.8(A)(1) maximum PV circuit current. A smaller or disabled buffer is raised to 25% in PWM mode.",
+          "The optional 20% MPPT buffer is an illustrative planning buffer, not a universal code requirement.",
+          "Cold Voc must stay below the controller's maximum PV input voltage.",
         ]}
       />
 
       {/* Step-by-Step Worked Example */}
       <WorkedExampleSection
-        title="Step-by-Step Worked Example: 400W Solar Array on 12V Battery with Cold-Weather Voc Check"
-        scenario="A mobile RV solar system features a 400-watt solar array (two 200W panels in series, Voc_STC = 48.6V, temp coeff α = -0.30%/°C) charging a 12V battery bank. The lowest expected winter temperature is -10°C, and the owner is evaluating a charge controller rated for 100V maximum PV input."
+        title="Worked Example: 400W Array on a 12V Battery"
+        scenario="An RV has two 200W panels in series (Voc 48.6V at STC, coefficient -0.30%/°C) charging a 12V battery bank. The lowest expected temperature is -10°C, and the controller under consideration accepts 100V PV input."
         steps={workedSteps}
-        conclusion="For this 400W 12V system, calculated nominal charging current is 33.3 Amps (400W ÷ 12V). Adding an illustrative 20% planning buffer yields an illustrative planning value of 40.0 Amps, indicating that a standard 40A controller rating class may be considered under these planning assumptions. Under -10°C winter conditions, the array's open-circuit voltage rises to 53.7V, which is within the entered controller voltage limit of 100V with 46.3V of calculated headroom."
+        conclusion="Nominal current is 33.3A, or 40.0A with the 20% buffer, so a 40A class MPPT controller fits. At -10°C the array's Voc rises to 53.7V, which is 46.3V under the 100V limit."
       />
 
       {/* Quick Sizing Table */}
@@ -883,9 +829,9 @@ export const SolarChargeControllerCalculator: React.FC = () => {
           <table className="w-full text-left border-collapse text-xs md:text-sm">
             <thead>
               <tr className="border-b border-slate-300 bg-slate-50 text-slate-700">
-                <th className="py-3 px-4 font-bold">Solar Array &amp; Battery Bank</th>
+                <th className="py-3 px-4 font-bold">Array &amp; Battery Bank</th>
                 <th className="py-3 px-4 font-bold">Nominal Current (Watts ÷ Volts)</th>
-                <th className="py-3 px-4 font-bold text-right">Controller Size with 125% Margin</th>
+                <th className="py-3 px-4 font-bold text-right">Current with 125% Margin</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 text-slate-700">
@@ -913,30 +859,30 @@ export const SolarChargeControllerCalculator: React.FC = () => {
           </table>
         </div>
         <p className="text-xs sm:text-sm text-slate-500">
-          Nominal current is array watts divided by battery volts. Pick the next controller size above the 125% figure.
+          Nominal current is array watts divided by battery volts. The 125% column applies the NEC continuous-load multiplier; pick the next standard size above it.
         </p>
       </section>
 
       {/* Engineering Assumptions & Variables */}
       <AssumptionsSection
-        title="Solar Charge Controller Sizing Assumptions & Variables"
-        description="Key assumptions and parameters used in calculating solar charge controller amperage, technology selection, and cold-temperature voltage headroom."
+        title="Assumptions"
+        description="The inputs that change the result most."
         assumptions={assumptions}
       />
 
       {/* Frequently Asked Questions */}
       <FaqSection
-        title="Solar Charge Controller Frequently Asked Questions"
+        title="Frequently Asked Questions"
         faqs={SOLAR_CHARGE_CONTROLLER_FAQS}
       />
 
       {/* Regulatory & Electrical Disclaimers */}
       <DisclaimerSection
-        title="Preliminary Planning & Electrical Engineering Disclaimer"
+        title="Planning Disclaimer"
         points={[
-          "This tool provides preliminary educational sizing estimates based on user inputs and simplified mathematical models. Real-world solar array power, charging current, and battery absorption rates vary continuously with solar irradiance, module temperature, wiring resistance, and charge controller operational efficiency.",
-          "The default 20% planning buffer is an illustrative planning margin intended to demonstrate conservative sizing headroom. It is an illustrative planning buffer, not a universal code requirement. System designers must consult applicable regional electrical codes (such as NFPA 70 / National Electrical Code Article 690) for mandatory conductor, overcurrent, and disconnect sizing requirements.",
-          "Photovoltaic generation systems and battery energy storage systems operate with high DC voltages and substantial short-circuit fault currents capable of causing electrical fire, severe injury, or property damage. Always verify equipment compatibility against manufacturer specifications and consult a licensed electrician or engineer before purchasing equipment or performing physical installations.",
+          "This calculator gives preliminary estimates from simplified models. Real array output varies with irradiance, module temperature, wiring losses, and controller efficiency.",
+          "Check applicable codes (NFPA 70 / NEC Article 690) for required conductor, overcurrent, and disconnect sizing, and verify equipment against manufacturer specifications.",
+          "PV and battery systems carry high DC voltage and fault current that can cause fire or injury. Consult a licensed electrician or engineer before buying equipment or installing.",
         ]}
       />
 

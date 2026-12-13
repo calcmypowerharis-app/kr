@@ -124,7 +124,7 @@ export const UpsCalculator: React.FC = () => {
       badge="Uninterruptible Power Supply Hours"
       category="UPS & Battery"
       calculatorSlug="ups-battery-backup-calculator"
-      description="Estimate backup run-time hours for an uninterruptible power supply (UPS), inverter battery bank, or portable power station from appliance wattage, battery voltage, and Amp-hour capacity."
+      description="Runtime in hours = battery Wh × depth of discharge × inverter efficiency ÷ load watts. Example: a 12V 100Ah LiFePO4 battery (1,200 Wh) at 85% DoD and 85% efficiency runs a 130W load for about 6.7 hours."
       onReset={handleReset}
       inputSection={
         <div className="space-y-5">
@@ -203,7 +203,7 @@ export const UpsCalculator: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"
+              className="min-h-6 py-1 text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"
             >
               <span>{showAdvanced ? "− Hide Advanced Settings" : "+ Show Inverter & Efficiency Settings"}</span>
             </button>
@@ -287,48 +287,48 @@ export const UpsCalculator: React.FC = () => {
       {/* Supporting Content Sections */}
       <FormulaSection
         formulaDisplay="T (Hours) = [ V (Volts) × Ah (Amp-Hours) × DoD (%) × η (%) ] / P (Watts)"
-        description="The run-time of an uninterruptible power supply or battery backup depends directly on the total chemical energy stored in the battery bank, the safe discharge limit of the battery chemistry, the DC-to-AC electrical conversion efficiency of the inverter, and the total continuous power draw of the connected devices."
+        description="Runtime is the usable battery energy divided by the load. Usable energy is stored energy reduced by the safe discharge limit and by inverter losses."
         variables={[
           {
             symbol: "T",
             name: "Run-Time Duration",
             unit: "Hours",
-            description: "The estimated period the battery system can sustain continuous AC output before reaching low-voltage cutoff.",
+            description: "How long the battery can sustain the load before low-voltage cutoff.",
           },
           {
             symbol: "V",
             name: "Nominal Battery Voltage",
             unit: "Volts (V)",
-            description: "Operating DC voltage of the battery pack (typically 12V, 24V, or 48V).",
+            description: "DC voltage of the battery pack, typically 12V, 24V, or 48V.",
           },
           {
             symbol: "Ah",
             name: "Battery Capacity",
             unit: "Amp-Hours (Ah)",
-            description: "The volume of electric charge the battery can deliver over its nominal discharge rating.",
+            description: "Rated charge capacity printed on the battery.",
           },
           {
             symbol: "DoD",
             name: "Depth of Discharge",
             unit: "Decimal (0.50-0.85)",
-            description: "Safe discharge limit. 50% for standard Lead-Acid/AGM, up to 85% for Lithium Iron Phosphate (LiFePO4).",
+            description: "Usable fraction of capacity. This calculator uses 50% for lead-acid/AGM and 85% for LiFePO4.",
           },
           {
             symbol: "η",
             name: "Inverter Efficiency",
             unit: "Decimal (0.80-0.95)",
-            description: "Conversion losses when transforming DC battery current into 120V/240V AC power. 85% is typical.",
+            description: "Losses converting DC battery power to AC. The default is 85%.",
           },
           {
             symbol: "P",
             name: "Connected Load",
             unit: "Watts (W)",
-            description: "Sum of continuous real electrical power drawn by all connected equipment.",
+            description: "Total continuous real power of all connected equipment.",
           },
         ]}
         notes={[
-          "Peukert's Law: For lead-acid batteries subjected to heavy loads (>0.2C), effective capacity decreases non-linearly.",
-          "Quiescent Inverter Draw: Even with no load connected, inverters typically consume 5W to 25W just remaining active.",
+          "Peukert's effect: lead-acid batteries deliver less capacity under heavy loads, so the formula overestimates runtime at high discharge rates.",
+          "Idle draw: an inverter uses some power even with no load, which shortens runtime on small loads.",
         ]}
       />
 
@@ -339,57 +339,57 @@ export const UpsCalculator: React.FC = () => {
             stepNumber: 1,
             title: "Calculate Total Load in Watts",
             calculation: "P = 65W + 50W + 15W = 130 Watts",
-            explanation: "Add up the measured or labeled continuous wattage of every device connected to the backup system.",
+            explanation: "Add the labeled continuous wattage of every connected device.",
           },
           {
             stepNumber: 2,
             title: "Calculate Total Stored Energy",
             calculation: "E_total = 12V × 100Ah = 1,200 Watt-hours (Wh)",
-            explanation: "Multiply the nominal DC voltage by the battery capacity to find total raw energy.",
+            explanation: "Multiply battery voltage by amp-hours.",
           },
           {
             stepNumber: 3,
             title: "Calculate Usable AC Energy Delivered",
             calculation: "E_usable = 1,200 Wh × 0.85 (DoD) × 0.85 (Efficiency) = 867 Wh",
-            explanation: "Apply the 85% safe discharge limit for LiFePO4 chemistry and the 85% inverter conversion factor.",
+            explanation: "Apply the 85% LiFePO4 discharge limit and 85% inverter efficiency.",
           },
           {
             stepNumber: 4,
             title: "Determine Run-Time Hours",
             calculation: "Runtime = 867 Wh / 130 Watts = 6.67 Hours",
-            explanation: "Divide usable Watt-hours by continuous Watts. 6.67 hours equates to approximately 6 hours and 40 minutes.",
+            explanation: "Divide usable watt-hours by load watts: about 6 hours 40 minutes.",
           },
         ]}
-        conclusion="The 12V 100Ah LiFePO4 system will power the 130W home office workstation continuously for approximately 6 hours and 40 minutes."
+        conclusion="The battery should carry the 130W home office load for about 6 hours 40 minutes."
       />
 
       <AssumptionsSection
         impactHeader="Impact on Runtime"
-        description="Battery runtime depends on discharge rate, chemistry limits, conversion losses, and ambient temperature:"
+        description="Discharge rate, chemistry, inverter losses, and temperature all change runtime."
         assumptions={[
           {
             parameter: "Lead-Acid Safe DoD",
             defaultVal: "50%",
             realisticRange: "40% - 50%",
-            impact: "Discharging lead-acid past 50% causes plate sulfation and permanently shortens lifespan.",
+            impact: "Deeper discharges shorten lead-acid battery life.",
           },
           {
             parameter: "LiFePO4 Safe DoD",
             defaultVal: "85%",
             realisticRange: "80% - 90%",
-            impact: "Modern lithium chemistry sustains deep discharges without rapid cycle degradation.",
+            impact: "LiFePO4 tolerates deeper discharge than lead-acid. Check the manufacturer's limit.",
           },
           {
             parameter: "Inverter Conversion Efficiency",
             defaultVal: "85%",
             realisticRange: "80% - 92%",
-            impact: "Lower efficiency inverters lose energy as heat, reducing available operational minutes.",
+            impact: "A less efficient inverter wastes more energy as heat and shortens runtime.",
           },
           {
             parameter: "Ambient Temperature",
             defaultVal: "77°F (25°C)",
             realisticRange: "32°F - 104°F",
-            impact: "Freezing temperatures reduce effective chemical capacity of lead-acid by 20-40%.",
+            impact: "Cold weather reduces usable battery capacity, especially for lead-acid.",
           },
         ]}
       />
@@ -417,7 +417,7 @@ export const UpsCalculator: React.FC = () => {
             UPS Runtime Table by Unit Size &amp; Connected Load
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed mt-1">
-            Estimated backup duration across standard line-interactive consumer and professional UPS units under real-world household and office loads:
+            Rough estimates from each unit&apos;s internal battery size, assuming typical inverter losses. Actual runtime varies by model and battery age.
           </p>
         </div>
 
@@ -455,16 +455,13 @@ export const UpsCalculator: React.FC = () => {
       <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-3">
         <h2 className="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
           <Zap className="w-5 h-5 text-blue-600" />
-          <span>Volt-Amps (VA) vs. Real Power (Watts) in UPS Sizing</span>
+          <span>VA vs. Watts in UPS Sizing</span>
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          UPS units display capacity in both volt-amps (apparent power) and watts (real power). Computer equipment with active power factor correction operates near unity power factor (0.95 to 0.99).
+          UPS units list capacity in volt-amps (VA) and watts. Computer power supplies with power factor correction run near 0.95 to 0.99, while some budget units are rated at about 0.6, so a 1,000 VA unit may deliver only 600 W.
         </p>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Budget UPS units often carry a lower power factor rating between 0.60 and 0.70. A 1,000 VA budget UPS with a 0.60 power factor safely delivers only 600 watts of real power.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Always verify that total connected load wattage never exceeds either the watt rating or the volt-amp rating of the unit.
+          Keep your total load under both the watt rating and the VA rating.
         </p>
       </section>
 
@@ -474,22 +471,22 @@ export const UpsCalculator: React.FC = () => {
           {
             question: "How many hours will a 100Ah battery run an uninterruptible power supply (UPS)?",
             answer:
-              "A 12V 100Ah LiFePO4 battery providing 918 usable Watt-hours will run a 100W load for approximately 9.1 hours. A standard lead-acid 100Ah battery with a 50% depth of discharge will run that same 100W load for approximately 5.1 hours.",
+              "A 12V 100Ah LiFePO4 battery (1,200 Wh) at 85% DoD and 90% inverter efficiency gives 918 usable Wh, or about 9.1 hours at 100W. A lead-acid battery of the same size at 50% DoD and 85% efficiency gives 510 Wh, or about 5.1 hours.",
           },
           {
             question: "What size inverter do I need for my UPS backup?",
             answer:
-              "As a practical planning margin, size your standalone inverter or UPS continuous wattage rating at least 25% above your total continuous load (Continuous Load × 1.25). For example, a 400W continuous load calls for at least a 500W continuous-rated inverter. While NEC branch-circuit rules apply a 125% factor to continuous circuit loads running 3 hours or more, actual UPS and inverter sizing also depends on manufacturer continuous ratings, power factor (VA), and appliance startup surges.",
+              "A practical margin is 25% above your continuous load, so a 400W load calls for at least a 500W continuous-rated inverter. NEC applies a similar 125% factor to continuous circuit loads, but UPS sizing also depends on the manufacturer's continuous rating, VA rating, and startup surges.",
           },
           {
             question: "Why does my lead-acid UPS battery die faster than the calculator says?",
             answer:
-              "Lead-acid batteries suffer from Peukert's effect: the faster you discharge them (high wattage loads), the lower their effective capacity becomes. If you pull a heavy load in under 2 hours, effective capacity can drop by up to 30%.",
+              "Peukert's effect: lead-acid batteries lose effective capacity at high discharge rates, so a heavy load that drains the battery in under 2 hours can run noticeably shorter than the calculation. Age and cold also reduce capacity.",
           },
           {
             question: "Can I replace standard UPS lead-acid batteries with LiFePO4 batteries?",
             answer:
-              "In many consumer UPS units, drop-in replacement 12V LiFePO4 batteries work well if the built-in charging voltage profile is compatible (typically 13.8V float). Verify that the battery's Battery Management System (BMS) can support the maximum discharge current.",
+              "Sometimes. The UPS charger must be compatible with LiFePO4 (typically around 13.8V float for a 12V battery), and the battery's BMS must support the maximum discharge current. Check the UPS and battery manufacturers' documentation first.",
           },
         ]}
       />
