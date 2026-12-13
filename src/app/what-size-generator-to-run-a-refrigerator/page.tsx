@@ -17,7 +17,7 @@ import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 export const metadata: Metadata = {
   title: "What Size Generator to Run a Refrigerator?",
   description:
-    "What size generator runs a refrigerator? Most fridges need 2,000 starting watts and 1,000 running watts. Free guide with worked example.",
+    "A typical fridge runs near 150 to 250 W and surges past 1,200 W at startup, so a 2,000W generator covers it. Free sizing guide and worked example.",
   alternates: {
     canonical: "https://calcmypower.com/what-size-generator-to-run-a-refrigerator",
   },
@@ -35,11 +35,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "What Size Generator to Run a Refrigerator? | CalcMyPower",
     description:
-      "What size generator runs a refrigerator? Most fridges need 2,000 starting watts and 1,000 running watts. Free guide with worked example.",
+      "A typical fridge runs near 150 to 250 W and surges past 1,200 W at startup, so a 2,000W generator covers it. Free sizing guide and worked example.",
     url: "https://calcmypower.com/what-size-generator-to-run-a-refrigerator",
     type: "article",
     publishedTime: "2026-09-27T12:00:00Z",
-    modifiedTime: "2026-09-28T00:00:00Z",
+    modifiedTime: "2026-12-13T00:00:00Z",
     images: [
       {
         url: "https://calcmypower.com/images/articles/residential-refrigerator-kitchen.webp",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "What Size Generator to Run a Refrigerator? | CalcMyPower",
     description:
-      "What size generator runs a refrigerator? Most fridges need 2,000 starting watts and 1,000 running watts. Free guide with worked example.",
+      "A typical fridge runs near 150 to 250 W and surges past 1,200 W at startup, so a 2,000W generator covers it. Free sizing guide and worked example.",
     images: [
       "https://calcmypower.com/images/articles/residential-refrigerator-kitchen.webp",
     ],
@@ -80,7 +80,7 @@ const FAQ_DATA = [
   {
     question: "What size generator do I need to run a refrigerator?",
     answer:
-      "A generator rated for 1,500 to 2,000 starting watts and 1,000 running watts handles almost any modern residential refrigerator. To include household LED lights, phones, and a router, a 2,000-watt inverter generator provides comfortable headroom.",
+      "A typical fridge draws 150 to 250 running watts and surges past 1,200 watts at startup, so a generator rated for 2,000 starting watts and at least 1,000 running watts covers it. A 2,000-watt inverter generator also leaves headroom for lights, phones, and a router.",
   },
   {
     question: "Will a 2,000-watt generator run a refrigerator?",
@@ -121,7 +121,7 @@ export default function RefrigeratorGeneratorSizingPage() {
       "Determine what size generator you need to run a refrigerator during a power outage based on running watts, compressor startup surge, and simultaneous household loads.",
     url: "https://calcmypower.com/what-size-generator-to-run-a-refrigerator",
     datePublished: "2026-09-27T12:00:00Z",
-    dateModified: "2026-09-28T00:00:00Z",
+    dateModified: "2026-12-13T00:00:00Z",
     images: [
       "https://calcmypower.com/images/articles/residential-refrigerator-kitchen.webp",
       "https://calcmypower.com/images/articles/refrigerator-electrical-rating-label.webp",
@@ -202,7 +202,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 <span className="text-slate-400">•</span>
                 <ArticleDateByline
                   datePublished="2026-09-27"
-                  lastModified="2026-09-28"
+                  lastModified="2026-12-13"
                   codeStandard="NFPA 70 (NEC) & NFPA 110"
                 />
               </div>
@@ -242,7 +242,7 @@ export default function RefrigeratorGeneratorSizingPage() {
               </h2>
 
               <p>
-                A generator rated for <strong>2,000 starting watts and 1,000 running watts</strong> can comfortably start and power virtually any standard residential kitchen refrigerator.
+                A typical modern fridge draws <strong>150 to 250 running watts</strong> and can surge past <strong>1,200 watts at startup</strong>, so a generator rated for <strong>2,000 starting watts and 1,000 running watts</strong> covers it.
               </p>
 
               <p>

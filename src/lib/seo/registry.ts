@@ -570,14 +570,14 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     shortTitle: "Refrigerator Generator Sizing Guide",
     metaTitle: "What Size Generator to Run a Refrigerator?",
     metaDescription:
-      "What size generator runs a refrigerator? Most fridges need 2,000 starting watts and 1,000 running watts. Free guide with worked example.",
+      "A typical fridge runs near 150 to 250 W and surges past 1,200 W at startup, so a 2,000W generator covers it. Free sizing guide and worked example.",
     cluster: "generators",
     parentCalculatorPath: "/generator-size-calculator",
     scenarioLink: "/generator-size-calculator",
     primaryKeyword: "what size generator to run a refrigerator",
     readingTime: "10 min read",
     datePublished: "2026-09-27",
-    lastModified: "2026-09-28",
+    lastModified: "2026-12-13",
     heroImage: "/images/articles/residential-refrigerator-kitchen.webp",
     relatedCalculatorPaths: [
       '/generator-size-calculator',
