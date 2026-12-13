@@ -547,6 +547,48 @@ export default function GeneratorSizingGuidePage() {
               </p>
             </section>
 
+            {/* Section: 200A and 400A Service Sizing */}
+            <section className="space-y-4 border-t border-slate-200 pt-8">
+              <h2
+                id="service-amp-sizing"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
+              >
+                Generator Size for 200 Amp and 400 Amp Service
+              </h2>
+
+              <p>
+                A 200-amp or 400-amp service rating sets the upper limit of the main panel, not the required generator size. Under NEC Article 702 for optional standby systems, you size the generator from your actual connected loads using a load calculation per NEC Article 220.
+              </p>
+
+              <p>
+                Most 200A homes draw far less than 48 kW during an outage, so automatic load management lets a smaller standby generator cover essential or whole-house circuits safely.
+              </p>
+
+              <div className="overflow-x-auto my-4">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+                  <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                    <tr>
+                      <th className="p-3">Main Service</th>
+                      <th className="p-3">Typical Load-Managed Generator</th>
+                      <th className="p-3">NEC 702 / 220 Approach</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">200A (240V)</td>
+                      <td className="p-3">14 to 22 kW</td>
+                      <td className="p-3">Managed essential or whole-house loads with HVAC shedding</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-semibold text-slate-900">400A (240V)</td>
+                      <td className="p-3">22 to 26 kW (with shedding) or larger</td>
+                      <td className="p-3">Dual 200A transfer switches or NEC 220 load calculation</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
             {/* Section: Common Sizing Mistakes */}
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2

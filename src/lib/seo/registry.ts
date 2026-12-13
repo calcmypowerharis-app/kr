@@ -273,16 +273,16 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
   {
     slug: "solar-panel-tilt-calculator",
     path: "/solar-panel-tilt-calculator",
-    title: "Solar Panel Tilt Angle Calculator",
-    shortTitle: "Solar Panel Tilt",
-    metaTitle: "Solar Panel Tilt & Angle Calculator",
+    title: "Solar Panel Angle Calculator",
+    shortTitle: "Solar Panel Angle",
+    metaTitle: "Solar Panel Angle Calculator",
     metaDescription:
-      "At 38° latitude, the best fixed tilt is 32° - a 4/12 roof sits at 18.4°, 13.6° off. Free solar tilt calculator with seasonal angles.",
+      "Use this Solar Panel Angle Calculator to find the best tilt angle for your latitude and roof pitch. Includes seasonal angles and compass azimuth.",
     cluster: "solar",
     secondaryClusters: ["rv-power", "home-energy"],
     primaryKeyword: "solar panel angle calculator",
     formula: "θ_roof = atan(pitch/12) × (180/π) | Tilt_winter = lat + 15° | Tilt_summer = lat - 15°",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/solar-battery-calculator',
       '/battery-capacity-calculator',

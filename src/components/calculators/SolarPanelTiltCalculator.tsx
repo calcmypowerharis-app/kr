@@ -215,9 +215,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
   return (
     <CalculatorShell
-      title="Solar Panel Tilt Angle Calculator"
+      title="Solar Panel Angle Calculator"
       badge="Optimal Angle & Roof Pitch"
-      description="Calculate the optimal solar panel tilt angle and compass orientation for your latitude. Compare roof pitch angles, seasonal adjustments, and mounting options."
+      description="Use this Solar Panel Angle Calculator to find the best tilt angle and compass orientation for your latitude, roof pitch, and season."
       category="Solar PV"
       calculatorSlug="solar-panel-tilt-calculator"
       onReset={handleReset}

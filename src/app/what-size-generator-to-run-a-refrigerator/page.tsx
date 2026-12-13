@@ -212,7 +212,7 @@ export default function RefrigeratorGeneratorSizingPage() {
               </h1>
 
               <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-normal">
-                Keeping perishable food and medication cold is the first priority during a utility power outage. Sizing a generator for your refrigerator requires matching steady running watts and compressor startup surge without paying for unnecessary generator capacity.
+                Keeping perishable food and medication cold is the first priority during a utility power outage. Knowing what size generator to run a fridge requires matching steady running watts and compressor startup surge without paying for unnecessary capacity.
               </p>
             </header>
 

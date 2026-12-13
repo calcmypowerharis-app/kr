@@ -10,6 +10,7 @@ export const TOC_ITEMS: TocItem[] = [
   { id: "worked-example", label: "Example: Essential Loads" },
   { id: "square-footage", label: "Sizing by Square Footage" },
   { id: "portable-vs-standby", label: "Portable vs. Standby Systems" },
+  { id: "service-amp-sizing", label: "200A & 400A Service Sizing" },
   { id: "sizing-mistakes", label: "Common Sizing Mistakes" },
   { id: "calculator", label: "Interactive Sizing Calculator" },
   { id: "safety", label: "Carbon Monoxide & Safety" },

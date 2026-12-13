@@ -9,19 +9,19 @@ import {
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Solar Panel Tilt & Angle Calculator",
+  title: "Solar Panel Angle Calculator",
   description:
-    "At 38° latitude, the best fixed tilt is 32° - a 4/12 roof sits at 18.4°, 13.6° off. Free solar tilt calculator with seasonal angles.",
+    "Use this Solar Panel Angle Calculator to find the best tilt angle for your latitude and roof pitch. Includes seasonal angles and compass azimuth.",
   path: "/solar-panel-tilt-calculator",
   ogDescription:
-    "At 38° latitude, the best fixed tilt is 32° - a 4/12 roof sits at 18.4°, 13.6° off. Free solar tilt calculator with seasonal angles.",
+    "Use this Solar Panel Angle Calculator to find the best tilt angle for your latitude and roof pitch. Includes seasonal angles and compass azimuth.",
 });
 
 export default function SolarPanelTiltPage() {
   const webAppSchema = generateWebApplicationSchema({
-    name: "Solar Panel Tilt Angle Calculator",
+    name: "Solar Panel Angle Calculator",
     description:
-      "Free online solar energy calculator to determine optimal solar panel tilt angles, convert roof pitch to degrees, evaluate seasonal adjustments, and align compass orientation.",
+      "Use this Solar Panel Angle Calculator to find the best tilt angle for your latitude and roof pitch. Includes seasonal angles and compass azimuth.",
     url: "https://calcmypower.com/solar-panel-tilt-calculator",
   });
 
@@ -29,7 +29,7 @@ export default function SolarPanelTiltPage() {
     { name: "Home", url: "https://calcmypower.com" },
     { name: "Calculators", url: "https://calcmypower.com/calculators" },
     {
-      name: "Solar Panel Tilt Angle Calculator",
+      name: "Solar Panel Angle Calculator",
       url: "https://calcmypower.com/solar-panel-tilt-calculator",
     },
   ]);
