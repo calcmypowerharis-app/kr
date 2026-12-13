@@ -10,17 +10,19 @@ import { HardwareIcon } from "@/components/monetization/HardwareIcons";
 
 interface RecommendedHardwareBoxProps {
   calculatorSlug?: string;
+  controllerType?: "mppt" | "pwm";
 }
 
 export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
   calculatorSlug,
+  controllerType,
 }) => {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  const cluster = getHardwareClusterForSlug(calculatorSlug);
+  const cluster = getHardwareClusterForSlug(calculatorSlug, { controllerType });
 
   if (!isMounted) return null;
 
@@ -43,8 +45,8 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
         </p>
       </div>
 
-      {/* 3-Column Wirecutter / Buyer's Guide Product Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {/* Wirecutter / Buyer's Guide Product Cards */}
+      <div className={`grid grid-cols-1 ${cluster.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-5`}>
         {cluster.items.map((item) => {
           const searchUrl = getAmazonSearchUrl(item.searchQuery);
           return (

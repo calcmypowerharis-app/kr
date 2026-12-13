@@ -235,6 +235,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
       description="Calculate the required charge controller amperage rating and verify cold-temperature open-circuit voltage headroom for off-grid and battery backup solar systems."
       category="Solar PV"
       calculatorSlug="solar-charge-controller-calculator"
+      controllerType={controllerType}
       inputSection={
         <div className="space-y-6">
           {/* Quick Array Preset Selector */}

@@ -55,6 +55,22 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
     expect(getHardwareClusterForSlug("solar-charge-controller-calculator")).toBe(
       HARDWARE_CATALOG.solar
     );
+    expect(
+      getHardwareClusterForSlug("solar-charge-controller-calculator", {
+        controllerType: "mppt",
+      })
+    ).toBe(HARDWARE_CATALOG.solar);
+
+    const pwmCluster = getHardwareClusterForSlug(
+      "solar-charge-controller-calculator",
+      { controllerType: "pwm" }
+    );
+    expect(pwmCluster.items.some((item) => item.id === "solar-mppt-controller")).toBe(false);
+    expect(
+      pwmCluster.items.some((item) => item.title.toLowerCase().includes("mppt"))
+    ).toBe(false);
+    expect(pwmCluster.items.length).toBe(2);
+
     // Fallback
     expect(getHardwareClusterForSlug("unknown-slug")).toBe(HARDWARE_CATALOG.solar);
   });

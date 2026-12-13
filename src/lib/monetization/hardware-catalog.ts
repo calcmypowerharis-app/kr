@@ -320,7 +320,10 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
   },
 };
 
-export function getHardwareClusterForSlug(slug?: string): HardwareCluster {
+export function getHardwareClusterForSlug(
+  slug?: string,
+  options?: { controllerType?: "mppt" | "pwm" }
+): HardwareCluster {
   switch (slug) {
     case "generator-size-calculator":
     case "generator-fuel-consumption-calculator":
@@ -343,6 +346,17 @@ export function getHardwareClusterForSlug(slug?: string): HardwareCluster {
       return HARDWARE_CATALOG["electrical-tools"];
 
     case "solar-charge-controller-calculator":
+      if (options?.controllerType === "pwm") {
+        return {
+          ...HARDWARE_CATALOG.solar,
+          subtitle: "Monocrystalline PV panels and heavy-duty cabling (no PWM controller listed in catalog)",
+          items: HARDWARE_CATALOG.solar.items.filter(
+            (item) => item.id !== "solar-mppt-controller"
+          ),
+        };
+      }
+      return HARDWARE_CATALOG.solar;
+
     case "solar-system-size-calculator":
     case "solar-panel-tilt-calculator":
     default:

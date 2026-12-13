@@ -14,6 +14,7 @@ interface CalculatorShellProps {
   category: string;
   lastUpdated?: string;
   calculatorSlug?: string;
+  controllerType?: "mppt" | "pwm";
   onReset?: () => void;
   inputSection: React.ReactNode;
   resultSection: React.ReactNode;
@@ -27,6 +28,7 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
   category,
   lastUpdated,
   calculatorSlug,
+  controllerType,
   onReset,
   inputSection,
   resultSection,
@@ -111,7 +113,7 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
       <FieldNotesCallout calculatorSlug={calculatorSlug} />
 
       {/* Recommended Equipment & Hardware Box */}
-      <RecommendedHardwareBox calculatorSlug={calculatorSlug} />
+      <RecommendedHardwareBox calculatorSlug={calculatorSlug} controllerType={controllerType} />
 
       {/* Supporting Sections (Methodology, Worked Example, Assumptions, FAQ, Disclaimer, Related Tools) */}
       {children && <div className="space-y-8 pt-4">{children}</div>}
