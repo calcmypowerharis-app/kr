@@ -4,7 +4,7 @@ export interface TocItem {
 }
 
 export const TOC_ITEMS: TocItem[] = [
-  { id: "quick-answer", label: "Typical Sizing Tiers" },
+  { id: "generator-size-chart", label: "Generator Size Chart" },
   { id: "running-vs-starting-watts", label: "Running Watts vs. Starting Watts" },
   { id: "how-to-calculate-generator-size", label: "How to Calculate Generator Size" },
   { id: "worked-example", label: "Example: Essential Loads" },

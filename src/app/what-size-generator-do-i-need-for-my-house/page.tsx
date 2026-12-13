@@ -18,6 +18,7 @@ import {
 } from "@/lib/calculators/generator-size";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
 import { ContinuousPowerGuideSection } from "@/components/content/ContinuousPowerGuideSection";
+import { HOUSE_GENERATOR_SIZE_CHART } from "@/lib/calculators/generator-size-chart";
 
 export const metadata: Metadata = {
   title: "What Size Generator Do I Need for My House?",
@@ -223,63 +224,63 @@ export default function GeneratorSizingGuidePage() {
             {/* Direct Answer / Opening Section */}
             <section className="space-y-4">
               <p className="text-lg font-medium text-slate-900 leading-relaxed">
-                Start with what the generator must power: a few critical circuits through a storm, or the whole service panel. Most homes need <strong>3,500 to 5,000 running watts</strong> for essentials, and <strong>5,000 to 7,500 watts</strong> once a sump or well pump is added.
+                Most homes need <strong>3,500 to 5,000 running watts</strong> for essentials, <strong>5,000 to 7,500 watts</strong> with a well pump, and <strong>18 to 24 kW</strong> for whole-house standby backup.
               </p>
 
               <p>
-                Central air conditioning, an electric water heater, or an electric range moves you to a <strong>9,000 to 12,000 watt</strong> portable unit or an <strong>18 to 24 kW</strong> standby generator. To size your own list of loads, use the{" "}
+                Sizing a camper or trailer instead? Read our{" "}
                 <Link
-                  href="/generator-size-calculator"
+                  href="/what-size-generator-for-rv"
                   className="text-blue-600 font-semibold hover:underline"
                 >
-                  generator size calculator
+                  RV generator size guide
                 </Link>
                 .
               </p>
             </section>
 
-            {/* Section: Sizing Tiers */}
+            {/* Section: Generator Size Chart for Common Home Loads */}
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
-                id="quick-answer"
+                id="generator-size-chart"
                 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
-                Typical Residential Generator Sizing Tiers
+                Generator Size Chart for Common Home Loads
               </h2>
 
               <div className="overflow-x-auto my-4">
                 <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
-                      <th className="p-3">Tier</th>
-                      <th className="p-3">Running Watts</th>
-                      <th className="p-3">What It Covers</th>
+                      <th className="p-3">What you want to run</th>
+                      <th className="p-3">Running watts (approx.)</th>
+                      <th className="p-3">Starting watts (approx.)</th>
+                      <th className="p-3">Suggested generator class</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Critical essentials</td>
-                      <td className="p-3 font-mono">3,500 to 5,000 W</td>
-                      <td className="p-3">Refrigerator, gas furnace blower, router, chargers, TV, lights</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Essentials plus pumps</td>
-                      <td className="p-3 font-mono">5,000 to 7,500 W</td>
-                      <td className="p-3">Adds a sump pump or 240V well pump, microwave, small window AC</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Central air, partial home</td>
-                      <td className="p-3 font-mono">9,000 to 12,000 W</td>
-                      <td className="p-3">Adds a 3-ton central AC on a large portable unit</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Whole-house standby</td>
-                      <td className="p-3 font-mono">18,000 to 24,000 W</td>
-                      <td className="p-3">Central AC, electric water heating, and cooking behind an automatic transfer switch</td>
-                    </tr>
+                    {HOUSE_GENERATOR_SIZE_CHART.map((row) => (
+                      <tr key={row.id}>
+                        <td className="p-3 font-semibold text-slate-900">{row.label}</td>
+                        <td className="p-3 font-mono">{row.runningWatts.toLocaleString("en-US")} W</td>
+                        <td className="p-3 font-mono">{row.startingWatts.toLocaleString("en-US")} W</td>
+                        <td className="p-3">{row.suggestedClass}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
+
+              <p className="text-sm text-slate-600">
+                These figures are planning estimates from our appliance library; enter your own loads in the{" "}
+                <Link
+                  href="/generator-size-calculator"
+                  className="text-blue-600 font-semibold hover:underline"
+                >
+                  generator size calculator
+                </Link>{" "}
+                for your exact total.
+              </p>
             </section>
 
             {/* Section: Running Watts vs Starting Watts */}
@@ -404,23 +405,20 @@ export default function GeneratorSizingGuidePage() {
               </p>
 
               <p>
-                A portable generator rated for 5,500 to 6,500 continuous watts covers that load. Compare the running rating, not the peak rating, with the planning figure.
+                A 5,500 to 6,500 W portable generator covers that load when you match its running rating to the planning figure.
               </p>
 
               <div className="my-6 p-5 sm:p-6 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-slate-700">
-                    <span>Interactive Load Model</span>
-                  </span>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
-                    Load this example into the calculator and replace the values with your own appliances.
+                    Load this example into the calculator and adjust it for your home.
                   </p>
                 </div>
                 <Link
                   href="/generator-size-calculator"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-600 text-white font-bold text-xs sm:text-sm hover:bg-blue-700 shadow-sm transition shrink-0 w-full sm:w-auto text-center"
                 >
-                  <span>Open This {winterPlanningKwDisplay} Storm Scenario in Generator Calculator</span>
+                  <span>Open {winterPlanningKwDisplay} Scenario</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -711,10 +709,7 @@ export default function GeneratorSizingGuidePage() {
                     Backfeeding and Transfer Equipment (NEC Article 702)
                   </h3>
                   <p className="text-xs sm:text-sm leading-relaxed">
-                    Never connect a generator to a wall outlet with a male-to-male cord. Backfeeding energizes the utility transformer and downed lines, endangering line crews and risking fire when grid power returns.
-                  </p>
-                  <p className="text-xs sm:text-sm leading-relaxed">
-                    Use an approved manual transfer switch or interlock kit, installed by a licensed electrician.
+                    Never connect a generator to a wall outlet with a male-to-male cord; backfeeding energizes utility lines and creates fire and electrocution hazards. Use a licensed-electrician-installed transfer switch or interlock kit.
                   </p>
                 </div>
               </div>
