@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ExternalLink, Package, ShoppingCart, Check, Star } from "lucide-react";
+import { ExternalLink, Package, ShoppingCart, Check } from "lucide-react";
 import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
 import {
   getHardwareClusterForSlug,
@@ -79,14 +79,10 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
                 >
                   {item.badge}
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span>{item.rating}</span>
-                </span>
               </div>
 
               {/* Product Visual Showcase Header with Polish */}
-              <div className="my-3 mx-4 p-2 rounded-2xl bg-gradient-to-b from-slate-50/90 via-white to-slate-50/60 border border-slate-200/70 flex items-center justify-center relative overflow-hidden group-hover:border-amber-400/60 transition-colors">
+              <div className="my-3 mx-4 p-2 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center relative overflow-hidden group-hover:border-amber-400/60 transition-colors">
                 <HardwareIcon name={item.iconName} className="w-full h-28 max-w-[200px] transition-transform duration-200 group-hover:scale-105" />
               </div>
 
@@ -134,7 +130,7 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
                     rel={AMAZON_LINK_REL}
                     className="w-full bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2 text-xs sm:text-sm transition-all group-hover:shadow-md"
                   >
-                    <span>Check Price &amp; Reviews on Amazon</span>
+                    <span>Check Price on Amazon</span>
                     <ExternalLink className="w-4 h-4 text-slate-950 shrink-0" />
                   </a>
                 </div>
@@ -149,9 +145,6 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
         <p>
           As an Amazon Associate, CalcMyPower earns from qualifying purchases. Pricing and availability subject to change.
         </p>
-        <span className="font-semibold text-slate-600">
-          Independent Engineering Hardware Selection
-        </span>
       </div>
     </section>
   );

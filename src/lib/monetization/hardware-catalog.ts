@@ -16,7 +16,6 @@ export interface HardwareProduct {
   badge: string;
   ribbonColor: "amber" | "blue" | "emerald";
   priceTier: string;
-  rating: string;
   specs: [string, string, string];
   description: string;
   searchQuery: string;
@@ -38,10 +37,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "gen-inverter-quiet",
         title: "2,200W - 2,500W Quiet Dual-Fuel Inverter Generator",
         brand: "Westinghouse / Champion",
-        badge: "BEST SELLER / MOST POPULAR",
+        badge: "COMMON CHOICE",
         ribbonColor: "amber",
         priceTier: "Typical Range: $450 - $650",
-        rating: "5.0 (Top-Rated Inverter)",
         specs: [
           "< 3% THD Clean Sine Wave",
           "52 dB Ultra-Quiet Enclosure",
@@ -56,10 +54,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "gen-backup-split-phase",
         title: "7,500W - 9,500W Dual-Fuel Home Backup Generator",
         brand: "Westinghouse / DuroMax",
-        badge: "BEST VALUE FOR HOMEOWNERS",
+        badge: "HOME USE",
         ribbonColor: "blue",
         priceTier: "Typical Range: $850 - $1,200",
-        rating: "4.9 (Home Backup Standard)",
         specs: [
           "120V/240V L14-30R / 14-50R Outlets",
           "Electric Push-Button Start",
@@ -74,17 +71,16 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "gen-transfer-switch",
         title: "30A / 50A Prewired Generator Transfer Switch & Inlet Kit",
         brand: "Reliance Controls / Generac",
-        badge: "PRO NEC UPGRADE",
+        badge: "RELATED GEAR",
         ribbonColor: "emerald",
         priceTier: "Typical Range: $280 - $420",
-        rating: "5.0 (NEC 702 Compliant)",
         specs: [
           "NEC 702 Break-Before-Make",
           "Prevents Utility Backfeeding",
           "Includes NEMA 3R Outdoor Inlet",
         ],
         description:
-          "Code-compliant manual transfer subpanel allowing safe generator connection directly to critical household circuit breakers.",
+          "Manual transfer switch that allows safe generator connection directly to critical household circuit breakers.",
         searchQuery: "generator transfer switch kit 30 amp",
         iconName: "standby-generator",
       },
@@ -93,16 +89,15 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
 
   "ups-battery": {
     clusterTitle: "Recommended Battery Storage & Backup Gear (Amazon)",
-    subtitle: "Grade-A LiFePO4 deep-cycle storage, pure sine wave UPS systems, and smart chargers",
+    subtitle: "LiFePO4 deep-cycle storage, pure sine wave UPS systems, and smart chargers",
     items: [
       {
         id: "battery-lifepo4-100ah",
         title: "12V 100Ah Deep-Cycle LiFePO4 Lithium Battery",
         brand: "LiTime / Renogy",
-        badge: "BEST SELLER / MOST POPULAR",
+        badge: "COMMON CHOICE",
         ribbonColor: "amber",
         priceTier: "Typical Range: $190 - $260",
-        rating: "5.0 (Grade-A Prismatic Cells)",
         specs: [
           "Built-in 100A Smart BMS",
           "4,000+ Deep Cycles @ 100% DoD",
@@ -117,17 +112,16 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "ups-sinewave-1500va",
         title: "1500VA / 900W Pure Sine Wave UPS Battery Backup",
         brand: "CyberPower / APC",
-        badge: "BEST VALUE FOR HOMEOWNERS",
+        badge: "HOME USE",
         ribbonColor: "blue",
         priceTier: "Typical Range: $180 - $240",
-        rating: "4.9 (PFC Active Compatible)",
         specs: [
           "Pure Sine Wave Output",
           "Automatic Voltage Regulation (AVR)",
           "Instant 4ms-8ms Transfer Time",
         ],
         description:
-          "Enterprise-grade battery backup and surge suppression protecting NAS drives, gaming PCs, Wi-Fi routers, and network gear.",
+          "Battery backup and surge suppression protecting NAS drives, gaming PCs, Wi-Fi routers, and network gear.",
         searchQuery: "1500VA pure sine wave UPS",
         iconName: "ups-tower",
       },
@@ -135,10 +129,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "inverter-charger-2000w",
         title: "12V 2000W Pure Sine Wave Inverter & LiFePO4 Charger",
         brand: "Victron Energy / Renogy",
-        badge: "PRO NEC UPGRADE",
+        badge: "RELATED GEAR",
         ribbonColor: "emerald",
         priceTier: "Typical Range: $220 - $350",
-        rating: "4.9 (High-Surge Inverter)",
         specs: [
           "92% Peak Electrical Efficiency",
           "Surge Capacity Up to 4,000W",
@@ -160,17 +153,16 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "meter-kill-a-watt",
         title: "P3 P4400 Kill A Watt Digital Electricity Usage Monitor",
         brand: "P3 International",
-        badge: "BEST SELLER / MOST POPULAR",
+        badge: "COMMON CHOICE",
         ribbonColor: "amber",
         priceTier: "Typical Range: $28 - $38",
-        rating: "5.0 (0.2% Accuracy Class)",
         specs: [
           "Real-Time Watts & Cumulative kWh",
           "Calculates Dollar Operating Cost",
           "Detects Standby Phantom Draws",
         ],
         description:
-          "The gold-standard plug-in power meter used by energy auditors to measure exact appliance wattage and standby power consumption.",
+          "Plug-in power meter that measures exact appliance wattage and standby power consumption.",
         searchQuery: "kill a watt electricity monitor",
         iconName: "kill-a-watt",
       },
@@ -178,10 +170,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "monitor-smart-panel",
         title: "Emporia Vue 3 Whole-Home Smart Energy Monitor",
         brand: "Emporia Energy",
-        badge: "BEST VALUE FOR HOMEOWNERS",
+        badge: "HOME USE",
         ribbonColor: "blue",
         priceTier: "Typical Range: $140 - $180",
-        rating: "4.9 (1-Second Granularity)",
         specs: [
           "16 Dedicated Circuit CT Clamps",
           "Real-Time iOS/Android App",
@@ -196,10 +187,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "smart-plug-energy-15a",
         title: "Kasa Smart Wi-Fi Plug with Real-Time Energy Monitor (15A)",
         brand: "TP-Link Kasa / Tapo",
-        badge: "PRO NEC UPGRADE",
+        badge: "RELATED GEAR",
         ribbonColor: "emerald",
         priceTier: "Typical Range: $18 - $30 (2-Pack)",
-        rating: "4.8 (UL-Listed 15A Relay)",
         specs: [
           "Automated Energy Schedules",
           "Tracks Peak vs Off-Peak kWh",
@@ -221,10 +211,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "meter-clamp-true-rms",
         title: "Klein Tools CL390 True-RMS AC/DC Digital Clamp Meter",
         brand: "Klein Tools",
-        badge: "BEST SELLER / MOST POPULAR",
+        badge: "COMMON CHOICE",
         ribbonColor: "amber",
         priceTier: "Typical Range: $75 - $95",
-        rating: "5.0 (CAT III 600V Rated)",
         specs: [
           "True-RMS AC & DC Current Clamp",
           "Measures Inrush Motor Surge",
@@ -239,10 +228,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "cord-10awg-copper",
         title: "Southwire 10 AWG 50-Foot Heavy-Duty Pure Copper Extension Cord",
         brand: "Southwire / Iron Forge",
-        badge: "BEST VALUE FOR HOMEOWNERS",
+        badge: "HOME USE",
         ribbonColor: "blue",
         priceTier: "Typical Range: $55 - $75",
-        rating: "4.9 (UL-Listed 15A/20A)",
         specs: [
           "Pure Annealed Copper Strands",
           "< 3% Voltage Drop Over 50ft",
@@ -257,10 +245,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "tester-gfci-receptacle",
         title: "Klein Tools RT210 GFCI Receptacle & Circuit Tester",
         brand: "Klein Tools",
-        badge: "PRO NEC UPGRADE",
+        badge: "RELATED GEAR",
         ribbonColor: "emerald",
         priceTier: "Typical Range: $15 - $35",
-        rating: "5.0 (Standard Inspection Tool)",
         specs: [
           "Detects 6 Common Wiring Faults",
           "One-Touch GFCI Trip Test",
@@ -282,17 +269,16 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "solar-mppt-controller",
         title: "Victron SmartSolar MPPT 100/30 (or Renogy Rover 40A MPPT)",
         brand: "Victron Energy / Renogy",
-        badge: "BEST SELLER / MOST POPULAR",
+        badge: "COMMON CHOICE",
         ribbonColor: "amber",
         priceTier: "Typical Range: $130 - $220",
-        rating: "5.0 (98% Peak Efficiency)",
         specs: [
           "Ultra-Fast MPPT Tracking",
           "Built-In Bluetooth Telemetry",
           "Auto 12V/24V Multi-Stage Charging",
         ],
         description:
-          "Premium MPPT charge controller that maximizes solar energy harvest even during partial shade, with comprehensive smartphone telemetry.",
+          "MPPT charge controller that tracks the array maximum power point, with Bluetooth monitoring on some models.",
         searchQuery: "mppt solar charge controller 40A",
         iconName: "mppt-controller",
       },
@@ -300,10 +286,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "solar-panels-mono",
         title: "Renogy 200W - 400W Monocrystalline Solar Panel Kits",
         brand: "Renogy / BougeRV",
-        badge: "BEST VALUE FOR HOMEOWNERS",
+        badge: "HOME USE",
         ribbonColor: "blue",
         priceTier: "Typical Range: $180 - $360",
-        rating: "4.9 (Grade-A PERC Cells)",
         specs: [
           "21.5% Cell Conversion Efficiency",
           "Corrosion-Resistant Aluminum Frame",
@@ -318,10 +303,9 @@ export const HARDWARE_CATALOG: Record<string, HardwareCluster> = {
         id: "solar-cables-mounts",
         title: "BougeRV 10 AWG Solar Cables & Adjustable Tilt Mount Brackets",
         brand: "BougeRV / Renogy",
-        badge: "PRO NEC UPGRADE",
+        badge: "RELATED GEAR",
         ribbonColor: "emerald",
         priceTier: "Typical Range: $35 - $60",
-        rating: "4.9 (IP67 Waterproof Connectors)",
         specs: [
           "Tinned Copper Low Resistance",
           "Pre-Crimped IP67 MC4 Connectors",

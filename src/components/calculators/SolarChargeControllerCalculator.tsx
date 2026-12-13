@@ -655,6 +655,7 @@ export const SolarChargeControllerCalculator: React.FC = () => {
               <ResultHardwareMatchBar
                 calculatorSlug="solar-charge-controller-calculator"
                 calculatedValue={result.isValid ? result.recommendedControllerRatingAmps : 0}
+                controllerType={controllerType}
               />
             }
           />

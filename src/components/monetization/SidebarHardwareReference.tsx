@@ -18,7 +18,7 @@ interface SidebarHardwareReferenceProps {
 
 export const SidebarHardwareReference: React.FC<SidebarHardwareReferenceProps> = ({
   title = "Hardware Reference",
-  subtitle = "Standard equipment and accessories verified for this calculation:",
+  subtitle = "Equipment related to this calculation:",
   items,
   className = "",
 }) => {
@@ -65,7 +65,7 @@ export const SidebarHardwareReference: React.FC<SidebarHardwareReferenceProps> =
               </div>
 
               <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                <span className="text-slate-600 font-medium">Verified Compatibility</span>
+                <span className="text-slate-600 font-medium">Related hardware</span>
                 <span className="font-bold text-amber-950 bg-amber-400 group-hover:bg-amber-300 px-2 py-0.5 rounded-md transition inline-flex items-center gap-1">
                   <span>Shop Amazon</span>
                   <span>&rarr;</span>

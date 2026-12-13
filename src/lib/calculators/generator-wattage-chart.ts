@@ -8,6 +8,10 @@
  * starting demand varies by model, operating conditions, and load.
  */
 
+import { DEFAULT_APPLIANCES } from "./generator-size";
+
+const FRIDGE = DEFAULT_APPLIANCES.find((a) => a.id === "refrigerator_freezer_modern")!;
+
 export type ApplianceCategory =
   | "Kitchen & Refrigeration"
   | "Heating & Cooling"
@@ -39,17 +43,22 @@ export interface WattageChartItem {
 export const APPLIANCE_WATTAGE_DATA: WattageChartItem[] = [
   // 1. Kitchen & Refrigeration
   {
+    // Single source of truth: running and starting watts come from the generator
+    // size calculator catalog (refrigerator_freezer_modern). Reference points: DOE
+    // Energy Saver appliance energy guidance (modern full-size units run roughly
+    // 100 to 250 W with the compressor on) and generator manufacturer wattage
+    // worksheets (compressor start surge commonly several times running watts).
     id: "refrigerator-standard",
     name: "Standard Refrigerator / Freezer (18-22 cu ft)",
     category: "Kitchen & Refrigeration",
-    runningWatts: 700,
-    runningWattsRange: "400 to 800 W",
-    startingWatts: 1500,
-    startingWattsRange: "1,200 to 1,800 W",
-    surgeDelta: 800,
+    runningWatts: FRIDGE.defaultRunningWatts,
+    runningWattsRange: "100 to 250 W",
+    startingWatts: FRIDGE.defaultStartingWatts,
+    startingWattsRange: "600 to 1,500 W",
+    surgeDelta: FRIDGE.defaultStartingWatts - FRIDGE.defaultRunningWatts,
     surgeType: "Locked-Rotor Motor",
     typicalVoltage: "120V",
-    notes: "Reciprocating compressor cycles every 20-30 min. Energy Star inverter models have much lower surge (900W).",
+    notes: "Compressor cycles on and off, so average draw is lower than running watts. Start surge lasts 1 to 3 seconds. Older units can run 400 W or more.",
   },
   {
     id: "chest-freezer",
@@ -624,7 +633,7 @@ export const GENERATOR_WATTAGE_CHART_FAQS: GeneratorWattageChartFaqItem[] = [
   {
     question: "Can I run a refrigerator and a window air conditioner on a 3,500-watt generator?",
     answer:
-      "Yes, under proper load management. A standard refrigerator draws 700W running (1,500W surge) and a 5,000 to 8,000 BTU window AC draws 500W to 800W running (1,200W to 1,800W surge). Combined running wattage is roughly 1,200W to 1,500W. Their peak starting surge will be approximately 2,800W, which fits comfortably within a 3,500W running / 4,000W surge generator.",
+      "Yes, under proper load management. A modern refrigerator draws about 180W running (about 1,200W start surge) and a 5,000 to 8,000 BTU window AC draws 500W to 800W running (1,200W to 1,800W surge). Combined running wattage is roughly 700W to 1,000W. Peak starting demand is about 2,000W, which fits comfortably within a 3,500W running / 4,000W surge generator.",
   },
   {
     question: "Why does my generator trip when a motor starts even though total running watts are below the rating?",

@@ -7,6 +7,7 @@ import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
 interface ResultHardwareMatchBarProps {
   calculatorSlug?: string;
   calculatedValue?: number;
+  controllerType?: MatchControllerType;
   className?: string;
 }
 
@@ -14,6 +15,66 @@ interface MatchRecommendation {
   label: string;
   buttonText: string;
   searchQuery: string;
+}
+
+export type MatchControllerType = "mppt" | "pwm";
+
+const MPPT_LARGE: MatchRecommendation = {
+  label: "Matched for your array: 60A-100A Commercial MPPT Solar Charge Controllers",
+  buttonText: "View 60A-100A MPPT Controllers",
+  searchQuery: "60A MPPT solar charge controller",
+};
+
+/**
+ * Controller match by technology and computed current rating (amps).
+ * Returns null when no valid rating exists, or when no item of the selected
+ * technology covers the rating (PWM above 60A), so no product box is shown.
+ * The catalog lists no PWM-specific product, so PWM uses a generic search only.
+ */
+export function getControllerMatch(
+  ratingAmps: number,
+  type: MatchControllerType
+): MatchRecommendation | null {
+  if (!Number.isFinite(ratingAmps) || ratingAmps <= 0) return null;
+  if (type === "pwm") {
+    if (ratingAmps <= 30) {
+      return {
+        label: "Matched for your array: 30A PWM Solar Charge Controller (rated at or above your current)",
+        buttonText: "View 30A PWM Controllers",
+        searchQuery: "30A PWM solar charge controller",
+      };
+    }
+    if (ratingAmps <= 40) {
+      return {
+        label: "Matched for your array: 40A PWM Solar Charge Controller (rated at or above your current)",
+        buttonText: "View 40A PWM Controllers",
+        searchQuery: "40A PWM solar charge controller",
+      };
+    }
+    if (ratingAmps <= 60) {
+      return {
+        label: "Matched for your array: 60A PWM Solar Charge Controller (rated at or above your current)",
+        buttonText: "View 60A PWM Controllers",
+        searchQuery: "60A PWM solar charge controller",
+      };
+    }
+    return null;
+  }
+  if (ratingAmps <= 30) {
+    return {
+      label: "Matched for your array: 20A-30A Victron SmartSolar / Renogy Rover MPPT Controller",
+      buttonText: "View 30A MPPT Controllers",
+      searchQuery: "30A MPPT solar charge controller",
+    };
+  }
+  if (ratingAmps <= 40) {
+    return {
+      label: "Matched for your array: 40A Victron SmartSolar / Renogy Rover MPPT Controller",
+      buttonText: "View 40A MPPT Controllers",
+      searchQuery: "mppt solar charge controller 40A",
+    };
+  }
+  return MPPT_LARGE;
 }
 
 export function getMatchRecommendation(
@@ -123,32 +184,13 @@ export function getMatchRecommendation(
     }
 
     case "solar-charge-controller-calculator":
-    case "solar-system-size-calculator": {
-      if (val <= 25) {
-        return {
-          label: "Matched for your array: 20A-30A Victron SmartSolar / Renogy Rover MPPT Controller",
-          buttonText: "View 30A MPPT Controllers",
-          searchQuery: "30A MPPT solar charge controller",
-        };
-      }
-      if (val <= 45) {
-        return {
-          label: "Matched for your array: 40A Victron SmartSolar / Renogy Rover MPPT Controller",
-          buttonText: "View 40A MPPT Controllers",
-          searchQuery: "mppt solar charge controller 40A",
-        };
-      }
-      return {
-        label: "Matched for your array: 60A-100A Commercial MPPT Solar Charge Controllers",
-        buttonText: "View 60A-100A MPPT Controllers",
-        searchQuery: "60A MPPT solar charge controller",
-      };
-    }
+    case "solar-system-size-calculator":
+      return getControllerMatch(val, "mppt") ?? MPPT_LARGE;
 
     default:
       return {
-        label: "Compare tested US electrical test gear and code-compliant accessories on Amazon",
-        buttonText: "View Tested Gear on Amazon",
+        label: "Browse electrical test gear on Amazon",
+        buttonText: "View Test Gear on Amazon",
         searchQuery: "digital clamp meter true rms",
       };
   }
@@ -157,6 +199,7 @@ export function getMatchRecommendation(
 export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
   calculatorSlug,
   calculatedValue,
+  controllerType,
   className = "",
 }) => {
   const [isMounted, setIsMounted] = useState(false);
@@ -164,10 +207,13 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
     setIsMounted(true);
   }, []);
 
-  const match = getMatchRecommendation(calculatorSlug, calculatedValue);
-  const searchUrl = getAmazonSearchUrl(match.searchQuery);
+  const isController = calculatorSlug === "solar-charge-controller-calculator";
+  const match = isController
+    ? getControllerMatch(calculatedValue ?? 0, controllerType ?? "mppt")
+    : getMatchRecommendation(calculatorSlug, calculatedValue);
 
-  if (!isMounted) return null;
+  if (!isMounted || !match) return null;
+  const searchUrl = getAmazonSearchUrl(match.searchQuery);
 
   return (
     <div

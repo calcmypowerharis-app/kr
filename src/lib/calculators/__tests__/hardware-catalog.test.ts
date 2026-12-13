@@ -3,7 +3,7 @@ import {
   HARDWARE_CATALOG,
   getHardwareClusterForSlug,
 } from "@/lib/monetization/hardware-catalog";
-import { getMatchRecommendation } from "@/components/monetization/ResultHardwareMatchBar";
+import { getMatchRecommendation, getControllerMatch } from "@/components/monetization/ResultHardwareMatchBar";
 import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
 
 describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
@@ -24,7 +24,7 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
         expect(item.badge).toBeTruthy();
         expect(["amber", "blue", "emerald"]).toContain(item.ribbonColor);
         expect(item.priceTier).toContain("Typical Range:");
-        expect(item.rating).toBeTruthy();
+        expect("rating" in item).toBe(false);
         expect(item.specs.length).toBe(3);
         expect(item.description).toBeTruthy();
         expect(item.searchQuery).toBeTruthy();
@@ -123,6 +123,22 @@ describe("Hardware Catalog & Dynamic Amazon Matching Engine", () => {
 
       const commercial = getMatchRecommendation("solar-charge-controller-calculator", 60);
       expect(commercial.label).toContain("60A-100A Commercial MPPT");
+    });
+
+    it("never shows an MPPT item for PWM and respects the current rating", () => {
+      for (const amps of [10, 30, 35, 40, 55, 60]) {
+        const m = getControllerMatch(amps, "pwm")!;
+        expect(m).not.toBeNull();
+        expect(m.label).not.toMatch(/MPPT/i);
+        expect(m.searchQuery).toContain("PWM");
+        expect(m.searchQuery).not.toMatch(/MPPT/i);
+      }
+      expect(getControllerMatch(61, "pwm")).toBeNull();
+      expect(getControllerMatch(0, "pwm")).toBeNull();
+      expect(getControllerMatch(0, "mppt")).toBeNull();
+      expect(getControllerMatch(40, "pwm")!.searchQuery).toContain("40A");
+      expect(getControllerMatch(45, "mppt")!.label).toContain("60A-100A");
+      expect(getControllerMatch(30, "mppt")!.label).toContain("20A-30A");
     });
 
     it("builds compliant Amazon URLs with valid tag and rel attributes", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_APPLIANCES } from "../generator-size";
 import {
   APPLIANCE_WATTAGE_DATA,
   CATEGORY_OPTIONS,
@@ -137,6 +138,18 @@ describe("Generator Wattage Chart Logic & Dataset", () => {
     });
   });
 
+  describe("Refrigerator consistency with generator size calculator", () => {
+    it("chart row matches the calculator catalog and stays in a modern-fridge range", () => {
+      const chart = APPLIANCE_WATTAGE_DATA.find((i) => i.id === "refrigerator-standard")!;
+      const calc = DEFAULT_APPLIANCES.find((a) => a.id === "refrigerator_freezer_modern")!;
+      expect(chart.runningWatts).toBe(calc.defaultRunningWatts);
+      expect(chart.startingWatts).toBe(calc.defaultStartingWatts);
+      expect(chart.runningWatts).toBeGreaterThanOrEqual(100);
+      expect(chart.runningWatts).toBeLessThanOrEqual(250);
+      expect(chart.surgeDelta).toBe(chart.startingWatts - chart.runningWatts);
+    });
+  });
+
   describe("3. Lightweight Appliance Reference Comparison", () => {
     it("returns zero metrics for empty selection", () => {
       const summary = calculateSelectedWattageSummary([]);
@@ -151,21 +164,21 @@ describe("Generator Wattage Chart Logic & Dataset", () => {
       const summary = calculateSelectedWattageSummary([fridge]);
 
       expect(summary.selectedCount).toBe(1);
-      expect(summary.totalRunningWatts).toBe(700);
-      expect(summary.largestSurgeDelta).toBe(800);
+      expect(summary.totalRunningWatts).toBe(180);
+      expect(summary.largestSurgeDelta).toBe(1020);
       expect(summary.largestSurgeAppliance).toBe(fridge.name);
     });
 
     it("evaluates combined running wattage and largest surge delta across multiple appliances", () => {
-      const fridge = APPLIANCE_WATTAGE_DATA.find((i) => i.id === "refrigerator-standard")!; // 700W run, 1500W start (delta 800)
+      const fridge = APPLIANCE_WATTAGE_DATA.find((i) => i.id === "refrigerator-standard")!; // 180W run, 1200W start (delta 1020)
       const windowAC = APPLIANCE_WATTAGE_DATA.find((i) => i.id === "window-ac-12k")!; // 1200W run, 2800W start (delta 1600)
       const tv = APPLIANCE_WATTAGE_DATA.find((i) => i.id === "smart-tv-65")!; // 120W run, 120W start (delta 0)
 
       const summary = calculateSelectedWattageSummary([fridge, windowAC, tv]);
 
       expect(summary.selectedCount).toBe(3);
-      // Total Running: 700 + 1200 + 120 = 2020 W
-      expect(summary.totalRunningWatts).toBe(2020);
+      // Total Running: 180 + 1200 + 120 = 1500 W
+      expect(summary.totalRunningWatts).toBe(1500);
       // Largest surge delta is Window AC: 1600 W
       expect(summary.largestSurgeDelta).toBe(1600);
       expect(summary.largestSurgeAppliance).toBe(windowAC.name);
