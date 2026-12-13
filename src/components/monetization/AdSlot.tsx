@@ -36,9 +36,9 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   return (
     <aside
       aria-label="Advertisement"
-      className={`my-8 flex flex-col items-center justify-center overflow-hidden rounded-xl bg-slate-50 border border-slate-200/60 p-2 text-center text-xs text-slate-400 ${slotDimensions} ${className}`}
+      className={`my-8 flex flex-col items-center justify-center overflow-hidden rounded-lg bg-slate-50 border border-slate-200 p-2 text-center text-xs text-slate-600 ${slotDimensions} ${className}`}
     >
-      <span className="text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+      <span className="text-xs text-slate-600 mb-1">
         Advertisement
       </span>
       <ins

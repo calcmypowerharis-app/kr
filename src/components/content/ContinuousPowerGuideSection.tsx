@@ -3,14 +3,14 @@ import React from "react";
 export const ContinuousPowerGuideSection: React.FC = () => {
   return (
     <section className="space-y-4 border-t border-slate-200 pt-8 text-slate-700">
-      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
         Standby vs. Continuous Power Ratings
       </h2>
       <p>
         ISO 8528-1 defines duty ratings for engine-driven generators. Home standby units carry the emergency standby rating, which is built for occasional outages rather than weeks of running.
       </p>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
         <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
           <thead className="bg-slate-50 text-slate-700 font-bold">
             <tr>

@@ -3,24 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Sun,
-  Zap,
   ArrowRight,
-  ShieldAlert,
-  Info,
-  Clock,
-  HelpCircle,
   Calculator,
   Compass,
   Maximize2,
-  Activity,
-  Layers,
-  Thermometer,
-  CloudSun,
-  BatteryCharging,
-  Gauge,
-  Sliders,
-  CheckCircle2,
-  TrendingDown,
 } from "lucide-react";
 import {
   generateArticleSchema,
@@ -188,7 +174,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -213,12 +199,11 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-slate-900 font-semibold">
                   Residential Solar PV Planning Guide
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>14 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -229,7 +214,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 How Much Energy Does a Solar Panel Produce?
               </h1>
 
@@ -260,14 +245,13 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* QUICK ANSWER / AEO BLOCK */}
             <section id="quick-answer" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Quick Answer: How Much Energy Does a Solar Panel Produce?
                 </h2>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-blue-50/70 border border-blue-200/90 text-slate-800 space-y-4 shadow-xs">
-                <div className="flex items-center gap-2.5 text-blue-900 font-bold text-base sm:text-lg">
-                  <Sun className="w-5 h-5 text-blue-700 shrink-0" />
+              <div className="p-6 sm:p-7 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 space-y-4 shadow-sm">
+                <div className="flex items-center gap-2.5 text-slate-900 font-bold text-base sm:text-lg">
                   <span>Direct Technical Answer</span>
                 </div>
                 <p className="text-sm sm:text-base leading-relaxed">
@@ -279,16 +263,15 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 <p className="text-sm sm:text-base leading-relaxed">
                   When applying a realistic <strong>78% planning performance factor</strong> to account for real-world balance-of-system losses (thermal cell heating, inverter conversion efficiency, wiring voltage drop, and surface soiling), that 400W panel produces approximately <strong>1.40 kWh per day</strong>, or roughly <strong>42 kWh per month</strong> (about 512 kWh annually).
                 </p>
-                <div className="pt-2 border-t border-blue-200/60 flex flex-wrap items-center justify-between text-xs text-blue-900 font-medium gap-2">
+                <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-900 font-medium gap-2">
                   <span>Power Rating: 400 Watts (Instantaneous DC Capacity)</span>
                   <span>Delivered Energy: ~1.40 kWh/day (Usable AC Output)</span>
                 </div>
               </div>
 
               {/* Concept: Power vs Energy Callout */}
-              <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-slate-800 space-y-2 text-sm leading-relaxed">
-                <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
-                  <Zap className="w-4 h-4 text-amber-700 shrink-0" />
+              <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 text-slate-800 space-y-2 text-sm leading-relaxed">
+                <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                   <span>Power (Watts) vs. Energy (Watt-Hours)</span>
                 </div>
                 <p>
@@ -303,7 +286,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 1: How Much Energy Per Day */}
             <section id="daily-production" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How Much Energy Does a Solar Panel Produce Per Day?
                 </h2>
               </div>
@@ -313,15 +296,15 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
               </p>
 
               {/* Mathematical Formula Card */}
-              <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-3 font-mono text-sm shadow-md">
-                <div className="text-xs uppercase tracking-wider text-slate-400 font-sans font-semibold flex items-center justify-between">
+              <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 space-y-3 font-mono text-sm shadow-sm">
+                <div className="text-xs text-slate-600 font-sans font-semibold flex items-center justify-between">
                   <span>Solar Panel Daily Energy Formula</span>
-                  <span className="text-blue-400 font-mono">Simplified Planning Model</span>
+                  <span className="text-slate-600 font-mono">Simplified Planning Model</span>
                 </div>
-                <div className="text-base sm:text-lg font-bold text-amber-300 py-1 overflow-x-auto">
+                <div className="text-base sm:text-lg font-bold text-slate-900 py-1 overflow-x-auto">
                   Daily Energy (kWh) = Panel Power (kW) × Peak Sun Hours × Planning Performance Factor
                 </div>
-                <div className="text-xs text-slate-300 font-sans leading-relaxed pt-2 border-t border-slate-800 space-y-1">
+                <div className="text-xs text-slate-600 font-sans leading-relaxed pt-2 border-t border-slate-200 space-y-1">
                   <p>• <strong>Panel Power (kW):</strong> Rated nameplate DC wattage divided by 1,000 (e.g., 400W = 0.40 kW).</p>
                   <p>• <strong>Peak Sun Hours:</strong> Equivalent hours per day when solar irradiance equals 1,000 W/m².</p>
                   <p>• <strong>Planning Performance Factor:</strong> Derating multiplier (default: 0.78 / 78%) modeling thermal, inverter, and wiring losses.</p>
@@ -329,15 +312,14 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
               </div>
 
               {/* Performance Factor Disclosure Box */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
                 <p className="font-semibold text-slate-800 flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                   <span>Planning Performance Factor Assumption</span>
                 </p>
                 <p>
                   CalcMyPower uses 78% as an illustrative planning performance factor for simplified examples. Actual PV system performance varies with solar resource, tilt, azimuth, shading, soiling, temperature, wiring, inverter behavior, system availability, and other site-specific conditions.
                 </p>
-                <p className="text-slate-500">
+                <p className="text-slate-600">
                   NREL PVWatts uses hourly irradiance and weather data and models multiple system effects; therefore this article&apos;s calculation is intentionally simplified.
                 </p>
               </div>
@@ -351,14 +333,14 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                   The following table demonstrates estimated daily energy production across standard residential and commercial module ratings under low (3.0 PSH), average (4.5 PSH), and high (5.5 PSH) US solar conditions. Both unadjusted theoretical values and 78% planning estimates are presented:
                 </p>
 
-                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <div className="overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full text-xs sm:text-sm text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-100/80 text-slate-800 font-bold">
+                      <tr className="border-b border-slate-200 bg-slate-100 text-slate-800 font-bold">
                         <th className="py-3 px-3">Panel Rating</th>
                         <th className="py-3 px-3">DC Power (kW)</th>
                         <th className="py-3 px-3">3.0 PSH (Cloudy/North)</th>
-                        <th className="py-3 px-3 bg-blue-50/60 text-blue-950">4.5 PSH (US Average)</th>
+                        <th className="py-3 px-3 bg-slate-50 text-slate-900">4.5 PSH (US Average)</th>
                         <th className="py-3 px-3">5.5 PSH (Sunny/Southwest)</th>
                       </tr>
                     </thead>
@@ -367,34 +349,34 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                         <td className="py-3 px-3 font-semibold text-slate-900">300 Watts</td>
                         <td className="py-3 px-3 font-mono">0.30 kW</td>
                         <td className="py-3 px-3">0.90 kWh unadjusted <br/><span className="text-blue-700 font-medium">0.70 kWh (78% factor)</span></td>
-                        <td className="py-3 px-3 bg-blue-50/30">1.35 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.05 kWh (78% factor)</span></td>
+                        <td className="py-3 px-3 bg-slate-50">1.35 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.05 kWh (78% factor)</span></td>
                         <td className="py-3 px-3">1.65 kWh unadjusted <br/><span className="text-blue-700 font-medium">1.29 kWh (78% factor)</span></td>
                       </tr>
-                      <tr className="bg-slate-50/50">
+                      <tr className="bg-slate-50">
                         <td className="py-3 px-3 font-semibold text-slate-900">400 Watts</td>
                         <td className="py-3 px-3 font-mono">0.40 kW</td>
                         <td className="py-3 px-3">1.20 kWh unadjusted <br/><span className="text-blue-700 font-medium">0.94 kWh (78% factor)</span></td>
-                        <td className="py-3 px-3 bg-blue-50/50">1.80 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.40 kWh (78% factor)</span></td>
+                        <td className="py-3 px-3 bg-slate-50">1.80 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.40 kWh (78% factor)</span></td>
                         <td className="py-3 px-3">2.20 kWh unadjusted <br/><span className="text-blue-700 font-medium">1.72 kWh (78% factor)</span></td>
                       </tr>
                       <tr>
                         <td className="py-3 px-3 font-semibold text-slate-900">450 Watts</td>
                         <td className="py-3 px-3 font-mono">0.45 kW</td>
                         <td className="py-3 px-3">1.35 kWh unadjusted <br/><span className="text-blue-700 font-medium">1.05 kWh (78% factor)</span></td>
-                        <td className="py-3 px-3 bg-blue-50/30">2.03 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.58 kWh (78% factor)</span></td>
+                        <td className="py-3 px-3 bg-slate-50">2.03 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.58 kWh (78% factor)</span></td>
                         <td className="py-3 px-3">2.48 kWh unadjusted <br/><span className="text-blue-700 font-medium">1.93 kWh (78% factor)</span></td>
                       </tr>
-                      <tr className="bg-slate-50/50">
+                      <tr className="bg-slate-50">
                         <td className="py-3 px-3 font-semibold text-slate-900">500 Watts</td>
                         <td className="py-3 px-3 font-mono">0.50 kW</td>
                         <td className="py-3 px-3">1.50 kWh unadjusted <br/><span className="text-blue-700 font-medium">1.17 kWh (78% factor)</span></td>
-                        <td className="py-3 px-3 bg-blue-50/50">2.25 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.76 kWh (78% factor)</span></td>
+                        <td className="py-3 px-3 bg-slate-50">2.25 kWh unadjusted <br/><span className="text-blue-700 font-bold">1.76 kWh (78% factor)</span></td>
                         <td className="py-3 px-3">2.75 kWh unadjusted <br/><span className="text-blue-700 font-medium">2.15 kWh (78% factor)</span></td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs text-slate-500 italic">
+                <p className="text-xs text-slate-600 italic">
                   Note: Values are rounded to two decimal places assuming clear skies. Output decreases during days with heavy overcast, rain, or snow.
                 </p>
               </div>
@@ -403,7 +385,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 2: 400W Solar Panel Output */}
             <section id="400w-panel-output" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How Much Electricity Does a 400W Solar Panel Produce?
                 </h2>
               </div>
@@ -418,14 +400,14 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
               {/* 3 Scenario Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-600">
                     <span>Moderate Sun</span>
                     <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">3.0 PSH</span>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-2xl font-black text-slate-900">0.94 kWh</div>
-                    <div className="text-xs text-slate-500">Delivered daily AC energy</div>
+                    <div className="text-2xl font-bold text-slate-900">0.94 kWh</div>
+                    <div className="text-xs text-slate-600">Delivered daily AC energy</div>
                   </div>
                   <div className="text-xs text-slate-600 border-t border-slate-100 pt-2 space-y-1">
                     <p>• Unadjusted: 0.4 × 3.0 = 1.20 kWh</p>
@@ -434,30 +416,30 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between text-xs font-bold text-blue-800 uppercase tracking-wider">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-900">
                     <span>US Average</span>
-                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">4.5 PSH</span>
+                    <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-900">4.5 PSH</span>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-2xl font-black text-blue-900">1.40 kWh</div>
+                    <div className="text-2xl font-bold text-slate-900">1.40 kWh</div>
                     <div className="text-xs text-blue-700">Delivered daily AC energy</div>
                   </div>
-                  <div className="text-xs text-slate-600 border-t border-blue-200/50 pt-2 space-y-1">
+                  <div className="text-xs text-slate-600 border-t border-slate-200 pt-2 space-y-1">
                     <p>• Unadjusted: 0.4 × 4.5 = 1.80 kWh</p>
                     <p>• 78% Planning: 1.80 × 0.78 = 1.404 kWh</p>
                     <p>• Solid baseline for mid-latitude US planning.</p>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-600">
                     <span>High Insolation</span>
                     <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">5.5 PSH</span>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-2xl font-black text-slate-900">1.72 kWh</div>
-                    <div className="text-xs text-slate-500">Delivered daily AC energy</div>
+                    <div className="text-2xl font-bold text-slate-900">1.72 kWh</div>
+                    <div className="text-xs text-slate-600">Delivered daily AC energy</div>
                   </div>
                   <div className="text-xs text-slate-600 border-t border-slate-100 pt-2 space-y-1">
                     <p>• Unadjusted: 0.4 × 5.5 = 2.20 kWh</p>
@@ -478,7 +460,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 3: How Much Energy Per Month */}
             <section id="monthly-production" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How Much Energy Does a Solar Panel Produce Per Month?
                 </h2>
               </div>
@@ -487,11 +469,11 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 Monthly energy yield translates daily performance into billing cycles that correspond directly to utility bills. For preliminary planning, engineers multiply estimated daily generation by 30 days:
               </p>
 
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+              <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-3 text-sm">
                 <div className="font-bold text-slate-900 text-base">
                   Standard 400W Panel Monthly Planning Calculation:
                 </div>
-                <div className="font-mono text-slate-800 space-y-1 bg-white p-3 rounded-xl border border-slate-200">
+                <div className="font-mono text-slate-800 space-y-1 bg-white p-3 rounded-lg border border-slate-200">
                   <p>Daily Generation = 1.404 kWh/day (at 4.5 PSH &amp; 78% Planning Factor)</p>
                   <p>Monthly Generation = 1.404 kWh/day × 30 days = <strong>42.12 kWh/month</strong></p>
                 </div>
@@ -522,7 +504,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 4: Annual Energy Production */}
             <section id="annual-production" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How Much Energy Does a 400W Panel Produce Per Year?
                 </h2>
               </div>
@@ -531,17 +513,17 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 Annual solar production represents the cumulative energy harvest that determines long-term utility bill savings and payback calculations.
               </p>
 
-              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-xs">
-                <div className="text-xs font-bold text-blue-700 uppercase tracking-wider">
+              <div className="p-6 rounded-lg bg-white border border-slate-200 space-y-3 shadow-sm">
+                <div className="text-xs font-bold text-blue-700">
                   Simplified Annual Planning Estimate
                 </div>
-                <div className="text-3xl font-black text-slate-900">
+                <div className="text-3xl font-bold text-slate-900">
                   ~512 kWh / year
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Calculated as: <strong>1.404 kWh/day × 365 days = 512.46 kWh per year</strong> for a single 400W module under average 4.5 peak sun hours and an illustrative 78% planning performance factor.
                 </p>
-                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-900 space-y-1">
+                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 space-y-1">
                   <p className="font-semibold">Important Modeling Limitation:</p>
                   <p>
                     Multiplying one fixed daily estimate by 365 is strictly a simplified annual planning approximation. In reality, no location experiences identical peak sun hours 365 days a year.
@@ -552,7 +534,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
                 <p>
                   Annual energy production varies by location, solar resource, orientation, tilt, shading, temperature, system losses, and availability. A simple planning example can illustrate the math, but actual annual production requires site-specific solar-resource and system modeling rather than a flat geographic multiplier.
                 </p>
@@ -562,7 +544,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 5: What Does 400W Actually Mean */}
             <section id="what-400w-means" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   What Does a 400W Solar Panel Actually Mean?
                 </h2>
               </div>
@@ -580,19 +562,19 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-xs uppercase text-slate-500 font-bold tracking-wider">Irradiance</div>
-                    <div className="text-lg font-black text-slate-900">1,000 W/m²</div>
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="text-xs text-slate-600 font-bold">Irradiance</div>
+                    <div className="text-lg font-bold text-slate-900">1,000 W/m²</div>
                     <div className="text-slate-600">Simulates pure, unshaded peak sunlight at solar noon on a clear day.</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-xs uppercase text-slate-500 font-bold tracking-wider">Cell Temperature</div>
-                    <div className="text-lg font-black text-slate-900">25°C (77°F)</div>
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="text-xs text-slate-600 font-bold">Cell Temperature</div>
+                    <div className="text-lg font-bold text-slate-900">25°C (77°F)</div>
                     <div className="text-slate-600">Temperature of the silicon wafer itself, not ambient outside air temperature.</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-xs uppercase text-slate-500 font-bold tracking-wider">Air Mass Spectrum</div>
-                    <div className="text-lg font-black text-slate-900">AM 1.5</div>
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="text-xs text-slate-600 font-bold">Air Mass Spectrum</div>
+                    <div className="text-lg font-bold text-slate-900">AM 1.5</div>
                     <div className="text-slate-600">Atmospheric sunlight filtration angle across mid-latitude regions.</div>
                   </div>
                 </div>
@@ -609,7 +591,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 6: What Determines Solar Panel Energy Production */}
             <section id="production-factors" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   What Determines Solar Panel Energy Production?
                 </h2>
               </div>
@@ -620,9 +602,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
               <div className="space-y-4">
                 {/* Factor 1 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Sun className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>1. Regional Solar Resource (Global Horizontal Irradiance)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -631,9 +612,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 2 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Clock className="w-4 h-4 text-blue-500 shrink-0" />
                     <span>2. Peak Sun Hours (PSH)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -642,9 +622,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 3 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Compass className="w-4 h-4 text-indigo-500 shrink-0" />
                     <span>3. Compass Orientation (Azimuth)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -653,9 +632,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 4 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Maximize2 className="w-4 h-4 text-purple-500 shrink-0" />
+                    <Maximize2 className="w-4 h-4 text-blue-700 shrink-0" />
                     <span>4. Roof Pitch and Panel Tilt Angle</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -664,9 +643,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 5 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <CloudSun className="w-4 h-4 text-slate-600 shrink-0" />
                     <span>5. Shading Obstructions</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -675,9 +653,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 6 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Thermometer className="w-4 h-4 text-red-500 shrink-0" />
                     <span>6. Operating Cell Temperature</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -686,9 +663,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 7 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Layers className="w-4 h-4 text-amber-700 shrink-0" />
                     <span>7. Surface Soiling (Dust, Pollen, Snow, Bird Droppings)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -697,9 +673,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 8 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Activity className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>8. DC Wiring and Voltage Drop Losses</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -708,9 +683,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 9 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <Sliders className="w-4 h-4 text-cyan-600 shrink-0" />
                     <span>9. Inverter Conversion Efficiency and Power Clipping</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -719,9 +693,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </div>
 
                 {/* Factor 10 */}
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-base">
-                    <ShieldAlert className="w-4 h-4 text-slate-500 shrink-0" />
                     <span>10. System Availability and Utility Interconnection Downtime</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -734,7 +707,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 7: Does Panel Wattage Determine Energy Production */}
             <section id="wattage-vs-energy" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Does Solar Panel Wattage Determine Energy Production?
                 </h2>
               </div>
@@ -744,7 +717,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
               </p>
 
               <div className="space-y-3">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-3">
                   <h3 className="text-lg font-bold text-slate-900">
                     Comparing 300W vs. 400W vs. 450W vs. 500W Under Identical Conditions
                   </h3>
@@ -752,23 +725,23 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                     Assuming four modules installed side-by-side on the same south-facing roof slope with 4.5 peak sun hours and an illustrative 78% planning performance factor:
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-xs text-slate-500">300W Module</div>
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
+                      <div className="text-xs text-slate-600">300W Module</div>
                       <div className="text-lg font-bold text-slate-900">1.05 kWh/day</div>
                       <div className="text-xs text-blue-600">~384 kWh/yr</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-blue-50/50 border border-blue-100">
-                      <div className="text-xs text-blue-800 font-semibold">400W Module</div>
-                      <div className="text-lg font-bold text-blue-900">1.40 kWh/day</div>
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-xs text-slate-900 font-semibold">400W Module</div>
+                      <div className="text-lg font-bold text-slate-900">1.40 kWh/day</div>
                       <div className="text-xs text-blue-700 font-semibold">~512 kWh/yr</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-xs text-slate-500">450W Module</div>
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
+                      <div className="text-xs text-slate-600">450W Module</div>
                       <div className="text-lg font-bold text-slate-900">1.58 kWh/day</div>
                       <div className="text-xs text-blue-600">~576 kWh/yr</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-xs text-slate-500">500W Module</div>
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
+                      <div className="text-xs text-slate-600">500W Module</div>
                       <div className="text-lg font-bold text-slate-900">1.76 kWh/day</div>
                       <div className="text-xs text-blue-600">~641 kWh/yr</div>
                     </div>
@@ -787,7 +760,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 8: Does Panel Efficiency Affect Energy Production */}
             <section id="panel-efficiency" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Does Panel Efficiency Affect Energy Production?
                 </h2>
               </div>
@@ -796,15 +769,15 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 One of the most persistent misunderstandings among homeowners is confusing <strong>module efficiency</strong> with <strong>module power output</strong>.
               </p>
 
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2">
                     <div className="font-bold text-slate-900 text-base">Module Power Rating (Watts)</div>
                     <p className="text-slate-600">
                       Indicates total electrical capacity delivered under standard test conditions. A 400W panel produces 400W under 1,000 W/m² irradiance regardless of whether its efficiency is 19% or 22%.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2">
                     <div className="font-bold text-slate-900 text-base">Module Efficiency (%)</div>
                     <p className="text-slate-600">
                       Indicates the percentage of sunlight energy hitting the surface that converts into electricity. Higher efficiency simply means the panel produces that 400W from a smaller physical footprint.
@@ -821,7 +794,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 9: Geographic Variation Across US */}
             <section id="geographic-variation" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Solar Production Across US Geographic Locations
                 </h2>
               </div>
@@ -830,7 +803,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 Solar irradiance varies dramatically across the United States. Atmospheric clarity, latitude, and weather patterns establish the daily average peak sun hours available to your roof:
               </p>
 
-              <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs sm:text-sm text-amber-950 space-y-1">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 space-y-1">
                 <p className="font-semibold text-slate-900">
                   Solar Resource Sizing Rule:
                 </p>
@@ -839,10 +812,10 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </p>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="overflow-x-auto rounded-lg border border-slate-200">
                 <table className="w-full text-xs sm:text-sm text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-100/80 text-slate-800 font-bold">
+                    <tr className="border-b border-slate-200 bg-slate-100 text-slate-800 font-bold">
                       <th className="py-3 px-3">Region / Site Context</th>
                       <th className="py-3 px-3">Illustrative Planning PSH</th>
                       <th className="py-3 px-3">Important Limitation</th>
@@ -853,15 +826,15 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                       <td className="py-3 px-3 font-semibold text-slate-900">Southwestern Sunbelt &amp; Desert</td>
                       <td className="py-3 px-3 font-mono">
                         5.5 PSH<br/>
-                        <span className="text-xs text-slate-500 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
+                        <span className="text-xs text-slate-600 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
                       </td>
                       <td className="py-3 px-3 text-slate-600">High annual solar irradiance, but extreme summer ambient temperatures require thermal cell derating analysis.</td>
                     </tr>
-                    <tr className="bg-slate-50/50">
+                    <tr className="bg-slate-50">
                       <td className="py-3 px-3 font-semibold text-slate-900">Southern &amp; Sunbelt States</td>
                       <td className="py-3 px-3 font-mono">
                         4.8 PSH<br/>
-                        <span className="text-xs text-slate-500 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
+                        <span className="text-xs text-slate-600 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
                       </td>
                       <td className="py-3 px-3 text-slate-600">Favorable year-round sun, but summer humidity, convective clouds, and coastal patterns introduce local microclimates.</td>
                     </tr>
@@ -869,15 +842,15 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                       <td className="py-3 px-3 font-semibold text-slate-900">Midwestern &amp; Mid-Atlantic Areas</td>
                       <td className="py-3 px-3 font-mono">
                         4.2 PSH<br/>
-                        <span className="text-xs text-slate-500 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
+                        <span className="text-xs text-slate-600 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
                       </td>
                       <td className="py-3 px-3 text-slate-600">Moderate solar resource with significant seasonal disparity between long summer daylight and short winter days.</td>
                     </tr>
-                    <tr className="bg-slate-50/50">
+                    <tr className="bg-slate-50">
                       <td className="py-3 px-3 font-semibold text-slate-900">Northern &amp; Pacific Northwest Coastal</td>
                       <td className="py-3 px-3 font-mono">
                         3.5 PSH<br/>
-                        <span className="text-xs text-slate-500 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
+                        <span className="text-xs text-slate-600 font-sans italic">Illustrative planning assumption, not a location-specific solar-resource measurement.</span>
                       </td>
                       <td className="py-3 px-3 text-slate-600">Persistent winter cloud cover and lower sun angles require site-specific simulation rather than regional rules of thumb.</td>
                     </tr>
@@ -885,7 +858,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </table>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
                 <p className="font-semibold text-slate-900">
                   Why Annual Energy Cannot Be Estimated by a Flat Daily Multiplier:
                 </p>
@@ -904,7 +877,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 10: Roof Direction and Tilt */}
             <section id="orientation-tilt" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How Does Roof Direction and Tilt Affect Solar Production?
                 </h2>
               </div>
@@ -914,7 +887,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
               </p>
 
               <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-3">
                   <div className="font-bold text-slate-900 text-base">
                     Compass Heading (Azimuth) Impact
                   </div>
@@ -934,9 +907,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-2 text-xs sm:text-sm text-purple-950">
-                  <div className="flex items-center gap-2 font-bold text-purple-900">
-                    <Maximize2 className="w-4 h-4 text-purple-700 shrink-0" />
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm text-slate-900">
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
+                    <Maximize2 className="w-4 h-4 text-blue-700 shrink-0" />
                     <span>Optimize Your Roof&apos;s Solar Tilt Angle</span>
                   </div>
                   <p>
@@ -945,7 +918,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                   <div className="pt-1">
                     <Link
                       href="/solar-panel-tilt-calculator"
-                      className="inline-flex items-center gap-1.5 font-bold text-purple-700 hover:text-purple-900 hover:underline"
+                      className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-800 hover:underline"
                     >
                       <span>Open Solar Panel Tilt Angle Calculator</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -958,7 +931,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 11: Whole-Home Sizing Connection */}
             <section id="system-sizing" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Connecting Individual Module Output to Whole-Home Sizing
                 </h2>
               </div>
@@ -967,7 +940,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 Estimating one solar panel&apos;s output is only the first step in photovoltaic engineering. The overarching goal is matching total array generation to your household&apos;s actual electrical consumption:
               </p>
 
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 space-y-4">
                 <div className="font-bold text-slate-900 text-base">
                   Whole-Home Solar Sizing Example (Transparent Planning Method):
                 </div>
@@ -976,7 +949,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 </p>
 
                 <div className="space-y-3 text-xs sm:text-sm text-slate-700">
-                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                  <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
                     <p className="font-semibold text-slate-900">
                       Step 1: Monthly Household Electricity Baseline (Historical Statistical Benchmark)
                     </p>
@@ -985,37 +958,37 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                     </p>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                  <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
                     <p className="font-semibold text-slate-900">
                       Step 2: Annual Household Electricity Usage
                     </p>
-                    <p className="font-mono text-blue-900 font-semibold">
+                    <p className="font-mono text-slate-900 font-semibold">
                       890 kWh/month × 12 months = 10,680 kWh/year
                     </p>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                  <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
                     <p className="font-semibold text-slate-900">
                       Step 3: Simplified Daily Solar Generation Requirement
                     </p>
-                    <p className="font-mono text-blue-900 font-semibold">
+                    <p className="font-mono text-slate-900 font-semibold">
                       10,680 kWh/year ÷ 365 days ≈ 29.26 kWh/day (roughly 30 kWh/day)
                     </p>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                  <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
                     <p className="font-semibold text-slate-900">
                       Step 4: Single-Panel Daily Output with Planning Performance Factor
                     </p>
                     <p className="text-slate-600 mb-1">
                       Assuming an illustrative location with 4.5 peak sun hours per day and CalcMyPower&apos;s 78% illustrative planning performance factor for a 400W (0.40 kW) module:
                     </p>
-                    <p className="font-mono text-blue-900 font-semibold">
+                    <p className="font-mono text-slate-900 font-semibold">
                       0.40 kW × 4.5 PSH × 0.78 = 1.404 kWh/day per panel
                     </p>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+                  <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-2">
                     <p className="font-semibold text-slate-900">
                       Step 5: Array Size and Panel Count
                     </p>
@@ -1025,13 +998,13 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                     <p className="text-slate-600">
                       This is a simplified planning example, not a universal system design.
                     </p>
-                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 font-mono text-center font-bold text-blue-900 text-sm">
+                    <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 font-mono text-center font-bold text-slate-900 text-sm">
                       29.26 kWh/day ÷ 1.404 kWh/panel/day = 20.84 panels, so 21 panels when rounded up (8.4 kW DC)
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-900 space-y-1">
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 space-y-1">
                   <p className="font-semibold">Planning Notice:</p>
                   <p>
                     This calculation does not imply that 21 panels are universally required for an 890 kWh/month home, nor that 4.5 PSH applies to every roof.
@@ -1058,37 +1031,34 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
             {/* SECTION 12: Interactive Calculator CTA */}
             <section id="calculator-cta" className="space-y-6 scroll-mt-24">
-              <div className="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white space-y-5 shadow-lg border border-blue-800">
+              <div className="p-7 sm:p-8 rounded-lg bg-white border-l-4 border-l-blue-600 text-slate-900 space-y-5 shadow-sm border border-slate-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/80 flex items-center justify-center text-white shrink-0">
-                    <Calculator className="w-5 h-5" />
-                  </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                       Calculate Your Required Solar System Size
                     </h3>
-                    <p className="text-xs sm:text-sm text-blue-200">
+                    <p className="text-xs sm:text-sm text-slate-600">
                       Size your complete rooftop PV array from monthly kilowatt-hour consumption.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                   If you want to estimate the total solar array size for your home, use our Solar System Size Calculator.
                 </p>
-                <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                   It combines electricity usage, peak sun hours, performance factors, and panel wattage to determine the required PV array and panel count.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <Link
                     href="/solar-system-size-calculator"
-                    className="px-6 py-3.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-bold text-sm sm:text-base transition shadow-md flex items-center gap-2"
+                    className="px-6 py-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base transition shadow-sm flex items-center gap-2"
                   >
                     <span>Open Solar System Size Calculator</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <span className="text-xs text-blue-300">
+                  <span className="text-xs text-slate-600">
                     Free online engineering tool • No registration required
                   </span>
                 </div>
@@ -1107,10 +1077,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Link
                   href="/solar-system-size-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                    <Sun className="w-4 h-4" />
                     <span>Solar System Size Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1120,10 +1089,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
                 <Link
                   href="/solar-battery-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm">
-                    <BatteryCharging className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                     <span>Solar Battery Storage Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1133,10 +1101,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
                 <Link
                   href="/solar-charge-controller-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                    <Gauge className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <span>Solar Charge Controller Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1146,9 +1113,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
                 <Link
                   href="/solar-panel-tilt-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-purple-600 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
                     <Maximize2 className="w-4 h-4" />
                     <span>Solar Panel Tilt Angle Calculator</span>
                   </div>
@@ -1159,10 +1126,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
                 <Link
                   href="/voltage-drop-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                    <Activity className="w-4 h-4" />
                     <span>Voltage Drop Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1172,10 +1138,9 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
 
                 <Link
                   href="/solar-panels-series-vs-parallel"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-indigo-600 font-bold text-sm">
-                    <Layers className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
                     <span>Solar Panels Series vs. Parallel Guide</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1188,7 +1153,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             {/* SECTION 13: FAQ Accordion */}
             <section id="faq" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
               </div>
@@ -1197,7 +1162,7 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                 {FAQ_DATA.map((faq, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 open:shadow-xs transition"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm sm:text-base">
                       <span>{faq.question}</span>
@@ -1214,9 +1179,8 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
             </section>
 
             {/* Preliminary Planning & Engineering Disclaimer */}
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600 leading-relaxed">
+            <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600 leading-relaxed">
               <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
-                <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Preliminary Planning &amp; Engineering Disclaimer</span>
               </div>
               <p>

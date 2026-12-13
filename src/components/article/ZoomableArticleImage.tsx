@@ -284,19 +284,19 @@ export default function ZoomableArticleImage({
           type="button"
           onClick={handleOpen}
           aria-label={title ? `Click to zoom: ${title}` : "Click to zoom image in full-screen viewer"}
-          className={`group relative w-full ${aspectClass} rounded-2xl overflow-hidden ${bgClass} border border-slate-200 shadow-sm block text-left focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 cursor-zoom-in ${className}`.trim()}
+          className={`group relative w-full ${aspectClass} rounded-lg overflow-hidden ${bgClass} border border-slate-200 block text-left focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 cursor-zoom-in ${className}`.trim()}
         >
           {children}
 
           {/* Hover / Tap Zoom Badge */}
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-950/95 text-white text-xs font-medium backdrop-blur-md transition-all shadow-md group-hover:scale-105 pointer-events-none">
-            <ZoomIn className="w-3.5 h-3.5 text-blue-400" />
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-950/95 text-white text-xs font-medium backdrop-blur-md transition-all shadow-sm pointer-events-none">
+            <ZoomIn className="w-3.5 h-3.5" />
             <span>Click to zoom</span>
           </span>
         </button>
 
         {caption && (
-          <figcaption className="text-xs text-slate-500 text-center">
+          <figcaption className="text-xs text-slate-600 text-center">
             {caption}
           </figcaption>
         )}
@@ -331,7 +331,7 @@ export default function ZoomableArticleImage({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close image viewer"
-                className="p-2 sm:p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 shadow-lg backdrop-blur-md transition focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="p-2 sm:p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 shadow-sm backdrop-blur-md transition focus:outline-none focus:ring-2 focus:ring-blue-400"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -368,7 +368,7 @@ export default function ZoomableArticleImage({
 
             {/* Bottom Floating Control Bar */}
             <div className="relative z-20 pb-4 sm:pb-6 flex justify-center">
-              <div className="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 shadow-2xl backdrop-blur-md text-white">
+              <div className="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 shadow-sm backdrop-blur-md text-white">
                 <button
                   type="button"
                   onClick={handleZoomOut}

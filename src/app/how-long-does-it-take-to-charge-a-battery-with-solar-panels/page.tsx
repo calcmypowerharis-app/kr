@@ -3,25 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Sun,
-  Zap,
   ArrowRight,
-  ShieldAlert,
-  Info,
-  Clock,
-  HelpCircle,
   Calculator,
-  Flame,
-  Thermometer,
-  Sliders,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Activity,
-  AlertTriangle,
-  BatteryCharging,
   Battery,
   Calendar,
-  Maximize2,
 } from "lucide-react";
 import {
   generateArticleSchema,
@@ -191,9 +176,9 @@ export default function SolarBatteryChargeTimePage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center space-x-2 text-xs sm:text-sm text-slate-500">
+            <ol className="flex items-center space-x-2 text-xs sm:text-sm text-slate-600">
               <li>
-                <Link href="/" className="hover:text-amber-600 transition">
+                <Link href="/" className="hover:text-blue-700 transition">
                   Home
                 </Link>
               </li>
@@ -203,7 +188,7 @@ export default function SolarBatteryChargeTimePage() {
               <li>
                 <Link
                   href="/calculators"
-                  className="hover:text-amber-600 transition"
+                  className="hover:text-blue-700 transition"
                 >
                   Calculators
                 </Link>
@@ -223,12 +208,11 @@ export default function SolarBatteryChargeTimePage() {
             <article id="article-content" className="lg:col-span-8 space-y-10">
               {/* Header Title & Metadata */}
               <header className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold uppercase tracking-wider">
-                  <Sun className="w-3.5 h-3.5 text-amber-600" />
+                <div className="inline-flex items-center gap-2 text-slate-600 text-xs font-semibold">
                   <span>Solar Energy Storage &amp; System Sizing</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                   How Long Does It Take to Charge a Battery With Solar Panels?
                 </h1>
 
@@ -264,7 +248,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 1: Direct Answer */}
               <section id="direct-answer" className="space-y-4 pt-2">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Direct Answer: The Solar Battery Recharge Equation
                 </h2>
 
@@ -281,26 +265,25 @@ export default function SolarBatteryChargeTimePage() {
                 </p>
 
                 {/* Solar Charging Operating Summary Card */}
-                <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 space-y-3">
-                  <div className="font-bold text-amber-950 text-sm flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-700" />
+                <div className="rounded-lg border border-slate-200 border-l-4 border-l-blue-600 bg-slate-50 p-5 space-y-3">
+                  <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
                     <span>Solar Charging Operating Summary</span>
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
                     <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-bold">•</span>
+                      <span className="text-slate-900 font-bold">•</span>
                       <span><strong>Nominal vs Usable Energy:</strong> Watt-hours equal battery voltage multiplied by Amp-hours.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-bold">•</span>
+                      <span className="text-slate-900 font-bold">•</span>
                       <span><strong>Real-World Derate:</strong> Panels produce 75% to 85% of nameplate rating due to outdoor heat.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-bold">•</span>
+                      <span className="text-slate-900 font-bold">•</span>
                       <span><strong>MPPT vs PWM:</strong> MPPT controllers charge 20% to 30% faster than entry-level PWM units.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-bold">•</span>
+                      <span className="text-slate-900 font-bold">•</span>
                       <span><strong>Absorption Taper:</strong> Lead-acid batteries require 2 to 4 extra hours for the final 20% top-off.</span>
                     </li>
                   </ul>
@@ -314,7 +297,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 3: Why Wattage Alone Is Not Enough */}
               <section id="why-wattage-is-not-enough" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Why Solar Panel Wattage Alone Does Not Determine Charging Time
                 </h2>
 
@@ -341,7 +324,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 4: Step-by-Step Mathematical Formula */}
               <section id="the-calculation-formula" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   The Step-by-Step Mathematical Formula for Solar Battery Charging
                 </h2>
 
@@ -351,22 +334,22 @@ export default function SolarBatteryChargeTimePage() {
 
                 {/* Step Breakdown Cards */}
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
-                      <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">1</span>
+                  <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-2">
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                      <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">1</span>
                       <span>Calculate Nominal and Deficit Battery Energy in Watt-hours (Wh)</span>
                     </div>
                     <p className="text-slate-600 text-sm leading-relaxed">
                       Convert battery capacity from Amp-hours (Ah) into Watt-hours (Wh) by multiplying by nominal system voltage. Then determine the exact energy deficit from your starting depth of discharge:
                     </p>
-                    <div className="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
+                    <div className="bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
                       Deficit Energy (Wh) = Voltage (V) × Capacity (Ah) × [(Target SoC% - Current SoC%) ÷ 100]
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
-                      <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">2</span>
+                  <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-2">
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                      <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">2</span>
                       <span>Account for Battery Charging Energy Inefficiencies</span>
                     </div>
                     <p className="text-slate-600 text-sm leading-relaxed">
@@ -375,39 +358,39 @@ export default function SolarBatteryChargeTimePage() {
                     <p className="text-slate-600 text-sm leading-relaxed">
                       Divide the calculated energy deficit by your battery chemistry one-way charging efficiency factor:
                     </p>
-                    <div className="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
+                    <div className="bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
                       Net Energy Needed (Wh) = Deficit Energy (Wh) ÷ One-Way Charging Energy Efficiency (0.80 to 0.98)
                     </div>
-                    <p className="text-[11px] text-slate-500 italic">
+                    <p className="text-xs text-slate-600 italic">
                       Note: One-way charging energy efficiency (Watt-hours stored per Watt-hour input) is distinct from round-trip cycle efficiency (~80% for AGM, ~92% to 95% for LiFePO4) and Coulombic Amp-hour retention.
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
-                      <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">3</span>
+                  <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-2">
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                      <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">3</span>
                       <span>Determine Effective Solar Array Charging Power</span>
                     </div>
                     <p className="text-slate-600 text-sm leading-relaxed">
                       Apply real-world outdoor derating and charge controller conversion factors to your solar array nameplate wattage. The 82% (MPPT) and 65% (PWM) factors represent illustrative baseline engineering assumptions:
                     </p>
-                    <div className="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
+                    <div className="bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
                       Effective Solar Power (W) = Rated Solar Watts × Net System Yield Factor (0.65 for PWM, 0.82 for MPPT baseline)
                     </div>
-                    <p className="text-[11px] text-slate-500 italic">
+                    <p className="text-xs text-slate-600 italic">
                       Actual yield varies with rooftop ambient temperature, seasonal solar elevation, dust accumulation, and DC wire length.
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
-                      <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">4</span>
+                  <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-2">
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                      <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">4</span>
                       <span>Calculate Peak Sun Hours and Calendar Days</span>
                     </div>
                     <p className="text-slate-600 text-sm leading-relaxed">
                       Divide net energy required by effective solar wattage to obtain required Peak Sun Hours. Then divide by your regional average daily sun hours:
                     </p>
-                    <div className="bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
+                    <div className="bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">
                       Charging Days = [Net Energy Needed (Wh) ÷ Effective Solar Watts (W)] ÷ Daily Peak Sun Hours
                     </div>
                   </div>
@@ -416,7 +399,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 5: MPPT vs PWM Impact */}
               <section id="mppt-vs-pwm-controllers" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Charge Controller Impact: MPPT vs PWM Conversion
                 </h2>
 
@@ -445,15 +428,14 @@ export default function SolarBatteryChargeTimePage() {
                 </p>
 
                 {/* Comparison Card */}
-                <div className="rounded-xl border border-slate-200 overflow-hidden bg-white shadow-2xs">
-                  <div className="bg-slate-900 px-4 py-3 text-white font-bold text-sm flex items-center justify-between">
+                <div className="rounded-lg border border-slate-200 overflow-hidden bg-white shadow-sm">
+                  <div className="bg-slate-50 border border-slate-200 px-4 py-3 text-slate-900 font-bold text-sm flex items-center justify-between">
                     <span>Charge Controller Technology Comparison</span>
-                    <span className="text-xs text-amber-400 font-normal">Based on 200W Solar Array</span>
+                    <span className="text-xs text-slate-900 font-normal">Based on 200W Solar Array</span>
                   </div>
                   <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                     <div className="space-y-2 border-b md:border-b-0 md:border-r border-slate-200 pb-3 md:pb-0 md:pr-3">
-                      <div className="font-bold text-slate-900 flex items-center gap-1.5 text-amber-700">
-                        <Sliders className="w-4 h-4" />
+                      <div className="font-bold text-slate-900 flex items-center gap-1.5 text-slate-900">
                         <span>PWM Controller (Budget)</span>
                       </div>
                       <p className="text-slate-600">
@@ -468,7 +450,6 @@ export default function SolarBatteryChargeTimePage() {
 
                     <div className="space-y-2">
                       <div className="font-bold text-slate-900 flex items-center gap-1.5 text-blue-700">
-                        <Cpu className="w-4 h-4" />
                         <span>MPPT Controller (Recommended)</span>
                       </div>
                       <p className="text-slate-600">
@@ -486,7 +467,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 6: Battery Chemistry Differences */}
               <section id="battery-chemistry-effects" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Battery Chemistry: LiFePO4 vs Lead-Acid Absorption Taper
                 </h2>
 
@@ -513,7 +494,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 7: Three Worked Examples */}
               <section id="worked-examples" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Three Worked Engineering Sizing Examples
                 </h2>
 
@@ -522,12 +503,12 @@ export default function SolarBatteryChargeTimePage() {
                 </p>
 
                 {/* Example 1 */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
+                <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <span className="font-bold text-slate-900 text-sm">
                       Scenario A: Camper Van 12V 100Ah LiFePO4 with 200W Solar &amp; MPPT
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-50 text-blue-700 border border-slate-200">
                       Mobile RV
                     </span>
                   </div>
@@ -559,12 +540,12 @@ export default function SolarBatteryChargeTimePage() {
                 </div>
 
                 {/* Example 2 */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
+                <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <span className="font-bold text-slate-900 text-sm">
                       Scenario B: Weekend Boat 12V 100Ah AGM with 100W Solar &amp; PWM
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                    <span className="text-xs font-semibold text-slate-600">
                       Budget Marine
                     </span>
                   </div>
@@ -596,12 +577,12 @@ export default function SolarBatteryChargeTimePage() {
                 </div>
 
                 {/* Example 3 */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
+                <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <span className="font-bold text-slate-900 text-sm">
                       Scenario C: Off-Grid Cabin 24V 200Ah Lithium with 800W Solar &amp; MPPT
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-50 text-slate-900 border border-slate-200">
                       Off-Grid Homestead
                     </span>
                   </div>
@@ -635,7 +616,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 8: Benchmark Comparison Table */}
               <section id="solar-charge-benchmark-table" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Solar Battery Charging Time Benchmark Table
                 </h2>
 
@@ -643,14 +624,14 @@ export default function SolarBatteryChargeTimePage() {
                   This reference lookup table compares solar battery charging duration across popular battery bank sizes and solar array configurations.
                 </p>
 
-                <p className="text-slate-700 leading-relaxed text-xs text-slate-500 italic">
+                <p className="text-slate-700 leading-relaxed text-xs text-slate-600 italic">
                   Assumptions: LiFePO4 chemistry with 80% discharge deficit (98% one-way charge energy efficiency); MPPT charge controller (82% net outdoor yield illustrative baseline); average regional sunlight of 4.5 peak sun hours per day; zero concurrent electrical loads.
                 </p>
 
-                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+                <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="bg-slate-900 text-white font-bold border-b border-slate-800">
+                      <tr className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
                         <th className="py-3 px-3.5">Battery Bank Size</th>
                         <th className="py-3 px-3">Nominal Energy</th>
                         <th className="py-3 px-3">Solar Array Watts</th>
@@ -667,16 +648,16 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">100W</td>
                         <td className="py-2.5 px-3 font-mono">82W</td>
                         <td className="py-2.5 px-3 font-mono">5.8A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">5.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">5.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">1.3 days</td>
                       </tr>
-                      <tr className="hover:bg-slate-50 bg-amber-50/30">
+                      <tr className="hover:bg-slate-50 bg-slate-50">
                         <td className="py-2.5 px-3.5 font-bold text-slate-900">12V 100Ah Lithium</td>
                         <td className="py-2.5 px-3 font-mono">1,200 Wh</td>
                         <td className="py-2.5 px-3">100W</td>
                         <td className="py-2.5 px-3 font-mono">82W</td>
                         <td className="py-2.5 px-3 font-mono">5.8A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">11.95 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">11.95 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">2.7 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -685,7 +666,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">200W</td>
                         <td className="py-2.5 px-3 font-mono">164W</td>
                         <td className="py-2.5 px-3 font-mono">11.5A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">5.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">5.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">1.3 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -694,7 +675,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">400W</td>
                         <td className="py-2.5 px-3 font-mono">328W</td>
                         <td className="py-2.5 px-3 font-mono">23.1A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">2.99 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">2.99 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">0.7 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -703,7 +684,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">400W</td>
                         <td className="py-2.5 px-3 font-mono">328W</td>
                         <td className="py-2.5 px-3 font-mono">23.1A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">5.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">5.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">1.3 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -712,7 +693,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">400W</td>
                         <td className="py-2.5 px-3 font-mono">328W</td>
                         <td className="py-2.5 px-3 font-mono">11.5A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">5.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">5.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">1.3 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -721,7 +702,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">800W</td>
                         <td className="py-2.5 px-3 font-mono">656W</td>
                         <td className="py-2.5 px-3 font-mono">23.1A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">5.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">5.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">1.3 days</td>
                       </tr>
                       <tr className="hover:bg-slate-50">
@@ -730,7 +711,7 @@ export default function SolarBatteryChargeTimePage() {
                         <td className="py-2.5 px-3">1,200W</td>
                         <td className="py-2.5 px-3 font-mono">984W</td>
                         <td className="py-2.5 px-3 font-mono">17.3A</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-amber-700">3.98 hrs</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-900">3.98 hrs</td>
                         <td className="py-2.5 px-3 font-bold text-slate-900">0.9 days</td>
                       </tr>
                     </tbody>
@@ -740,7 +721,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 9: Real-World vs Theoretical */}
               <section id="real-world-vs-theoretical" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   Why Real-World Recharging Takes Longer Than the Theoretical Formula
                 </h2>
 
@@ -771,7 +752,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 10: Safety & Wiring Rules */}
               <section id="safety-wiring-nec-rules" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                   System Sizing, Wiring &amp; Electrical Safety Rules
                 </h2>
 
@@ -796,9 +777,8 @@ export default function SolarBatteryChargeTimePage() {
                 </p>
 
                 {/* Safety Warning Card */}
-                <div className="rounded-xl border border-red-200 bg-red-50/70 p-5 space-y-2 text-slate-800 text-xs sm:text-sm">
+                <div className="rounded-lg border border-red-200 bg-red-50/70 p-5 space-y-2 text-slate-800 text-xs sm:text-sm">
                   <div className="font-bold text-red-900 flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-red-700" />
                     <span>Battery C-Rate and Thermal Safety Warning</span>
                   </div>
                   <p className="leading-relaxed">
@@ -815,17 +795,17 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Related Calculators Cross-Link Grid */}
               <section className="space-y-4 pt-4">
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   Related Solar &amp; Battery Calculation Tools
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Link
                     href="/solar-battery-calculator"
-                    className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:shadow-xs transition group block"
+                    className="p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-600 hover:shadow-sm transition group block"
                   >
-                    <div className="font-bold text-slate-900 group-hover:text-amber-700 flex items-center justify-between text-sm">
+                    <div className="font-bold text-slate-900 group-hover:text-blue-700 flex items-center justify-between text-sm">
                       <span>Solar Battery Sizing Calculator</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition" />
                     </div>
                     <p className="text-xs text-slate-600 mt-1">
                       Size your battery bank capacity in kWh and Ah based on daily household electrical consumption and autonomy days.
@@ -834,11 +814,11 @@ export default function SolarBatteryChargeTimePage() {
 
                   <Link
                     href="/solar-charge-controller-calculator"
-                    className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:shadow-xs transition group block"
+                    className="p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-600 hover:shadow-sm transition group block"
                   >
-                    <div className="font-bold text-slate-900 group-hover:text-amber-700 flex items-center justify-between text-sm">
+                    <div className="font-bold text-slate-900 group-hover:text-blue-700 flex items-center justify-between text-sm">
                       <span>Solar Charge Controller Calculator</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition" />
                     </div>
                     <p className="text-xs text-slate-600 mt-1">
                       Size MPPT and PWM charge controllers with cold-weather Voc calculations and array amperage headroom.
@@ -847,11 +827,11 @@ export default function SolarBatteryChargeTimePage() {
 
                   <Link
                     href="/how-long-will-a-100ah-battery-last"
-                    className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:shadow-xs transition group block"
+                    className="p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-600 hover:shadow-sm transition group block"
                   >
-                    <div className="font-bold text-slate-900 group-hover:text-amber-700 flex items-center justify-between text-sm">
+                    <div className="font-bold text-slate-900 group-hover:text-blue-700 flex items-center justify-between text-sm">
                       <span>How Long Will a 100Ah Battery Last?</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition" />
                     </div>
                     <p className="text-xs text-slate-600 mt-1">
                       Explore discharge runtimes for 12V 100Ah batteries powering refrigerators, CPAP machines, TVs, and inverters.
@@ -860,11 +840,11 @@ export default function SolarBatteryChargeTimePage() {
 
                   <Link
                     href="/solar-panels-series-vs-parallel"
-                    className="p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:shadow-xs transition group block"
+                    className="p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-600 hover:shadow-sm transition group block"
                   >
-                    <div className="font-bold text-slate-900 group-hover:text-amber-700 flex items-center justify-between text-sm">
+                    <div className="font-bold text-slate-900 group-hover:text-blue-700 flex items-center justify-between text-sm">
                       <span>Solar Panels in Series vs Parallel</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 transition" />
                     </div>
                     <p className="text-xs text-slate-600 mt-1">
                       Learn how series and parallel wiring arrangements impact solar string operating voltage, current, and charge controller choice.
@@ -875,8 +855,7 @@ export default function SolarBatteryChargeTimePage() {
 
               {/* Section 11: FAQs (Semantic Accordions matching FAQ Schema) */}
               <section id="faq" className="space-y-4 pt-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight border-b border-slate-200 pb-3 flex items-center gap-2">
-                  <HelpCircle className="w-6 h-6 text-amber-600" />
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3 flex items-center gap-2">
                   <span>Frequently Asked Questions</span>
                 </h2>
 
@@ -884,7 +863,7 @@ export default function SolarBatteryChargeTimePage() {
                   {FAQS.map((faq, index) => (
                     <details
                       key={index}
-                      className="group rounded-xl border border-slate-200 bg-white p-4 transition shadow-2xs open:border-amber-400"
+                      className="group rounded-lg border border-slate-200 bg-white p-4 transition shadow-sm open:border-blue-600"
                     >
                       <summary className="flex items-center justify-between font-bold text-slate-900 cursor-pointer list-none text-sm sm:text-base pr-2">
                         <span>{faq.question}</span>
@@ -903,9 +882,9 @@ export default function SolarBatteryChargeTimePage() {
               {/* Section 12: Sources and Disclaimers */}
               <section
                 id="sources-and-disclaimers"
-                className="space-y-3 pt-4 border-t border-slate-200 text-xs text-slate-500"
+                className="space-y-3 pt-4 border-t border-slate-200 text-xs text-slate-600"
               >
-                <div className="font-bold text-slate-700 uppercase tracking-wider">
+                <div className="font-bold text-slate-700">
                   Authoritative Engineering Sources &amp; Standards:
                 </div>
                 <ul className="list-disc pl-5 space-y-1 text-slate-600">
@@ -923,10 +902,10 @@ export default function SolarBatteryChargeTimePage() {
                   </li>
                 </ul>
 
-                <p className="pt-2 italic text-[11px] leading-relaxed text-slate-500">
+                <p className="pt-2 italic text-xs leading-relaxed text-slate-600">
                   Preliminary Planning Disclaimer: This solar battery charging calculator and sizing guide provides engineering estimates for preliminary planning purposes. Actual charging times depend on real-time solar irradiance, ambient temperature, cloud cover, wire resistance, and battery health.
                 </p>
-                <p className="italic text-[11px] leading-relaxed text-slate-500">
+                <p className="italic text-xs leading-relaxed text-slate-600">
                   Always verify manufacturer specifications for battery maximum charge current and consult a licensed electrician or engineer for physical photovoltaic installations.
                 </p>
               </section>

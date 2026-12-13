@@ -28,7 +28,7 @@ export function ArticleDateByline({
   authorHref,
   showAuthor = true,
   codeStandard,
-  className = "text-slate-500",
+  className = "text-slate-600",
 }: ArticleDateBylineProps) {
   const targetUrl = authorHref ?? authorUrl;
   const publishedFormatted = formatEditorialDate(datePublished);
@@ -51,7 +51,7 @@ export function ArticleDateByline({
             <span>By</span>
             <Link
               href={targetUrl}
-              className="font-medium text-slate-700 hover:text-blue-600 transition-colors underline decoration-slate-300 hover:decoration-blue-500 underline-offset-2 py-0.5"
+              className="font-medium text-slate-700 hover:text-blue-700 transition-colors underline decoration-slate-300 hover:decoration-blue-700 underline-offset-2 py-0.5"
             >
               {authorName}
             </Link>
@@ -67,7 +67,7 @@ export function ArticleDateByline({
             <span>References</span>
             <Link
               href="/about#methodology"
-              className="font-mono text-slate-800 hover:text-blue-600 transition underline decoration-slate-300 hover:decoration-blue-500 underline-offset-2"
+              className="font-mono text-slate-800 hover:text-blue-700 transition underline decoration-slate-300 hover:decoration-blue-700 underline-offset-2"
             >
               {codeStandard}
             </Link>

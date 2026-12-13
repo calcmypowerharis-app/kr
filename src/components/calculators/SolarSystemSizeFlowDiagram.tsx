@@ -33,13 +33,13 @@ export const SolarSystemSizeFlowDiagram: React.FC<SolarSystemSizeFlowDiagramProp
   const prPercent = Math.round(performanceRatio * 100);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h3 className="text-base font-bold text-slate-900">
             Solar Energy Sizing & Power Flow Architecture
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Translating utility electricity demand into daily solar energy, DC array nameplate rating, and physical panel count.
           </p>
         </div>
@@ -62,16 +62,16 @@ export const SolarSystemSizeFlowDiagram: React.FC<SolarSystemSizeFlowDiagramProp
               <stop offset="100%" stopColor="#f1f5f9" />
             </linearGradient>
             <linearGradient id="solarResourceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#fffbeb" />
-              <stop offset="100%" stopColor="#fef3c7" />
+              <stop offset="0%" stopColor="#f8fafc" />
+              <stop offset="100%" stopColor="#f8fafc" />
             </linearGradient>
             <linearGradient id="pvArrayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#eff6ff" />
-              <stop offset="100%" stopColor="#dbeafe" />
+              <stop offset="100%" stopColor="#eff6ff" />
             </linearGradient>
             <linearGradient id="gridOutputGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ecfdf5" />
-              <stop offset="100%" stopColor="#d1fae5" />
+              <stop offset="0%" stopColor="#f8fafc" />
+              <stop offset="100%" stopColor="#f8fafc" />
             </linearGradient>
             <marker
               id="arrowhead"
@@ -167,38 +167,38 @@ export const SolarSystemSizeFlowDiagram: React.FC<SolarSystemSizeFlowDiagramProp
               height="200"
               rx="12"
               fill="url(#solarResourceGrad)"
-              stroke="#fcd34d"
+              stroke="#cbd5e1"
               strokeWidth="1.5"
             />
-            <rect width="170" height="32" rx="12" fill="#fef08a" />
-            <text x="85" y="21" textAnchor="middle" fill="#78350f" fontSize="11" fontWeight="700">
+            <rect width="170" height="32" rx="12" fill="#e2e8f0" />
+            <text x="85" y="21" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="700">
               2. SOLAR RESOURCE & LOSSES
             </text>
 
-            <text x="85" y="60" textAnchor="middle" fill="#78350f" fontSize="18" fontWeight="800">
+            <text x="85" y="60" textAnchor="middle" fill="#334155" fontSize="18" fontWeight="800">
               {peakSunHours.toFixed(1)} PSH
             </text>
-            <text x="85" y="76" textAnchor="middle" fill="#b45309" fontSize="10">
+            <text x="85" y="76" textAnchor="middle" fill="#475569" fontSize="10">
               Peak Sun Hours (1 kW/m²)
             </text>
 
-            <line x1="20" y1="92" x2="150" y2="92" stroke="#fde68a" strokeWidth="1" />
+            <line x1="20" y1="92" x2="150" y2="92" stroke="#cbd5e1" strokeWidth="1" />
 
-            <text x="85" y="112" textAnchor="middle" fill="#78350f" fontSize="11" fontWeight="600">
+            <text x="85" y="112" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="600">
               Planning Factor:
             </text>
-            <text x="85" y="128" textAnchor="middle" fill="#92400e" fontSize="13" fontWeight="700">
+            <text x="85" y="128" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="700">
               {prPercent}% Planning Factor
             </text>
 
-            <text x="85" y="152" textAnchor="middle" fill="#78350f" fontSize="10">
+            <text x="85" y="152" textAnchor="middle" fill="#334155" fontSize="10">
               Daily Yield Factor:
             </text>
-            <text x="85" y="168" textAnchor="middle" fill="#b45309" fontSize="12" fontWeight="700">
+            <text x="85" y="168" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700">
               {(peakSunHours * performanceRatio).toFixed(2)} kWh / kW / day
             </text>
 
-            <text x="85" y="198" textAnchor="middle" fill="#a16207" fontSize="9">
+            <text x="85" y="198" textAnchor="middle" fill="#64748b" fontSize="9">
               Inverter, Temp, Soiling
             </text>
           </g>
@@ -253,38 +253,38 @@ export const SolarSystemSizeFlowDiagram: React.FC<SolarSystemSizeFlowDiagramProp
               height="200"
               rx="12"
               fill="url(#gridOutputGrad)"
-              stroke="#86efac"
+              stroke="#cbd5e1"
               strokeWidth="1.5"
             />
-            <rect width="170" height="32" rx="12" fill="#bbf7d0" />
-            <text x="85" y="21" textAnchor="middle" fill="#065f46" fontSize="11" fontWeight="700">
+            <rect width="170" height="32" rx="12" fill="#e2e8f0" />
+            <text x="85" y="21" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="700">
               4. ESTIMATED PRODUCTION
             </text>
 
-            <text x="85" y="60" textAnchor="middle" fill="#065f46" fontSize="18" fontWeight="800">
+            <text x="85" y="60" textAnchor="middle" fill="#334155" fontSize="18" fontWeight="800">
               {formatKw(actualArraySizeKw)} kW
             </text>
-            <text x="85" y="76" textAnchor="middle" fill="#059669" fontSize="10">
+            <text x="85" y="76" textAnchor="middle" fill="#475569" fontSize="10">
               Installed Array Rating
             </text>
 
-            <line x1="20" y1="92" x2="150" y2="92" stroke="#a7f3d0" strokeWidth="1" />
+            <line x1="20" y1="92" x2="150" y2="92" stroke="#cbd5e1" strokeWidth="1" />
 
-            <text x="85" y="112" textAnchor="middle" fill="#065f46" fontSize="11" fontWeight="600">
+            <text x="85" y="112" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="600">
               Daily Solar Harvest:
             </text>
-            <text x="85" y="128" textAnchor="middle" fill="#047857" fontSize="13" fontWeight="700">
+            <text x="85" y="128" textAnchor="middle" fill="#334155" fontSize="13" fontWeight="700">
               {(actualArraySizeKw * peakSunHours * performanceRatio).toFixed(1)} kWh / day
             </text>
 
-            <text x="85" y="152" textAnchor="middle" fill="#047857" fontSize="10">
+            <text x="85" y="152" textAnchor="middle" fill="#334155" fontSize="10">
               Est. Annual Output:
             </text>
-            <text x="85" y="170" textAnchor="middle" fill="#065f46" fontSize="14" fontWeight="800">
+            <text x="85" y="170" textAnchor="middle" fill="#334155" fontSize="14" fontWeight="800">
               ~{formatKwhNumber(estimatedAnnualProductionKwh)} kWh/yr
             </text>
 
-            <text x="85" y="198" textAnchor="middle" fill="#059669" fontSize="9">
+            <text x="85" y="198" textAnchor="middle" fill="#475569" fontSize="9">
               Estimated Solar Production
             </text>
           </g>

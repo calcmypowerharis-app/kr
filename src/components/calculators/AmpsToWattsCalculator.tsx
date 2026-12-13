@@ -23,7 +23,7 @@ import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
 import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
-import { AlertCircle, HelpCircle, Table } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 // Common breaker and service ratings shown in the reference table (values come from the lib).
 const TABLE_AMPS: readonly number[] = [1, 3, 6, 10, 15, 20, 30, 40, 50, 100, 200];
@@ -86,7 +86,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
         <div className="space-y-5">
           {/* Presets */}
           <div>
-            <p className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+            <p className="block text-xs font-semibold text-slate-700 mb-2">
               Common Circuit &amp; Breaker Presets
             </p>
             <div className="flex flex-wrap gap-2">
@@ -160,13 +160,13 @@ export const AmpsToWattsCalculator: React.FC = () => {
               />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Select:</span>
+                <span className="text-xs font-semibold text-slate-600 mr-1">Quick Select:</span>
                 {COMMON_CIRCUIT_VOLTAGES.map((v) => (
                   <button
                     key={v.value}
                     type="button"
                     onClick={() => setVoltage(v.value)}
-                    className={`text-[11px] px-2.5 py-1 rounded border font-mono transition ${
+                    className={`text-xs px-2.5 py-1 rounded border font-mono transition ${
                       voltage === v.value
                         ? "bg-slate-900 text-white border-slate-900"
                         : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -218,8 +218,8 @@ export const AmpsToWattsCalculator: React.FC = () => {
 
           {/* Non-Silent Validation Errors */}
           {results.errors.length > 0 && (
-            <div role="alert" aria-live="polite" className="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2">
-              <div className="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider">
+            <div role="alert" aria-live="polite" className="p-4 rounded-lg bg-red-50 border border-red-200 space-y-2">
+              <div className="flex items-center gap-2 text-red-800 font-bold text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                 <span>Input Validation Notice</span>
               </div>
@@ -237,7 +237,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
           <ResultCard
             icon="zap"
             primaryTitle="Calculated Real Power"
-            primaryValue={results.isValid ? results.formattedWatts : "--"}
+            primaryValue={results.isValid ? results.formattedWatts : "N/A"}
             primarySubtext={
               results.isValid
                 ? `At ${voltage}V ${results.systemLabel} with ${currentAmps}A${
@@ -248,12 +248,12 @@ export const AmpsToWattsCalculator: React.FC = () => {
             stats={[
               {
                 label: "Power in Kilowatts",
-                value: results.isValid ? results.formattedKw : "--",
+                value: results.isValid ? results.formattedKw : "N/A",
                 subtext: "Standard equipment metric (kW)",
               },
               {
                 label: "80% Continuous Ref (NEC)",
-                value: results.isValid ? results.formattedContinuousWattsRef : "--",
+                value: results.isValid ? results.formattedContinuousWattsRef : "N/A",
                 subtext: "Standard breakers for 3+ hr loads",
               },
               ...(results.apparentPowerVa !== undefined
@@ -295,9 +295,8 @@ export const AmpsToWattsCalculator: React.FC = () => {
           </p>
 
           {/* Continuous load limit */}
-          <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-800 uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4 text-blue-600" />
+          <div className="bg-slate-50/80 rounded-lg border border-slate-200/90 p-5 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
               <span>Continuous Load Limit (NEC 210.19 and 210.20)</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -312,7 +311,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
       }
     >
       {/* How to convert */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 space-y-6">
+      <section className="bg-white rounded-lg border border-slate-200/80 p-6 md:p-8 space-y-6">
         <div className="space-y-3">
           <h2 className="text-xl md:text-2xl font-bold text-slate-900">
             How to Convert Amps to Watts
@@ -323,7 +322,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
             <h3 className="font-bold text-slate-900 text-sm">DC circuits</h3>
             <p className="font-mono text-xs font-semibold text-blue-700">Watts = Amps × Volts</p>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -331,7 +330,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
             <h3 className="font-bold text-slate-900 text-sm">AC single-phase circuits</h3>
             <p className="font-mono text-xs font-semibold text-blue-700">Watts = Amps × Volts × PF</p>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -347,7 +346,6 @@ export const AmpsToWattsCalculator: React.FC = () => {
         {/* Reference table, generated from the calculator library */}
         <div className="space-y-3 pt-2">
           <div className="flex items-center gap-2">
-            <Table className="w-5 h-5 text-blue-600" />
             <h3 className="text-base sm:text-lg font-bold text-slate-900">
               Amps to Watts Reference Table (12V DC, 120V, 240V)
             </h3>
@@ -356,7 +354,7 @@ export const AmpsToWattsCalculator: React.FC = () => {
             Values assume resistive loads (PF = 1). The 80% columns show the continuous-load limit for standard breakers.
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+          <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <caption className="sr-only">
                 Amps to watts for 12V DC, 120V AC, and 240V AC, with 80% continuous values

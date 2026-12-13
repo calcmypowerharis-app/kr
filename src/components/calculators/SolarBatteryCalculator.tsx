@@ -40,20 +40,6 @@ import {
   RelatedTool,
 } from "@/components/calculators/RelatedCalculators";
 import { SolarBatteryFlowDiagram } from "@/components/calculators/SolarBatteryFlowDiagram";
-import {
-  Battery,
-  BatteryCharging,
-  Sun,
-  Zap,
-  HelpCircle,
-  Layers,
-  ArrowRight,
-  Info,
-  ShieldAlert,
-  Sliders,
-  CheckCircle2,
-  Calendar,
-} from "lucide-react";
 
 const RELATED_TOOLS: RelatedTool[] = [
   {
@@ -318,7 +304,6 @@ export const SolarBatteryCalculator: React.FC = () => {
                 htmlFor="daily-energy-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <Zap className="w-4 h-4 text-blue-600" />
                 <span>Daily Energy Consumption</span>
               </label>
 
@@ -351,7 +336,7 @@ export const SolarBatteryCalculator: React.FC = () => {
 
             {/* Quick Reference Presets */}
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <div className="text-xs font-semibold text-slate-600">
                 Reference Load Presets (Optional)
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -364,21 +349,21 @@ export const SolarBatteryCalculator: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => handlePresetSelect(preset.dailyKwh)}
-                      className={`p-2.5 rounded-xl border text-left transition text-xs ${
+                      className={`p-2.5 rounded-lg border text-left transition text-xs ${
                         isSelected
-                          ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                          ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                           : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
                       <div className="font-semibold truncate">{preset.label}</div>
-                      <div className="text-slate-500 font-mono mt-0.5">
+                      <div className="text-slate-600 font-mono mt-0.5">
                         {preset.dailyKwh} kWh
                       </div>
                     </button>
                   );
                 })}
               </div>
-              <p className="text-[11px] text-slate-400 italic">
+              <p className="text-xs text-slate-600 italic">
                 These are reference presets, not universal consumption claims. Enter your exact measured appliance load for precise sizing.
               </p>
             </div>
@@ -406,7 +391,6 @@ export const SolarBatteryCalculator: React.FC = () => {
           {/* Input 2: Days of Autonomy */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-blue-600" />
               <span>Days of Autonomy (Reserve Days)</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -421,16 +405,16 @@ export const SolarBatteryCalculator: React.FC = () => {
                   key={opt.value}
                   type="button"
                   onClick={() => setAutonomyType(opt.value)}
-                  className={`p-2.5 rounded-xl border text-center transition ${
+                  className={`p-2.5 rounded-lg border text-center transition ${
                     opt.value === "custom" ? "col-span-2 sm:col-span-1" : ""
                   } ${
                     autonomyType === opt.value
-                      ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                      ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                       : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                   }`}
                 >
                   <div className="text-xs font-bold text-slate-900">{opt.label}</div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">{opt.sub}</div>
+                  <div className="text-xs text-slate-600 mt-0.5">{opt.sub}</div>
                 </button>
               ))}
             </div>
@@ -451,7 +435,7 @@ export const SolarBatteryCalculator: React.FC = () => {
               </div>
             )}
 
-            <p className="text-xs text-slate-500 pt-1">
+            <p className="text-xs text-slate-600 pt-1">
               Days of autonomy reflects how long the battery bank can sustain your daily consumption during continuous overcast weather without solar generation.
             </p>
           </div>
@@ -459,7 +443,6 @@ export const SolarBatteryCalculator: React.FC = () => {
           {/* Input 3: DC System Voltage */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Sliders className="w-4 h-4 text-blue-600" />
               <span>DC System Voltage</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -468,14 +451,14 @@ export const SolarBatteryCalculator: React.FC = () => {
                   key={v.value}
                   type="button"
                   onClick={() => setSystemVoltage(v.value)}
-                  className={`p-3 rounded-xl border text-left transition ${
+                  className={`p-3 rounded-lg border text-left transition ${
                     systemVoltage === v.value
-                      ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                      ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                       : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                   }`}
                 >
                   <div className="text-sm font-bold text-slate-900">{v.label}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  <div className="text-xs text-slate-600 mt-0.5 leading-snug">
                     {v.value === 48 ? "Home storage" : v.value === 24 ? "Cabin / RV" : "Small mobile"}
                   </div>
                 </button>
@@ -483,9 +466,8 @@ export const SolarBatteryCalculator: React.FC = () => {
             </div>
 
             {/* Educational Voltage Text */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
+            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
               <div className="font-semibold text-slate-800 flex items-center gap-1.5">
-                <Info className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                 <span>Voltage Sizing Engineering Context:</span>
               </div>
               <p>
@@ -497,7 +479,6 @@ export const SolarBatteryCalculator: React.FC = () => {
           {/* Input 4: Battery Chemistry / Usable Fraction */}
           <div className="space-y-3">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Battery className="w-4 h-4 text-blue-600" />
               <span>Battery Chemistry &amp; Usable Depth of Discharge (DoD)</span>
             </label>
 
@@ -505,43 +486,43 @@ export const SolarBatteryCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setChemistry("lifepo4")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   chemistry === "lifepo4"
-                    ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                    ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">LiFePO4 Lithium</div>
                 <div className="text-xs text-blue-700 font-semibold mt-0.5">85% Usable DoD</div>
-                <div className="text-[10px] text-slate-500 mt-1">Illustrative default</div>
+                <div className="text-xs text-slate-600 mt-1">Illustrative default</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setChemistry("lead_acid_agm")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   chemistry === "lead_acid_agm"
-                    ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                    ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">Lead-Acid AGM / Gel</div>
                 <div className="text-xs text-blue-700 font-semibold mt-0.5">50% Usable DoD</div>
-                <div className="text-[10px] text-slate-500 mt-1">Plate protection limit</div>
+                <div className="text-xs text-slate-600 mt-1">Plate protection limit</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setChemistry("custom")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   chemistry === "custom"
-                    ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                    ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">Custom DoD</div>
                 <div className="text-xs text-blue-700 font-semibold mt-0.5">User Specified</div>
-                <div className="text-[10px] text-slate-500 mt-1">Datasheet specific</div>
+                <div className="text-xs text-slate-600 mt-1">Datasheet specific</div>
               </button>
             </div>
 
@@ -561,7 +542,7 @@ export const SolarBatteryCalculator: React.FC = () => {
               </div>
             )}
 
-            <p className="text-xs text-slate-500 italic">
+            <p className="text-xs text-slate-600 italic">
               Illustrative default: adjust to your battery manufacturer&apos;s specifications.
             </p>
           </div>
@@ -573,7 +554,6 @@ export const SolarBatteryCalculator: React.FC = () => {
                 htmlFor="inverter-eff-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <BatteryCharging className="w-4 h-4 text-blue-600" />
                 <span>Inverter Efficiency (DC to AC)</span>
               </label>
               <span className="text-xs font-mono font-bold text-blue-700">
@@ -597,7 +577,6 @@ export const SolarBatteryCalculator: React.FC = () => {
           {/* Input 6: Average Daily Peak Sun Hours */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Sun className="w-4 h-4 text-blue-600" />
               <span>Average Daily Peak Sun Hours (PSH)</span>
             </label>
 
@@ -612,7 +591,7 @@ export const SolarBatteryCalculator: React.FC = () => {
               }))}
             />
 
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Simplified planning input used solely to estimate the minimum solar array wattage needed to replenish daily consumption.
             </p>
           </div>
@@ -657,28 +636,26 @@ export const SolarBatteryCalculator: React.FC = () => {
           />
 
           {/* PV Replenishment Card (Clearly labeled as simplified planning estimate) */}
-          <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 uppercase tracking-wider">
-                <Sun className="w-4 h-4 text-amber-600" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
                 <span>Estimated PV Array Size for Daily Replenishment</span>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200/60 text-amber-800">
+              <span className="text-xs font-semibold text-slate-600">
                 Planning Estimate
               </span>
             </div>
-            <div className="text-2xl font-black text-amber-950 font-mono">
+            <div className="text-2xl font-bold text-slate-900 font-mono">
               ~{formatWatts(result.pvReplenishmentWatts)} Watts
             </div>
-            <p className="text-xs text-amber-800 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Based on {result.peakSunHours} peak sun hours and an illustrative {Math.round(result.systemEfficiency * 100)}% balance-of-system efficiency. This is a simplified educational planning guideline only, not a guaranteed solar harvest calculation.
             </p>
           </div>
 
           {/* Energy Tier Deration Summary Card */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-blue-600" />
+          <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
+            <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span>Energy-Tier Deration Summary</span>
             </div>
             <div className="space-y-2 text-xs">
@@ -694,13 +671,13 @@ export const SolarBatteryCalculator: React.FC = () => {
                 <span className="text-slate-600">3. Battery Delivery (÷ {Math.round(result.inverterEfficiency * 100)}% inv):</span>
                 <span className="font-semibold text-slate-900">{formatKwh(result.batteryDeliveryEnergyKwh)} kWh</span>
               </div>
-              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 bg-blue-50/50 p-1 rounded">
+              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 bg-blue-50 p-1 rounded">
                 <span className="font-bold text-blue-900">4. Nominal Capacity (÷ {Math.round(result.usableFraction * 100)}% DoD):</span>
                 <span className="font-bold text-blue-900 font-mono">{formatKwh(result.nominalCapacityKwh)} kWh</span>
               </div>
-              <div className="flex items-center justify-between pt-0.5 bg-emerald-50/60 p-1 rounded">
-                <span className="font-bold text-emerald-900">5. Bank Amp-Hours (÷ {result.systemVoltage}V DC):</span>
-                <span className="font-bold text-emerald-900 font-mono">{formatAh(result.batteryBankAh)} Ah</span>
+              <div className="flex items-center justify-between pt-0.5 bg-blue-50 p-1 rounded">
+                <span className="font-bold text-blue-900">5. Bank Amp-Hours (÷ {result.systemVoltage}V DC):</span>
+                <span className="font-bold text-blue-900 font-mono">{formatAh(result.batteryBankAh)} Ah</span>
               </div>
             </div>
           </div>
@@ -708,7 +685,7 @@ export const SolarBatteryCalculator: React.FC = () => {
       }
     >
       {/* Featured Visual Asset: Solar Battery Storage System */}
-      <div className="my-8 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+      <div className="my-8 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm">
         <Image
           src="/images/calculators/solar-battery-storage-system.webp"
           alt="Modern residential solar battery storage system with rack-mounted lithium LiFePO4 batteries and hybrid solar inverter."
@@ -740,9 +717,8 @@ export const SolarBatteryCalculator: React.FC = () => {
 
       {/* AEO Direct-Answer Explanations */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+        <div className="p-6 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
           <div className="flex items-center gap-2 text-slate-900 font-bold text-sm sm:text-base">
-            <HelpCircle className="w-5 h-5 text-blue-600 shrink-0" />
             <span>How do I calculate solar battery capacity?</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -756,9 +732,8 @@ export const SolarBatteryCalculator: React.FC = () => {
           </ol>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+        <div className="p-6 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
           <div className="flex items-center gap-2 text-slate-900 font-bold text-sm sm:text-base">
-            <HelpCircle className="w-5 h-5 text-blue-600 shrink-0" />
             <span>How many batteries do I need for a solar system?</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

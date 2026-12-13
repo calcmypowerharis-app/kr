@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, BookCheck, Scale, ShieldAlert, Cpu, Mail } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/seo/registry";
@@ -29,7 +28,7 @@ export default function TermsOfServicePage() {
         <header className="space-y-3 border-b border-slate-200 pb-6">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs font-medium text-slate-500"
+            className="flex items-center gap-2 text-xs font-medium text-slate-600"
           >
             <Link href="/" className="hover:text-blue-600 transition">
               Home
@@ -38,18 +37,17 @@ export default function TermsOfServicePage() {
             <span className="text-slate-800 font-semibold">Terms of Service</span>
           </nav>
 
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
             Terms of Service
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-600">
             Last Updated: October 14, 2026 • Effective Date: September 28, 2026
           </p>
         </header>
 
         {/* Safety & Engineering Disclaimer Card */}
-        <div className="rounded-2xl border border-amber-300 bg-amber-50/70 p-6 space-y-3 text-slate-800">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 space-y-3 text-slate-800">
           <div className="flex items-center gap-2 text-amber-900 font-bold text-base">
-            <ShieldAlert className="w-5 h-5 text-amber-700" />
             <h2>Preliminary Planning Disclaimer</h2>
           </div>
           <p className="text-xs sm:text-sm leading-relaxed">
@@ -64,7 +62,6 @@ export default function TermsOfServicePage() {
           {/* Section 1 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Scale className="w-5 h-5 text-slate-700" />
               <span>1. Acceptance of Terms</span>
             </h2>
             <p>
@@ -78,7 +75,6 @@ export default function TermsOfServicePage() {
           {/* Section 2 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-slate-700" />
               <span>2. Mathematical Models and Technical Accuracy</span>
             </h2>
             <p>
@@ -95,7 +91,6 @@ export default function TermsOfServicePage() {
           {/* Section 3 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-slate-700" />
               <span>3. Limitation of Liability</span>
             </h2>
             <p>
@@ -109,7 +104,6 @@ export default function TermsOfServicePage() {
           {/* Section 4 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <BookCheck className="w-5 h-5 text-slate-700" />
               <span>4. Intellectual Property and Permissible Use</span>
             </h2>
             <p>
@@ -126,13 +120,12 @@ export default function TermsOfServicePage() {
           {/* Section 5 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Mail className="w-5 h-5 text-slate-700" />
               <span>5. Corrections and Inquiries</span>
             </h2>
             <p>
               If you identify an error in a formula, technical standard reference, or equipment preset, we welcome technical feedback from engineers and electricians.
             </p>
-            <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm font-mono text-slate-800">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900">
               Email: contact@calcmypower.com
             </div>
             <p>

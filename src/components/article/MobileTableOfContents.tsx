@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, BookOpen } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { TOC_ITEMS, TocItem } from "./tocData";
 import { useReadingProgress } from "./useReadingProgress";
 
@@ -28,7 +28,7 @@ export const MobileTableOfContents: React.FC<MobileTableOfContentsProps> = ({
   return (
     <nav
       aria-label="Mobile table of contents"
-      className="lg:hidden border border-slate-200 rounded-2xl bg-white shadow-sm overflow-hidden mb-6"
+      className="lg:hidden border border-slate-200 rounded-lg bg-white overflow-hidden mb-6"
     >
       <button
         type="button"
@@ -38,19 +38,18 @@ export const MobileTableOfContents: React.FC<MobileTableOfContentsProps> = ({
         className="w-full flex items-center justify-between p-4 text-left font-semibold text-slate-900 hover:bg-slate-50 transition"
       >
         <div className="flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-blue-600 shrink-0" />
           <span className="text-sm font-bold">On This Page</span>
-          <span className="text-xs text-slate-500 font-normal">
+          <span className="text-xs text-slate-600 font-normal">
             ({items.length} sections)
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-semibold text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
+          <span className="text-xs font-semibold text-blue-700">
             {progress}% read
           </span>
           <ChevronDown
-            className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+            className={`w-4 h-4 text-slate-600 transition-transform duration-200 ${
               isOpen ? "rotate-180" : ""
             }`}
           />
@@ -67,7 +66,7 @@ export const MobileTableOfContents: React.FC<MobileTableOfContentsProps> = ({
               <a
                 href={`#${item.id}`}
                 onClick={(e) => handleScrollTo(e, item.id)}
-                className="flex items-center py-2 px-3 text-xs text-slate-700 hover:text-blue-600 hover:bg-white rounded-lg transition min-h-[40px]"
+                className="flex items-center py-2 px-3 text-xs text-slate-700 hover:text-blue-700 hover:bg-white rounded-lg transition min-h-[40px]"
               >
                 {item.label}
               </a>

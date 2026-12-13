@@ -23,7 +23,7 @@ import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
 import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
-import { AlertCircle, Table } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 // Common appliance wattages shown in the reference table, with a typical load for each.
 // The amp values come from WATTS_TO_AMPS_REFERENCE_DATA in the lib.
@@ -97,7 +97,7 @@ export const WattsToAmpsCalculator: React.FC = () => {
         <div className="space-y-5">
           {/* Presets */}
           <div>
-            <p className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+            <p className="block text-xs font-semibold text-slate-700 mb-2">
               Common Load Presets
             </p>
             <div className="flex flex-wrap gap-2">
@@ -171,13 +171,13 @@ export const WattsToAmpsCalculator: React.FC = () => {
               />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Select:</span>
+                <span className="text-xs font-semibold text-slate-600 mr-1">Quick Select:</span>
                 {[12, 24, 48, 120, 208, 240, 277, 480].map((v) => (
                   <button
                     key={v}
                     type="button"
                     onClick={() => setVoltage(v)}
-                    className={`text-[11px] px-2.5 py-1 rounded border font-mono transition ${
+                    className={`text-xs px-2.5 py-1 rounded border font-mono transition ${
                       voltage === v
                         ? "bg-slate-900 text-white border-slate-900"
                         : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -229,8 +229,8 @@ export const WattsToAmpsCalculator: React.FC = () => {
 
           {/* Non-Silent Validation Errors */}
           {results.errors.length > 0 && (
-            <div role="alert" aria-live="polite" className="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2">
-              <div className="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider">
+            <div role="alert" aria-live="polite" className="p-4 rounded-lg bg-red-50 border border-red-200 space-y-2">
+              <div className="flex items-center gap-2 text-red-800 font-bold text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                 <span>Input Validation Notice</span>
               </div>
@@ -248,7 +248,7 @@ export const WattsToAmpsCalculator: React.FC = () => {
           <ResultCard
             icon="zap"
             primaryTitle="Calculated Electrical Current"
-            primaryValue={results.isValid ? results.formattedCurrent : "--"}
+            primaryValue={results.isValid ? results.formattedCurrent : "N/A"}
             primarySubtext={
               results.isValid
                 ? `Under ${voltage}V ${results.systemLabel}${
@@ -259,7 +259,7 @@ export const WattsToAmpsCalculator: React.FC = () => {
             stats={[
               {
                 label: "125% Continuous Reference",
-                value: results.isValid ? `${results.continuousLoadRefAmps} A` : "--",
+                value: results.isValid ? `${results.continuousLoadRefAmps} A` : "N/A",
                 subtext: "Breaker sizing basis for loads running 3+ hrs",
               },
               ...(results.apparentPowerVa !== undefined
@@ -356,7 +356,7 @@ export const WattsToAmpsCalculator: React.FC = () => {
       />
 
       {/* Inverter DC draw */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-7 space-y-4">
+      <section className="bg-white rounded-lg border border-slate-200/80 p-6 md:p-7 space-y-4">
         <h2 className="text-xl md:text-2xl font-bold text-slate-900">
           Inverter DC Amps: Battery Current for an AC Load
         </h2>
@@ -364,11 +364,11 @@ export const WattsToAmpsCalculator: React.FC = () => {
           An inverter loses some power as heat, so the battery supplies more than the AC load. Divide by battery voltage and inverter efficiency, typically 85% to 92%.
         </p>
 
-        <div className="bg-slate-900 text-white p-4 rounded-xl font-mono text-xs sm:text-sm space-y-1">
-          <div className="text-emerald-400 font-bold text-sm sm:text-base">
+        <div className="bg-slate-50 border border-slate-200 text-slate-900 p-4 rounded-lg font-mono text-xs sm:text-sm space-y-1">
+          <div className="text-blue-700 font-bold text-sm sm:text-base">
             I_DC = P_AC ÷ ( V_DC × Efficiency )
           </div>
-          <div className="text-white font-semibold text-xs pt-1">
+          <div className="text-slate-900 font-semibold text-xs pt-1">
             1,200 W ÷ ( 12 V × 0.90 ) = 111.1 A DC
           </div>
         </div>
@@ -385,16 +385,15 @@ export const WattsToAmpsCalculator: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           Add the inverter&apos;s idle draw and any motor starting surge when sizing battery fuses and cable.
         </p>
       </section>
 
       {/* Reference table, generated from the calculator library */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 space-y-4">
+      <section className="bg-white rounded-lg border border-slate-200/80 p-6 md:p-8 space-y-4">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Table className="w-5 h-5 text-blue-600" />
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Watts to Amps Reference Table
             </h2>
@@ -404,7 +403,7 @@ export const WattsToAmpsCalculator: React.FC = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
           <table className="w-full text-left text-xs sm:text-sm border-collapse">
             <caption className="sr-only">
               Watts to amps for 12V DC, 120V AC, and 240V AC, with 125% continuous values

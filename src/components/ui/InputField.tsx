@@ -70,7 +70,7 @@ export const InputField: React.FC<InputFieldProps> = ({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : helpText ? `${id}-help` : undefined}
-          className={`block w-full rounded-lg border py-2.5 px-3.5 text-slate-900 text-base font-medium placeholder:text-slate-500 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition duration-150 ${
+          className={`block w-full rounded-lg border py-2.5 px-3.5 text-slate-900 text-base font-medium placeholder:text-slate-600 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition duration-150 ${
             error
               ? "border-red-600 focus-visible:ring-red-600 bg-red-50"
               : "border-slate-400 focus:border-blue-600 bg-white"

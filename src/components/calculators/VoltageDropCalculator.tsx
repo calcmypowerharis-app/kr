@@ -38,12 +38,8 @@ import {
 } from "@/components/calculators/RelatedCalculators";
 import { VoltageDropFlowDiagram } from "@/components/calculators/VoltageDropFlowDiagram";
 import {
-  Zap,
-  Sliders,
   CheckCircle2,
   AlertTriangle,
-  Info,
-  Layers,
   ArrowRight,
 } from "lucide-react";
 
@@ -247,7 +243,6 @@ export const VoltageDropCalculator: React.FC = () => {
           {/* Input 1: Circuit Type */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-blue-600" />
               <span>Circuit Type</span>
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -256,14 +251,14 @@ export const VoltageDropCalculator: React.FC = () => {
                   key={opt.id}
                   type="button"
                   onClick={() => setCircuitType(opt.id)}
-                  className={`p-3 rounded-xl border text-left transition text-xs flex flex-col justify-between ${
+                  className={`p-3 rounded-lg border text-left transition text-xs flex flex-col justify-between ${
                     circuitType === opt.id
                       ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
                       : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                   }`}
                 >
                   <span className="font-semibold text-sm mb-1">{opt.label}</span>
-                  <span className="text-slate-500 text-[11px] leading-tight">
+                  <span className="text-slate-600 text-xs leading-tight">
                     {opt.id === "ac_three_phase" ? "Multiplier √3 (approx 1.732)" : "Multiplier 2 (complete loop)"}
                   </span>
                 </button>
@@ -271,7 +266,6 @@ export const VoltageDropCalculator: React.FC = () => {
             </div>
             {circuitType === "ac_three_phase" && (
               <p className="text-xs text-blue-700 bg-blue-50/70 p-2 rounded-lg border border-blue-100 flex items-center gap-1.5">
-                <Info className="w-3.5 h-3.5 shrink-0" />
                 Balanced three-phase, resistance-based calculation for line-to-line voltage drop.
               </p>
             )}
@@ -301,14 +295,14 @@ export const VoltageDropCalculator: React.FC = () => {
                       key={preset.value}
                       type="button"
                       onClick={() => handleVoltagePresetSelect(preset.value)}
-                      className={`p-2.5 rounded-xl border text-left transition text-xs ${
+                      className={`p-2.5 rounded-lg border text-left transition text-xs ${
                         isSelected
                           ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
                           : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
                       <div className="font-semibold text-sm">{preset.value}V</div>
-                      <div className="text-[10px] text-slate-500 truncate">{preset.label.split("(")[1]?.replace(")", "") || ""}</div>
+                      <div className="text-xs text-slate-600 truncate">{preset.label.split("(")[1]?.replace(")", "") || ""}</div>
                     </button>
                   );
                 })}
@@ -358,8 +352,7 @@ export const VoltageDropCalculator: React.FC = () => {
           </div>
 
           {/* Notice on Distance */}
-          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
-            <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 flex items-start gap-2">
             <div>
               <span className="font-semibold">Distance Notice: </span>
               Enter one-way distance. The calculator accounts for the return path automatically. Do not manually double your measurement.
@@ -373,26 +366,26 @@ export const VoltageDropCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setConductorMaterial("copper")}
-                className={`p-3 rounded-xl border text-left transition text-xs ${
+                className={`p-3 rounded-lg border text-left transition text-xs ${
                   conductorMaterial === "copper"
                     ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
                 <div className="font-semibold text-sm">Copper (Cu)</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">Higher conductivity, lower resistance per gauge.</div>
+                <div className="text-slate-600 text-xs mt-0.5">Higher conductivity, lower resistance per gauge.</div>
               </button>
               <button
                 type="button"
                 onClick={() => setConductorMaterial("aluminum")}
-                className={`p-3 rounded-xl border text-left transition text-xs ${
+                className={`p-3 rounded-lg border text-left transition text-xs ${
                   conductorMaterial === "aluminum"
                     ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
                 <div className="font-semibold text-sm">Aluminum (Al)</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">Economical for long feeders, requires larger gauge.</div>
+                <div className="text-slate-600 text-xs mt-0.5">Economical for long feeders, requires larger gauge.</div>
               </button>
             </div>
           </div>
@@ -421,7 +414,7 @@ export const VoltageDropCalculator: React.FC = () => {
                     onClick={() => setTargetThresholdPercent(t)}
                     className={`px-2.5 py-1 min-h-6 text-xs font-semibold rounded ${
                       targetThresholdPercent === t
-                        ? "bg-slate-800 text-white"
+                        ? "bg-blue-600 text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
@@ -484,16 +477,16 @@ export const VoltageDropCalculator: React.FC = () => {
 
           {/* Threshold Comparison Status Badge */}
           <div
-            className={`p-4 rounded-xl border flex items-start gap-3 ${
+            className={`p-4 rounded-lg border flex items-start gap-3 ${
               result.isWithinThreshold
-                ? "bg-emerald-50/80 border-emerald-200 text-emerald-950"
-                : "bg-amber-50/80 border-amber-200 text-amber-950"
+                ? "bg-slate-50 border-slate-200 text-slate-900"
+                : "bg-red-50 border-red-200 text-red-900"
             }`}
           >
             {result.isWithinThreshold ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             ) : (
-              <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
             )}
             <div>
               <div className="font-bold text-sm">
@@ -514,26 +507,25 @@ export const VoltageDropCalculator: React.FC = () => {
           </div>
 
           {/* Calculation Basis Disclosures */}
-          <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1.5">
+          <div className="bg-slate-50 rounded-lg border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1.5">
             <div className="font-semibold text-slate-800 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-slate-500" />
               <span>Calculation Baseline & Parameters</span>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] pt-1 border-t border-slate-200">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs pt-1 border-t border-slate-200">
               <div>
-                <span className="text-slate-500">Resistance Basis:</span>{" "}
+                <span className="text-slate-600">Resistance Basis:</span>{" "}
                 <span className="font-medium text-slate-800">75°C stranded (NEC Ch. 9 Tbl 8)</span>
               </div>
               <div>
-                <span className="text-slate-500">Distance Mode:</span>{" "}
+                <span className="text-slate-600">Distance Mode:</span>{" "}
                 <span className="font-medium text-slate-800">One-way + automatic return path</span>
               </div>
               <div>
-                <span className="text-slate-500">Conductor R:</span>{" "}
+                <span className="text-slate-600">Conductor R:</span>{" "}
                 <span className="font-mono text-slate-800">{result.conductorResistance75C} Ω / 1k ft</span>
               </div>
               <div>
-                <span className="text-slate-500">Multiplier:</span>{" "}
+                <span className="text-slate-600">Multiplier:</span>{" "}
                 <span className="font-medium text-slate-800">
                   {result.circuitType === "ac_three_phase" ? "√3 (approx 1.732)" : "2 (complete loop)"}
                 </span>
@@ -544,15 +536,15 @@ export const VoltageDropCalculator: React.FC = () => {
           {/* Dynamic Adjacent Wire Comparison Table */}
           <div className="space-y-2 pt-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-slate-800">
                 Conductor Comparison Table
               </h4>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs text-slate-600">
                 Target: ≤ {targetThresholdPercent}%
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs bg-white">
+            <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-xs bg-white">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
@@ -580,12 +572,12 @@ export const VoltageDropCalculator: React.FC = () => {
                         )}
                         <span>{row.wireName}</span>
                         {row.isSelectedWire && (
-                          <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider ml-1">
+                          <span className="text-xs font-bold text-blue-700 ml-1">
                             (Selected)
                           </span>
                         )}
                       </td>
-                      <td className="py-2 px-2 text-slate-500">{row.resistancePer1000Ft}</td>
+                      <td className="py-2 px-2 text-slate-600">{row.resistancePer1000Ft}</td>
                       <td className="py-2 px-2 font-sans font-semibold">
                         {formatVolts(row.voltageDropVolts)} V
                       </td>
@@ -594,7 +586,7 @@ export const VoltageDropCalculator: React.FC = () => {
                           className={
                             row.isWithinThreshold
                               ? "text-emerald-700"
-                              : "text-amber-700"
+                              : "text-red-700"
                           }
                         >
                           {formatPercent(row.voltageDropPercent)}%
@@ -605,12 +597,11 @@ export const VoltageDropCalculator: React.FC = () => {
                       </td>
                       <td className="py-2 px-3 text-right font-sans">
                         {row.isWithinThreshold ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                            <CheckCircle2 className="w-3 h-3" />
+                          <span className="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium">
                             ≤ {targetThresholdPercent}%
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 font-medium bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                          <span className="inline-flex items-center gap-1 text-xs text-red-700 font-medium">
                             &gt; {targetThresholdPercent}%
                           </span>
                         )}
@@ -621,11 +612,11 @@ export const VoltageDropCalculator: React.FC = () => {
               </table>
             </div>
 
-            <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+            <p className="text-xs text-slate-600 leading-relaxed pt-1">
               At the selected inputs, wire sizes marked with green calculate at or below the selected voltage-drop comparison threshold.
             </p>
 
-            <div className="bg-slate-100 p-3 rounded-lg border border-slate-200 text-[11px] text-slate-600 space-y-1">
+            <div className="bg-slate-100 p-3 rounded-lg border border-slate-200 text-xs text-slate-600 space-y-1">
               <span className="font-bold text-slate-800 block">Critical Engineering Boundary:</span>
               <span>
                 Voltage-drop analysis does NOT replace conductor ampacity verification, overcurrent protection sizing, insulation temperature ratings (60°C, 75°C, 90°C), ambient temperature derating, conduit fill adjustments, terminal lug compatibility, or local electrical code compliance. Always verify conductor ampacity under NEC Section 310.16 prior to physical installation.
@@ -634,8 +625,7 @@ export const VoltageDropCalculator: React.FC = () => {
           </div>
 
           {/* Related Circuit Tools Callout */}
-          <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-start gap-3">
-            <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-start gap-3">
             <div className="space-y-1.5">
               <span className="font-bold">Need to determine circuit amperage or reduce voltage drop?</span>
               <p className="text-blue-800 leading-relaxed">
@@ -663,7 +653,7 @@ export const VoltageDropCalculator: React.FC = () => {
       }
     >
       {/* Featured Visual Asset: Electrical Conductor & Distribution System */}
-      <div className="my-8 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+      <div className="my-8 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm">
         <Image
           src="/images/calculators/voltage-drop-circuit-system.webp"
           alt="Commercial electrical panel with heavy AWG copper conductors connected to terminal lugs and circuit breakers with digital multimeter measuring line voltage."
@@ -695,7 +685,7 @@ export const VoltageDropCalculator: React.FC = () => {
       />
 
       {/* Deep Editorial Engineering Guide */}
-      <section className="my-10 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-8">
+      <section className="my-10 bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-8">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-3">
             Understanding Voltage Drop in Electrical Circuit Design
@@ -709,7 +699,7 @@ export const VoltageDropCalculator: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-2">
+          <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 space-y-2">
             <h3 className="text-base font-bold text-slate-900">
               Why Circuit Distance and Load Current Multiply Losses
             </h3>
@@ -721,7 +711,7 @@ export const VoltageDropCalculator: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-2">
+          <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 space-y-2">
             <h3 className="text-base font-bold text-slate-900">
               One-Way Physical Distance vs Complete Return Path
             </h3>
@@ -768,7 +758,7 @@ export const VoltageDropCalculator: React.FC = () => {
           <p className="text-sm text-slate-600 leading-relaxed">
             NEC Section 210.19(A) Informational Note No. 2 and Section 215.2(A)(1) recommend limiting voltage drop to 3% on the furthest branch circuit or feeder. Total combined drop across feeder and branch circuits should not exceed 5%.
           </p>
-          <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-xs md:text-sm text-amber-950 leading-relaxed">
+          <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs md:text-sm text-slate-700 leading-relaxed">
             <span className="font-bold">Important Code Distinction: </span>
             Commonly cited 3% and 5% values reflect NEC informational notes and good engineering design practice, not universal legal mandates. However, mandatory voltage drop limits do exist in specific code sections, such as Article 695 for fire pump installations. Always consult the locally adopted code edition and governing authority for binding legal requirements.
           </div>

@@ -3,26 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Battery,
-  Zap,
-  BatteryCharging,
-  Plug,
   ArrowRight,
-  ShieldAlert,
-  Info,
-  Clock,
-  HelpCircle,
   Calculator,
-  Flame,
-  Thermometer,
   Gauge,
-  Sliders,
-  CheckCircle2,
-  Tv,
   Refrigerator,
-  Wifi,
   Laptop,
-  Activity,
-  Layers,
 } from "lucide-react";
 import {
   generateArticleSchema,
@@ -191,7 +176,7 @@ export default function BatteryRuntimeGuidePage() {
         {/* Breadcrumb Context */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -219,12 +204,11 @@ export default function BatteryRuntimeGuidePage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-900 font-semibold">
                   Battery Engineering &amp; Sizing
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>12 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -235,7 +219,7 @@ export default function BatteryRuntimeGuidePage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 How Long Will a 100Ah Battery Last? 12V Appliance Runtime Guide
               </h1>
 
@@ -274,19 +258,19 @@ export default function BatteryRuntimeGuidePage() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 not-prose">
-                <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/60">
+                <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
+                    <span className="text-xs font-bold text-slate-900">
                       LiFePO4 Lithium (12V 100Ah)
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-200 text-blue-900">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-200 text-slate-900">
                       Recommended ~85% DoD
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-blue-950 mb-1">
+                  <div className="text-3xl font-bold text-slate-900 mb-1">
                     ~8.7 Hours
                   </div>
-                  <div className="text-xs font-medium text-blue-800 mb-2">
+                  <div className="text-xs font-medium text-slate-900 mb-2">
                     Powering a continuous 100W AC load via inverter
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -294,19 +278,19 @@ export default function BatteryRuntimeGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60">
+                <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                    <span className="text-xs font-bold text-slate-900">
                       Lead-Acid AGM / Gel (12V 100Ah)
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200 text-amber-900">
+                    <span className="text-xs font-semibold text-slate-600">
                       Illustrative ~50% DoD
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-amber-950 mb-1">
+                  <div className="text-3xl font-bold text-slate-900 mb-1">
                     ~5.4 Hours
                   </div>
-                  <div className="text-xs font-medium text-amber-800 mb-2">
+                  <div className="text-xs font-medium text-slate-900 mb-2">
                     Powering a continuous 100W AC load via inverter
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -340,7 +324,7 @@ export default function BatteryRuntimeGuidePage() {
                 </li>
               </ul>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-600 leading-relaxed">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-600 leading-relaxed">
                 <span className="font-bold text-slate-900">Key Takeaway: </span>
                 Delivered runtime depends on appliance wattage, DC or AC inverter conversion, and chemistry depth of discharge before recharging.
               </div>
@@ -367,7 +351,7 @@ export default function BatteryRuntimeGuidePage() {
                 <strong>Watt-hours (Wh)</strong> measure true energy capacity. To convert electrical charge to energy, multiply circuit voltage by Amp-hours:
               </p>
 
-              <div className="bg-slate-900 text-emerald-400 font-mono text-sm md:text-base p-4 rounded-xl border border-slate-800 my-3">
+              <div className="bg-slate-50 border border-slate-200 text-slate-900 font-mono text-sm md:text-base p-4 rounded-lg my-3">
                 Nominal Energy (Wh) = Voltage (V) × Capacity (Ah)
                 <br />
                 Nominal Energy = 12 Volts × 100 Amp-hours = 1,200 Watt-hours (1.2 kWh)
@@ -427,7 +411,7 @@ export default function BatteryRuntimeGuidePage() {
                     <tr>
                       <td className="py-3 px-4 font-bold text-slate-900">Delivered Usable Energy</td>
                       <td className="py-3 px-4 font-mono">~500 to 600 Wh (40 to 50 Ah)</td>
-                      <td className="py-3 px-4 font-mono font-semibold text-emerald-600">~960 to 1,020 Wh (80 to 85 Ah)</td>
+                      <td className="py-3 px-4 font-mono font-semibold text-emerald-700">~960 to 1,020 Wh (80 to 85 Ah)</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-bold text-slate-900">Discharge Voltage Curve</td>
@@ -447,7 +431,7 @@ export default function BatteryRuntimeGuidePage() {
                     <tr>
                       <td className="py-3 px-4 font-bold text-slate-900">Typical Expected Cycle Life</td>
                       <td className="py-3 px-4">300 to 500 cycles (at 50% DoD)</td>
-                      <td className="py-3 px-4 font-semibold text-emerald-600">3,000 to 5,000+ cycles (at 80% to 85% DoD)</td>
+                      <td className="py-3 px-4 font-semibold text-emerald-700">3,000 to 5,000+ cycles (at 80% to 85% DoD)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -468,7 +452,7 @@ export default function BatteryRuntimeGuidePage() {
               <p>
                 Discharging 85% of a 100Ah LiFePO4 battery releases 85Ah (1,020 Wh) of energy, giving you nearly double the operational service hours of an identically rated lead-acid unit.
               </p>
-              <p className="text-xs text-slate-500 italic">
+              <p className="text-xs text-slate-600 italic">
                 Note: Recommended DoD varies by battery model, operating temperature, and manufacturer specifications. The figures of 50% for lead-acid and 85% for LiFePO4 are conservative engineering benchmarks used throughout this guide to demonstrate practical runtime differences.
               </p>
 
@@ -496,11 +480,11 @@ export default function BatteryRuntimeGuidePage() {
                 To estimate how long any electrical appliance will run from a battery, use the following deterministic energy equation:
               </p>
 
-              <div className="bg-slate-900 text-white p-5 rounded-xl border border-slate-800 space-y-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-slate-50 border border-slate-200 text-slate-900 p-5 rounded-lg space-y-2">
+                <div className="text-xs font-semibold text-slate-600">
                   Deterministic Runtime Formula
                 </div>
-                <div className="font-mono text-base md:text-lg text-emerald-400 font-semibold">
+                <div className="font-mono text-base md:text-lg text-slate-900 font-semibold">
                   Estimated Runtime (hours) = [Nominal Wh × Usable Fraction × System Efficiency] ÷ Load Watts
                 </div>
               </div>
@@ -528,10 +512,10 @@ export default function BatteryRuntimeGuidePage() {
               </p>
 
               <div className="space-y-4 my-4">
-                <div className="p-4 rounded-xl border border-blue-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <div className="font-bold text-slate-900 text-sm flex items-center justify-between">
                     <span>Scenario A: 12V 100Ah LiFePO4 Lithium Battery</span>
-                    <span className="text-xs font-mono text-blue-600 bg-blue-50 px-2 py-0.5 rounded">85% DoD</span>
+                    <span className="text-xs font-mono text-blue-600 bg-slate-50 px-2 py-0.5 rounded">85% DoD</span>
                   </div>
                   <ol className="list-decimal pl-5 text-xs md:text-sm space-y-1 text-slate-600">
                     <li>Calculate nominal battery energy: 12V × 100Ah = 1,200 Wh</li>
@@ -541,10 +525,10 @@ export default function BatteryRuntimeGuidePage() {
                   </ol>
                 </div>
 
-                <div className="p-4 rounded-xl border border-amber-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <div className="font-bold text-slate-900 text-sm flex items-center justify-between">
                     <span>Scenario B: 12V 100Ah Deep-Cycle Lead-Acid Battery</span>
-                    <span className="text-xs font-mono text-amber-700 bg-amber-50 px-2 py-0.5 rounded">50% DoD</span>
+                    <span className="text-xs font-mono text-slate-600">50% DoD</span>
                   </div>
                   <ol className="list-decimal pl-5 text-xs md:text-sm space-y-1 text-slate-600">
                     <li>Calculate nominal battery energy: 12V × 100Ah = 1,200 Wh</li>
@@ -555,7 +539,7 @@ export default function BatteryRuntimeGuidePage() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 These calculations illustrate why a single 12V 100Ah LiFePO4 battery delivers nearly 60% more operational time than a lead-acid battery under identical load conditions.
               </p>
             </section>
@@ -595,9 +579,8 @@ export default function BatteryRuntimeGuidePage() {
                 If you leave a 2,000W inverter running overnight just to charge a 10W smartphone, the inverter itself will waste 20W to 25W continuously, burning over 200 Watt-hours of your battery solely to deliver 30 Watt-hours of phone charge.
               </p>
 
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
-                <div className="font-bold flex items-center gap-1.5 text-emerald-900">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-900 space-y-2">
+                <div className="font-bold flex items-center gap-1.5 text-slate-900">
                   <span>The Direct 12V DC Advantage</span>
                 </div>
                 <p className="leading-relaxed">
@@ -656,19 +639,19 @@ export default function BatteryRuntimeGuidePage() {
                 </li>
               </ul>
 
-              <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3 my-4">
+              <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-3 my-4">
                 <div className="font-bold text-slate-900 text-sm">
                   Full-Size Residential Fridge on a 12V 100Ah Battery:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm">
-                  <div className="p-3 rounded-lg bg-blue-50/50 border border-blue-100 space-y-1">
-                    <span className="font-semibold text-blue-900">12V 100Ah LiFePO4 (85% DoD):</span>
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <span className="font-semibold text-slate-900">12V 100Ah LiFePO4 (85% DoD):</span>
                     <p className="text-slate-600">
                       Usable capacity: 867 delivered AC Wh (1,020 Wh DC). With an average combined draw of 45W to 55W (including compressor cycling and inverter tare draw), delivered runtime is <strong>roughly 16 to 19 hours</strong>.
                     </p>
                   </div>
-                  <div className="p-3 rounded-lg bg-amber-50/50 border border-amber-100 space-y-1">
-                    <span className="font-semibold text-amber-900">12V 100Ah Lead-Acid AGM (50% DoD):</span>
+                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <span className="font-semibold text-slate-900">12V 100Ah Lead-Acid AGM (50% DoD):</span>
                     <p className="text-slate-600">
                       Usable capacity: 600 Wh. With a 45W to 55W average draw, delivered runtime is <strong>roughly 11 to 13 hours</strong> before the battery reaches its safe cutoff limit.
                     </p>
@@ -676,9 +659,8 @@ export default function BatteryRuntimeGuidePage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs md:text-sm text-amber-900 space-y-1.5">
-                <div className="font-bold flex items-center gap-1.5 text-amber-800">
-                  <ShieldAlert className="w-4 h-4 text-amber-700" />
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-900 space-y-1.5">
+                <div className="font-bold flex items-center gap-1.5 text-slate-900">
                   <span>Refrigerator Outage Operating Guidelines</span>
                 </div>
                 <p className="leading-relaxed">
@@ -715,7 +697,7 @@ export default function BatteryRuntimeGuidePage() {
                 <strong>Benchmark Assumptions:</strong> 12V 100Ah nominal = 1,200 Wh. LiFePO4 usable = 85% DoD (1,020 Wh DC); Lead-Acid AGM usable = 50% (600 Wh). AC loads for LiFePO4 assume 85% inverter efficiency (867 Wh net); direct DC loads assume 95% circuit efficiency (969 Wh net). Real-world draw varies by appliance model, age, and temperature.
               </div>
 
-              <div className="overflow-x-auto my-6 border border-slate-200 rounded-xl">
+              <div className="overflow-x-auto my-6 border border-slate-200 rounded-lg">
                 <table className="w-full text-left border-collapse text-xs md:text-sm">
                   <thead>
                     <tr className="border-b border-slate-300 bg-slate-50 text-slate-700">
@@ -723,7 +705,7 @@ export default function BatteryRuntimeGuidePage() {
                       <th className="py-3 px-3.5 font-bold">Typical Draw</th>
                       <th className="py-3 px-3.5 font-bold">Circuit Type</th>
                       <th className="py-3 px-3.5 font-bold">Operating Mode</th>
-                      <th className="py-3 px-3.5 font-bold text-amber-700">Lead-Acid Runtime (50% DoD)</th>
+                      <th className="py-3 px-3.5 font-bold text-slate-900">Lead-Acid Runtime (50% DoD)</th>
                       <th className="py-3 px-3.5 font-bold text-blue-700">LiFePO4 Runtime (85% DoD)</th>
                     </tr>
                   </thead>
@@ -732,118 +714,118 @@ export default function BatteryRuntimeGuidePage() {
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Wi-Fi Router &amp; Optical Modem</td>
                       <td className="py-3 px-3.5 font-mono">15 Watts</td>
                       <td className="py-3 px-3.5 font-medium">12V DC</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~38.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~38.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~64.6 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">12V LED Interior / Camp Lights</td>
                       <td className="py-3 px-3.5 font-mono">20 Watts</td>
                       <td className="py-3 px-3.5 font-medium">12V DC</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~28.5 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~28.5 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~48.5 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">12V Portable RV/Overland Fridge</td>
                       <td className="py-3 px-3.5 font-mono">15W Avg (45W run)</td>
                       <td className="py-3 px-3.5 font-medium">12V DC</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">~30% duty cycle</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~38.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">~30% duty cycle</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~38.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~64.6 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">CPAP Machine (No Humidity / Heat)</td>
                       <td className="py-3 px-3.5 font-mono">15 Watts</td>
                       <td className="py-3 px-3.5 font-medium">12V DC</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~38.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~38.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~64.6 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Laptop Computer Charging</td>
                       <td className="py-3 px-3.5 font-mono">60 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Active charging</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~9.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Active charging</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~9.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~14.5 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">43-Inch LED Smart TV</td>
                       <td className="py-3 px-3.5 font-mono">55 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous watching</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~9.8 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous watching</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~9.8 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~15.8 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Full-Size Residential Fridge</td>
                       <td className="py-3 px-3.5 font-mono">45W Avg (150W run)</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">~35% duty cycle + tare</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~12.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">~35% duty cycle + tare</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~12.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~19.3 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">CPAP Machine (Heated Hose &amp; Humidifier)</td>
                       <td className="py-3 px-3.5 font-mono">60 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Humidifier active</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~9.0 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Humidifier active</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~9.0 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~14.5 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Standard 20-Inch Box Fan</td>
                       <td className="py-3 px-3.5 font-mono">50 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Medium speed</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~10.8 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Medium speed</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~10.8 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~17.3 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Standard Continuous 100W Benchmark</td>
                       <td className="py-3 px-3.5 font-mono">100 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~5.4 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~5.4 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~8.7 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Continuous 200W Load</td>
                       <td className="py-3 px-3.5 font-mono">200 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~2.7 Hours</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~2.7 Hours</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~4.3 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Continuous 500W Load</td>
                       <td className="py-3 px-3.5 font-mono">500 Watts</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Continuous 100%</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~1.1 Hours*</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Continuous 100%</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~1.1 Hours*</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~1.7 Hours</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Residential Sump Pump (1/3 HP)</td>
                       <td className="py-3 px-3.5 font-mono">800W (2.4 kW surge)</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Intermittent (~10% cycle)</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~6.8 Hours (40 mins pump)</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Intermittent (~10% cycle)</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~6.8 Hours (40 mins pump)</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~10.8 Hours (65 mins pump)</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-3.5 font-semibold text-slate-900">Microwave Oven (Compact)</td>
                       <td className="py-3 px-3.5 font-mono">1,100W Input</td>
                       <td className="py-3 px-3.5 font-medium">120V AC (Inverter)</td>
-                      <td className="py-3 px-3.5 text-xs text-slate-500">Active heating</td>
-                      <td className="py-3 px-3.5 font-mono text-amber-800">~20 to 25 Minutes*</td>
+                      <td className="py-3 px-3.5 text-xs text-slate-600">Active heating</td>
+                      <td className="py-3 px-3.5 font-mono text-slate-900">~20 to 25 Minutes*</td>
                       <td className="py-3 px-3.5 font-mono font-semibold text-blue-700">~47 Minutes</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 *Note on high-current loads: Discharging a lead-acid battery at 500W to 1,100W (45A to 100A DC) causes severe Peukert losses and voltage sag, which will drop actual delivered runtime below theoretical math. LiFePO4 cells maintain over 95% of their rated capacity under high discharge rates.
               </p>
             </section>
@@ -860,15 +842,14 @@ export default function BatteryRuntimeGuidePage() {
 
               <div className="space-y-6">
                 {/* Scenario 1: Emergency Communications */}
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
                   <div className="flex items-center gap-2 text-blue-600 font-bold text-lg">
-                    <Wifi className="w-5 h-5" />
                     <h3 className="text-slate-900">Scenario 1: Home Storm Outage Communications Hub</h3>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     During a regional thunderstorm outage, a family needs to maintain internet access, charge smartphones, and keep an LED floor lamp illuminated.
                   </p>
-                  <div className="p-3 bg-slate-50 rounded-xl text-xs space-y-1 font-mono text-slate-700">
+                  <div className="p-3 bg-slate-50 rounded-lg text-xs space-y-1 font-mono text-slate-700">
                     <div>• Wi-Fi Router + Fiber ONT: 15 Watts (Continuous)</div>
                     <div>• 2× Smartphone Fast Chargers: 20 Watts (Intermittent, ~2 hours/day)</div>
                     <div>• 1× 9W LED Floor Lamp: 9 Watts (Active 6 hours/night)</div>
@@ -882,23 +863,22 @@ export default function BatteryRuntimeGuidePage() {
                 </div>
 
                 {/* Scenario 2: CPAP Sizing */}
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                  <div className="flex items-center gap-2 text-indigo-600 font-bold text-lg">
-                    <Activity className="w-5 h-5" />
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
+                  <div className="flex items-center gap-2 text-blue-700 font-bold text-lg">
                     <h3 className="text-slate-900">Scenario 2: Medical CPAP Machine Nightly Operation</h3>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     A patient requiring CPAP therapy needs to sleep safely off-grid or during extended utility blackouts.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm pt-1">
-                    <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200 space-y-1">
-                      <div className="font-bold text-emerald-950">Option A: Direct 12V DC Adapter (No Heat)</div>
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                      <div className="font-bold text-slate-900">Option A: Direct 12V DC Adapter (No Heat)</div>
                       <p className="text-slate-600">
                         Draws roughly 12W to 18W (average ~15W), consuming ~120 Wh over an 8-hour sleep cycle. A 100Ah LiFePO4 battery delivers <strong>8 to 9 full nights of sleep</strong>.
                       </p>
                     </div>
-                    <div className="p-3 bg-amber-50/60 rounded-xl border border-amber-200 space-y-1">
-                      <div className="font-bold text-amber-950">Option B: AC Inverter + Heated Humidifier &amp; Hose</div>
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                      <div className="font-bold text-slate-900">Option B: AC Inverter + Heated Humidifier &amp; Hose</div>
                       <p className="text-slate-600">
                         Heating water and air pulls 60W to 80W continuous, consuming 550 to 700 Wh over 8 hours. A 100Ah LiFePO4 battery lasts <strong>only 1 to 1.5 nights</strong>, while lead-acid depletes before morning.
                       </p>
@@ -907,15 +887,14 @@ export default function BatteryRuntimeGuidePage() {
                 </div>
 
                 {/* Scenario 3: RV Boondocking */}
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-600 font-bold text-lg">
-                    <Refrigerator className="w-5 h-5" />
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
+                  <div className="flex items-center gap-2 text-emerald-700 font-bold text-lg">
                     <h3 className="text-slate-900">Scenario 3: RV Camper Boondocking (Off-Grid 12V System)</h3>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     An overland van camper runs a 45-quart 12V compressor fridge, water pump, cabin lights, and roof exhaust vent fan without shore power.
                   </p>
-                  <div className="p-3 bg-slate-50 rounded-xl text-xs space-y-1 font-mono text-slate-700">
+                  <div className="p-3 bg-slate-50 rounded-lg text-xs space-y-1 font-mono text-slate-700">
                     <div>• 12V Compressor Fridge: 15W average (360 Wh / day)</div>
                     <div>• MaxxFan Roof Vent: 15W on medium for 8 hours (120 Wh / day)</div>
                     <div>• Water Pressure Pump: 60W intermittent (15 mins/day = 15 Wh)</div>
@@ -945,9 +924,8 @@ export default function BatteryRuntimeGuidePage() {
               </p>
 
               <div className="space-y-4">
-                <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Gauge className="w-4 h-4 text-blue-600" />
                     <span>1. Discharge Rate &amp; Peukert&apos;s Law</span>
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -961,9 +939,8 @@ export default function BatteryRuntimeGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Thermometer className="w-4 h-4 text-amber-600" />
                     <span>2. Ambient Operating Temperature</span>
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -979,9 +956,8 @@ export default function BatteryRuntimeGuidePage() {
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-purple-600" />
                     <span>3. DC Wire Gauge Resistance &amp; Voltage Drop</span>
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -995,9 +971,8 @@ export default function BatteryRuntimeGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-emerald-600" />
                     <span>4. Battery Age and Internal Degradation</span>
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -1018,8 +993,8 @@ export default function BatteryRuntimeGuidePage() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 not-prose">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-2">
+                  <div className="text-xs font-bold text-blue-600">
                     Metric A: Runtime per Charge
                   </div>
                   <div className="text-xl font-bold text-slate-900">
@@ -1033,8 +1008,8 @@ export default function BatteryRuntimeGuidePage() {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-purple-600">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-2">
+                  <div className="text-xs font-bold text-blue-700">
                     Metric B: Total Battery Lifespan
                   </div>
                   <div className="text-xl font-bold text-slate-900">
@@ -1070,9 +1045,8 @@ export default function BatteryRuntimeGuidePage() {
                 For daily off-grid or solar cycling, LiFePO4 lithium provides vastly lower total cost of ownership per kilowatt-hour delivered over its operating lifetime, despite higher initial purchase costs.
               </p>
 
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-2 text-xs sm:text-sm text-blue-950 not-prose my-4">
-                <div className="flex items-center gap-2 font-semibold text-blue-900">
-                  <Battery className="w-4 h-4 text-blue-600 shrink-0" />
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-xs sm:text-sm text-slate-900 not-prose my-4">
+                <div className="flex items-center gap-2 font-semibold text-slate-900">
                   <span>Planning a Larger Battery Bank?</span>
                 </div>
                 <p className="leading-relaxed text-slate-700">
@@ -1099,7 +1073,6 @@ export default function BatteryRuntimeGuidePage() {
             <section id="calculator-bridge" className="space-y-6 scroll-mt-24">
               <div className="border-t border-slate-200 pt-8">
                 <div className="flex items-center gap-2 mb-2">
-                  <Calculator className="w-5 h-5 text-blue-600" />
                   <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Interactive Power &amp; Runtime Calculators
                   </h2>
@@ -1112,10 +1085,10 @@ export default function BatteryRuntimeGuidePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
                 <Link
                   href="/ups-battery-backup-calculator"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-blue-700 border border-slate-200">
                       Live Calculator • Runtime
                     </span>
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition" />
@@ -1130,10 +1103,10 @@ export default function BatteryRuntimeGuidePage() {
 
                 <Link
                   href="/battery-capacity-calculator"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-blue-700 border border-slate-200">
                       Live Calculator • Sizing
                     </span>
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition" />
@@ -1148,10 +1121,10 @@ export default function BatteryRuntimeGuidePage() {
 
                 <Link
                   href="/solar-battery-calculator"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-blue-700 border border-slate-200">
                       Live Calculator • Solar Storage
                     </span>
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition" />
@@ -1166,15 +1139,15 @@ export default function BatteryRuntimeGuidePage() {
 
                 <Link
                   href="/how-long-does-it-take-to-charge-a-battery-with-solar-panels"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-600 hover:shadow-sm transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                    <span className="text-xs font-semibold text-slate-600">
                       Engineering Guide • Solar Charging
                     </span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition">
+                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition">
                     How Long to Charge a Battery with Solar Panels?
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1184,7 +1157,7 @@ export default function BatteryRuntimeGuidePage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
@@ -1202,7 +1175,7 @@ export default function BatteryRuntimeGuidePage() {
 
                 <Link
                   href="/generator-size-calculator"
-                  className="group block p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group block p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
@@ -1224,7 +1197,6 @@ export default function BatteryRuntimeGuidePage() {
             <section id="faq" className="space-y-6 scroll-mt-24">
               <div className="border-t border-slate-200 pt-8">
                 <div className="flex items-center gap-2 mb-2">
-                  <HelpCircle className="w-5 h-5 text-blue-600" />
                   <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Frequently Asked Questions
                   </h2>
@@ -1238,7 +1210,7 @@ export default function BatteryRuntimeGuidePage() {
                 {FAQ_DATA.map((item, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-xl border border-slate-200 p-4 md:p-5 transition hover:border-slate-300"
+                    className="group bg-white rounded-lg border border-slate-200 p-4 md:p-5 transition hover:border-slate-300"
                   >
                     <summary className="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-base md:text-lg select-none list-none">
                       <span className="pr-4">{item.question}</span>
@@ -1255,7 +1227,7 @@ export default function BatteryRuntimeGuidePage() {
             </section>
 
             {/* Section 13: Authoritative Sources & References */}
-            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-500">
+            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-600">
               <h2 className="font-bold text-slate-700 text-sm">
                 Authoritative Sources &amp; References
               </h2>

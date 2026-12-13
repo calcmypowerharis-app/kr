@@ -29,7 +29,7 @@ export const GeneratorSizingGuideAndChartsSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-10 text-slate-800">
       <div className="space-y-3">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Reference Charts: Appliance Wattage and Generator Amperage
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -39,7 +39,7 @@ export const GeneratorSizingGuideAndChartsSection: React.FC = () => {
 
       <div className="space-y-3">
         <h3 className="text-xl font-bold text-slate-900">Starting and Running Watts for Larger Loads</h3>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -55,8 +55,8 @@ export const GeneratorSizingGuideAndChartsSection: React.FC = () => {
                 <tr key={item.id} className="hover:bg-slate-50/70 transition">
                   <td className="py-2.5 px-4 font-semibold text-slate-900">{item.name}</td>
                   <td className="py-2.5 px-4 font-mono font-medium">{item.runningWatts}W</td>
-                  <td className="py-2.5 px-4 font-mono text-amber-700 font-semibold">{item.startingWatts}W</td>
-                  <td className="py-2.5 px-4 font-mono text-slate-500">+{item.surgeDelta}W</td>
+                  <td className="py-2.5 px-4 font-mono text-slate-700 font-semibold">{item.startingWatts}W</td>
+                  <td className="py-2.5 px-4 font-mono text-slate-600">+{item.surgeDelta}W</td>
                   <td className="py-2.5 px-4 text-xs font-semibold text-slate-600">{item.typicalVoltage}</td>
                 </tr>
               ))}
@@ -70,7 +70,7 @@ export const GeneratorSizingGuideAndChartsSection: React.FC = () => {
         <p className="text-xs sm:text-sm text-slate-600">
           Amps at 120V and 240V, with the 80 percent continuous limit for 240V circuits.
         </p>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>

@@ -33,7 +33,7 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
               <span className="text-xs font-medium text-slate-600">
                 {calc.category}
               </span>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-blue-700 transition" />
+              <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-blue-700 transition" />
             </div>
             <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-700 transition">
               {calc.title}

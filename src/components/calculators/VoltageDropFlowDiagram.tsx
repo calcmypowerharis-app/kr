@@ -47,17 +47,17 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
   const materialLabel = conductorMaterial === "copper" ? "Copper" : "Aluminum";
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h3 className="text-base font-bold text-slate-900">
             Circuit Voltage Drop & Return Path Architecture
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Visualizing electrical potential drop from the supply panel through {distanceFeet} ft of {wireName} {materialLabel} conductors to the load terminals.
           </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
+        <span className="text-xs font-medium text-slate-600 self-start sm:self-auto">
           75°C Stranded Model
         </span>
       </div>
@@ -84,7 +84,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
               refY="3"
               orient="auto"
             >
-              <polygon points="0 0, 8 3, 0 6" fill="#3b82f6" />
+              <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
             </marker>
             <marker
               id="arrow-vd-left"
@@ -139,7 +139,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
             <text x="16" y="152" fontSize="11" fill="#64748b">
               Multiplier: {multiplierLabel}
             </text>
-            <text x="16" y="172" fontSize="10" fill="#94a3b8">
+            <text x="16" y="172" fontSize="11" fill="#94a3b8">
               75°C conductor baseline
             </text>
           </g>
@@ -151,7 +151,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
             y1="85"
             x2="710"
             y2="85"
-            stroke="#3b82f6"
+            stroke="#2563eb"
             strokeWidth="3.5"
             strokeDasharray="8 4"
             markerEnd="url(#arrow-vd-right)"
@@ -167,7 +167,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
               height="58"
               rx="8"
               fill="#ffffff"
-              stroke={isWithinThreshold ? "#86efac" : "#fca5a5"}
+              stroke={isWithinThreshold ? "#cbd5e1" : "#fca5a5"}
               strokeWidth="1.5"
             />
             <text x="105" y="22" textAnchor="middle" fontSize="11" fontWeight="600" fill="#475569">
@@ -179,7 +179,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
               textAnchor="middle"
               fontSize="16"
               fontWeight="800"
-              fill={isWithinThreshold ? "#15803d" : "#b91c1c"}
+              fill={isWithinThreshold ? "#047857" : "#b91c1c"}
             >
               -{formatVolts(voltageDropVolts)} V ({formatPercent(voltageDropPercent)}%)
             </text>
@@ -201,7 +201,7 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
               : "Return Conductor / Neutral: Accounts for Complete Loop (Multiplier 2)"}
           </text>
 
-          <text x="475" y="210" textAnchor="middle" fontSize="10" fill="#94a3b8">
+          <text x="475" y="210" textAnchor="middle" fontSize="11" fill="#94a3b8">
             Total Loop Resistance: {formatOhms(loopResistanceOhms)} Ω
           </text>
 
@@ -244,8 +244,8 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
                 width="178"
                 height="32"
                 rx="6"
-                fill={isWithinThreshold ? "#f0fdf4" : "#fef2f2"}
-                stroke={isWithinThreshold ? "#bbf7d0" : "#fecaca"}
+                fill={isWithinThreshold ? "#f8fafc" : "#fef2f2"}
+                stroke={isWithinThreshold ? "#e2e8f0" : "#fecaca"}
                 strokeWidth="1"
               />
               <text
@@ -254,13 +254,13 @@ export const VoltageDropFlowDiagram: React.FC<VoltageDropFlowDiagramProps> = ({
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="700"
-                fill={isWithinThreshold ? "#166534" : "#991b1b"}
+                fill={isWithinThreshold ? "#047857" : "#991b1b"}
               >
                 {isWithinThreshold ? `Within ${targetThresholdPercent}% Threshold` : `Exceeds ${targetThresholdPercent}% Threshold`}
               </text>
             </g>
 
-            <text x="16" y="174" fontSize="10" fill="#94a3b8">
+            <text x="16" y="174" fontSize="11" fill="#94a3b8">
               Net available voltage
             </text>
           </g>

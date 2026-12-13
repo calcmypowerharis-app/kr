@@ -1,5 +1,4 @@
 import React from "react";
-import { AlertTriangle, Wrench } from "lucide-react";
 
 export interface FieldNotePoint {
   title: string;
@@ -295,23 +294,20 @@ export function FieldNotesCallout({
   if (!data || data.points.length === 0) return null;
 
   return (
-    <div className="bg-slate-50/90 rounded-2xl border border-slate-200/90 p-6 md:p-8 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-4">
+    <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 md:p-6 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-            <Wrench className="w-4 h-4" />
-          </div>
           <div>
-            <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900">
               {data.title || "Common sizing mistakes"}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Frequent errors to check before you buy equipment, with the rule or source behind each.
             </p>
           </div>
         </div>
         {data.badge && (
-          <span className="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md self-start sm:self-auto font-mono">
+          <span className="text-xs font-medium text-slate-600 self-start sm:self-auto">
             {data.badge}
           </span>
         )}
@@ -321,16 +317,13 @@ export function FieldNotesCallout({
         {data.points.map((pt, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-2 flex flex-col justify-between"
+            className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 flex flex-col justify-between"
           >
             <div className="space-y-1.5">
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                <h4 className="text-xs font-bold text-slate-900 leading-snug">
-                  {pt.title}
-                </h4>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                {pt.title}
+              </h4>
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {pt.text}
               </p>
             </div>

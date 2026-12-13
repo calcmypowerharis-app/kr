@@ -17,14 +17,6 @@ import { AssumptionsSection } from "@/components/calculators/AssumptionsSection"
 import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
-import {
-  Zap,
-  Layers,
-  ArrowRight,
-  TrendingUp,
-  FileText,
-  Percent,
-} from "lucide-react";
 
 export const ElectricityCostCalculator: React.FC = () => {
   // Input states with Single Source of Truth defaults:
@@ -91,7 +83,7 @@ export const ElectricityCostCalculator: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="min-h-6 py-1 text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
+            className="min-h-6 py-1 text-xs font-semibold text-slate-600 hover:text-blue-600 transition"
           >
             Reset Defaults
           </button>
@@ -120,7 +112,7 @@ export const ElectricityCostCalculator: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
                   )}
                 </div>
-                <div className="text-xs text-slate-500 leading-snug">
+                <div className="text-xs text-slate-600 leading-snug">
                   {p.monthlyKwh} kWh @ ${(p.energyRate).toFixed(2)}/kWh
                 </div>
               </button>
@@ -135,7 +127,7 @@ export const ElectricityCostCalculator: React.FC = () => {
           <h2 className="text-lg font-bold text-slate-900">
             Monthly Usage &amp; Tariff Inputs
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Enter your monthly electric utility statement parameters below.
           </p>
         </div>
@@ -153,7 +145,7 @@ export const ElectricityCostCalculator: React.FC = () => {
             step={10}
             helpText="Total kilowatt-hours billed during the monthly billing cycle (from meter read difference)."
           />
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 pl-1">
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 pl-1">
             <span className="text-slate-600 font-medium">Average Daily Usage:</span>
             <span className="font-semibold text-slate-700">
               {monthlyKwh > 0 ? (monthlyKwh / (billingDays || 30)).toFixed(1) : 0} kWh / day
@@ -176,7 +168,7 @@ export const ElectricityCostCalculator: React.FC = () => {
             step={0.001}
             helpText="Volumetric rate charged per kWh (for example, $0.1600 corresponds to 16.0 cents per kWh)."
           />
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 pl-1">
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 pl-1">
             <span className="text-slate-600 font-medium">Equivalent in Cents:</span>
             <span className="font-semibold text-blue-700">
               {(energyRate * 100).toFixed(2)}¢ per kWh
@@ -356,7 +348,7 @@ export const ElectricityCostCalculator: React.FC = () => {
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <span>Line-Item Bill Breakdown</span>
           </h3>
-          <span className="text-xs text-slate-500 font-mono">
+          <span className="text-xs text-slate-600 font-mono">
             100% of Total Bill
           </span>
         </div>
@@ -370,17 +362,17 @@ export const ElectricityCostCalculator: React.FC = () => {
           />
           <div
             style={{ width: `${results.lineItems[1].percentOfTotal}%` }}
-            className="bg-amber-500 h-full"
+            className="bg-slate-700 h-full"
             title={`Fixed Customer Charge: ${results.lineItems[1].percentOfTotal}%`}
           />
           <div
             style={{ width: `${results.lineItems[2].percentOfTotal}%` }}
-            className="bg-sky-600 h-full"
+            className="bg-slate-500 h-full"
             title={`Delivery & Riders: ${results.lineItems[2].percentOfTotal}%`}
           />
           <div
             style={{ width: `${results.lineItems[3].percentOfTotal}%` }}
-            className="bg-emerald-500 h-full"
+            className="bg-slate-300 h-full"
             title={`Taxes & Fees: ${results.lineItems[3].percentOfTotal}%`}
           />
         </div>
@@ -392,18 +384,18 @@ export const ElectricityCostCalculator: React.FC = () => {
               idx === 0
                 ? "bg-blue-600"
                 : idx === 1
-                ? "bg-amber-500"
+                ? "bg-slate-700"
                 : idx === 2
-                ? "bg-sky-600"
-                : "bg-emerald-500";
+                ? "bg-slate-500"
+                : "bg-slate-300";
             const badge =
               idx === 0
-                ? { label: "Automatically Calculated", bg: "bg-blue-100 text-blue-800" }
+                ? { label: "Automatically Calculated", bg: "bg-blue-50 text-blue-700" }
                 : idx === 1
-                ? { label: "User-Entered Fixed Fee", bg: "bg-amber-100 text-amber-900" }
+                ? { label: "User-Entered Fixed Fee", bg: "bg-slate-100 text-slate-700" }
                 : idx === 2
-                ? { label: "User-Entered Estimate", bg: "bg-sky-100 text-sky-900" }
-                : { label: "User-Entered Tax", bg: "bg-emerald-100 text-emerald-900" };
+                ? { label: "User-Entered Estimate", bg: "bg-slate-100 text-slate-700" }
+                : { label: "User-Entered Tax", bg: "bg-slate-100 text-slate-700" };
             return (
               <div
                 key={item.name}
@@ -455,8 +447,8 @@ export const ElectricityCostCalculator: React.FC = () => {
           <span
             className={`font-bold font-mono px-2 py-0.5 rounded ${
               results.benchmarkComparison.differenceFromAverageDollars > 0
-                ? "text-amber-900 bg-amber-100"
-                : "text-emerald-900 bg-emerald-100"
+                ? "text-slate-900 bg-slate-100"
+                : "text-emerald-700 bg-slate-100"
             }`}
           >
             {results.benchmarkComparison.differenceFromAverageDollars > 0 ? "+" : ""}
@@ -492,7 +484,7 @@ export const ElectricityCostCalculator: React.FC = () => {
             priority
           />
         </div>
-        <p className="text-xs text-slate-500 text-center py-1">
+        <p className="text-xs text-slate-600 text-center py-1">
           Figure 1: Deconstructing electric utility billing into volumetric supply commodity charges, fixed customer fees, distribution riders, and effective unit rates.
         </p>
       </div>
@@ -517,7 +509,6 @@ export const ElectricityCostCalculator: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition"
             >
               <span>Open Electricity Usage Calculator</span>
-              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -540,15 +531,14 @@ export const ElectricityCostCalculator: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm transition"
             >
               <span>Calculate Appliance Usage</span>
-              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       </div>
 
       {/* Important Notice on Utility Billing Variations */}
-      <div className="bg-amber-50/70 border border-amber-200/80 rounded-lg p-5 md:p-6 space-y-2 text-slate-800">
-        <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
+      <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 md:p-6 space-y-2 text-slate-800">
+        <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
           <span>Important Notice on Real-World Utility Tariff Variations</span>
         </div>
         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">

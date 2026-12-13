@@ -1,21 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import {
-  Fuel,
-  Calculator,
-  Clock,
-  Activity,
-  AlertTriangle,
-  ShieldCheck,
-  Wrench,
-  Flame,
-  Droplet,
-  Gauge,
-  ThermometerSnowflake,
-  Mountain,
-  Compass,
-  Zap,
-} from "lucide-react";
+import { Fuel } from "lucide-react";
 
 interface FuelBurnMatrixRow {
   modelClass: string;
@@ -146,11 +131,10 @@ export const GeneratorFuelGuideSection: React.FC = () => {
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-12 text-slate-800">
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold uppercase tracking-wider">
-          <Fuel className="w-3.5 h-3.5" />
+        <div className="text-sm font-medium text-slate-600">
           <span>Engineering Fuel Planning &amp; Consumption Standard</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Generator Fuel Consumption Guide: Burn Rates, Fuel Density &amp; Storage Sizing
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -162,11 +146,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       </div>
 
       {/* Section 1: Thermodynamic Energy Densities & Specific Fuel Consumption */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
-            <Flame className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             1. Thermodynamic Fuel Energy Densities and Brake Specific Fuel Consumption
           </h3>
@@ -179,46 +160,46 @@ export const GeneratorFuelGuideSection: React.FC = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-rose-600">Diesel #2</div>
-            <div className="text-lg font-black text-slate-900">138,500 BTU / Gal</div>
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+            <div className="text-xs font-bold text-red-600">Diesel #2</div>
+            <div className="text-lg font-bold text-slate-900">138,500 BTU / Gal</div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Thermal efficiency reaches 32% to 38%. Diesel engines generate 12.5 to 14.0 kWh of electrical output per gallon consumed.
             </p>
-            <div className="text-xs font-mono text-slate-700 bg-white p-2 rounded border border-slate-200">
+            <div className="text-xs font-mono text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-200">
               BSFC: 0.071 to 0.080 gal/kWh
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-600">Gasoline (87 Octane)</div>
-            <div className="text-lg font-black text-slate-900">114,000 BTU / Gal</div>
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+            <div className="text-xs font-bold text-slate-700">Gasoline (87 Octane)</div>
+            <div className="text-lg font-bold text-slate-900">114,000 BTU / Gal</div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Thermal efficiency averages 20% to 26%. Spark-ignition gasoline engines deliver 7.0 to 8.5 kWh per gallon under steady load.
             </p>
-            <div className="text-xs font-mono text-slate-700 bg-white p-2 rounded border border-slate-200">
+            <div className="text-xs font-mono text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-200">
               BSFC: 0.118 to 0.143 gal/kWh
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-blue-600">Liquid Propane (HD-5)</div>
-            <div className="text-lg font-black text-slate-900">91,500 BTU / Gal</div>
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+            <div className="text-xs font-bold text-blue-600">Liquid Propane (HD-5)</div>
+            <div className="text-lg font-bold text-slate-900">91,500 BTU / Gal</div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Thermal efficiency averages 19% to 24%. Delivers 5.5 to 6.8 kWh per gallon. Continuous generator output derates by 10% to 15%.
             </p>
-            <div className="text-xs font-mono text-slate-700 bg-white p-2 rounded border border-slate-200">
+            <div className="text-xs font-mono text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-200">
               BSFC: 0.147 to 0.182 gal/kWh
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">Natural Gas (Methane)</div>
-            <div className="text-lg font-black text-slate-900">1,000 BTU / cu ft</div>
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+            <div className="text-xs font-bold text-emerald-700">Natural Gas (Methane)</div>
+            <div className="text-lg font-bold text-slate-900">1,000 BTU / cu ft</div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Thermal efficiency averages 18% to 22%. Yields 6.0 to 7.5 kWh per CCF (100 cu ft). Peak electrical output derates by 15% to 20%.
             </p>
-            <div className="text-xs font-mono text-slate-700 bg-white p-2 rounded border border-slate-200">
+            <div className="text-xs font-mono text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-200">
               BSFC: 13.3 to 16.6 cu ft/kWh
             </div>
           </div>
@@ -232,9 +213,6 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       {/* Section 2: Master Multi-Fuel Burn Rate Matrix Table */}
       <div className="space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-            <Gauge className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             2. Master Multi-Fuel Hourly Burn Rate Matrix Table
           </h3>
@@ -243,7 +221,7 @@ export const GeneratorFuelGuideSection: React.FC = () => {
           Fuel consumption scales non-linearly with electrical load. The reference matrix below compares median hourly burn rates across six generator classes from quarter load to continuous peak rating.
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -273,17 +251,14 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           Values represent median test data across certified manufacturers including Honda, Generac, Cummins, Kohler, Champion, and Caterpillar under standard atmospheric conditions (77 degrees Fahrenheit, sea level).
         </p>
       </div>
 
       {/* Section 3: Inverter Variable Throttling vs Synchronous 3600 RPM */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-            <Activity className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             3. Inverter Variable-Speed Throttling vs. Fixed 3,600 RPM Alternators
           </h3>
@@ -295,7 +270,7 @@ export const GeneratorFuelGuideSection: React.FC = () => {
           To maintain standard 60 Hertz electrical frequency, a two-pole synchronous alternator must spin at an exact fixed rotational speed:
         </p>
 
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 font-mono text-center text-sm text-slate-900 font-bold">
+        <div className="bg-slate-50 rounded-lg p-4 border border-slate-200 font-mono text-center text-sm text-slate-900 font-bold">
           Speed (RPM) = (120 × Frequency) ÷ Poles = (120 × 60 Hz) ÷ 2 = 3,600 RPM
         </div>
 
@@ -317,11 +292,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       </div>
 
       {/* Section 4: Altitude and Temperature Derating Calculations */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-            <Mountain className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             4. Altitude and Ambient Temperature Derating Calculations
           </h3>
@@ -334,21 +306,20 @@ export const GeneratorFuelGuideSection: React.FC = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Compass className="w-4 h-4 text-blue-600" />
               <span>Elevation Derating Formula (3.5% per 1,000 ft)</span>
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Naturally aspirated small engines lose 3.5% of rated power for every 1,000 feet of altitude above sea level:
             </p>
-            <div className="text-xs font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800">
+            <div className="text-xs font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-slate-800">
               Derate % = (Elevation in Feet ÷ 1,000) × 3.5%
             </div>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               For example, in Denver, Colorado (5,280 feet altitude), the power derating calculation yields:
             </p>
-            <div className="text-xs font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800">
+            <div className="text-xs font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-slate-800">
               5.28 × 3.5% = 18.48% Power Loss
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -356,9 +327,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <ThermometerSnowflake className="w-4 h-4 text-cyan-600" />
               <span>Temperature &amp; Cold-Weather Physics</span>
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -379,11 +349,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       </div>
 
       {/* Section 5: NFPA 110 Emergency Power Supply Fuel Storage Standards */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-rose-50 text-rose-600 rounded-lg">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             5. NFPA 110 Emergency Power Supply Fuel Storage Standards
           </h3>
@@ -398,34 +365,33 @@ export const GeneratorFuelGuideSection: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-1">
           <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-center">
             <div className="font-bold text-slate-900 text-sm">Class 2</div>
-            <div className="text-xs text-slate-500">2 Hours Minimum</div>
+            <div className="text-xs text-slate-600">2 Hours Minimum</div>
             <div className="text-xs text-slate-600 pt-1">Life safety egress</div>
           </div>
           <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-center">
             <div className="font-bold text-slate-900 text-sm">Class 6</div>
-            <div className="text-xs text-slate-500">6 Hours Minimum</div>
+            <div className="text-xs text-slate-600">6 Hours Minimum</div>
             <div className="text-xs text-slate-600 pt-1">Water pumping stations</div>
           </div>
           <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-center">
             <div className="font-bold text-slate-900 text-sm">Class 48</div>
-            <div className="text-xs text-slate-500">48 Hours Minimum</div>
+            <div className="text-xs text-slate-600">48 Hours Minimum</div>
             <div className="text-xs text-slate-600 pt-1">Hospitals &amp; telecom</div>
           </div>
           <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-center">
             <div className="font-bold text-slate-900 text-sm">Class 72</div>
-            <div className="text-xs text-slate-500">72 Hours Minimum</div>
+            <div className="text-xs text-slate-600">72 Hours Minimum</div>
             <div className="text-xs text-slate-600 pt-1">Severe hurricane zones</div>
           </div>
           <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-center">
             <div className="font-bold text-slate-900 text-sm">Class 96</div>
-            <div className="text-xs text-slate-500">96 Hours Minimum</div>
+            <div className="text-xs text-slate-600">96 Hours Minimum</div>
             <div className="text-xs text-slate-600 pt-1">Remote substations</div>
           </div>
         </div>
 
-        <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+          <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
             <span>The 133% Storage Rule (NFPA 110 Section 5.1.1)</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -442,11 +408,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       </div>
 
       {/* Section 6: Four Worked Outage Planning Scenarios */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-purple-50 text-purple-600 rounded-lg">
-            <Clock className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             6. Four Worked Real-World Outage Planning Scenarios
           </h3>
@@ -457,12 +420,12 @@ export const GeneratorFuelGuideSection: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* Scenario A */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/70 px-2.5 py-0.5 rounded">
+              <span className="text-xs font-bold text-blue-700 bg-blue-100/70 px-2.5 py-0.5 rounded">
                 Scenario A
               </span>
-              <span className="text-xs font-semibold text-slate-500">72-Hour Winter Storm</span>
+              <span className="text-xs font-semibold text-slate-600">72-Hour Winter Storm</span>
             </div>
             <h4 className="text-base font-bold text-slate-900">
               7,500W Dual-Fuel Generator (Gasoline vs. Propane)
@@ -470,23 +433,23 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             <p className="text-xs text-slate-600 leading-relaxed">
               A homeowner runs critical circuits (furnace blower, refrigerator, well pump) averaging 3,750W (50% load).
             </p>
-            <div className="space-y-1.5 text-xs font-mono bg-white p-3 rounded border border-slate-200 text-slate-800">
+            <div className="space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-800">
               <div>Continuous 24-hr/day: 50.4 Gal gas vs. 245 lbs propane</div>
               <div>Intermittent 12-hr/day: 25.2 Gal gas vs. 122 lbs propane</div>
               <div>Storage Requirement: Five 5-gal gas cans or three 40-lb propane tanks</div>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Intermittent 12-hour cycling preserves half the fuel while keeping homes heated and food safely frozen.
             </p>
           </div>
 
           {/* Scenario B */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-2.5 py-0.5 rounded">
+              <span className="text-xs font-bold text-emerald-700 bg-slate-50 px-2.5 py-0.5 rounded">
                 Scenario B
               </span>
-              <span className="text-xs font-semibold text-slate-500">Mobile Off-Grid RV</span>
+              <span className="text-xs font-semibold text-slate-600">Mobile Off-Grid RV</span>
             </div>
             <h4 className="text-base font-bold text-slate-900">
               2,200W Inverter Generator on Gasoline with Eco-Mode
@@ -494,23 +457,23 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             <p className="text-xs text-slate-600 leading-relaxed">
               Camper operates LED lighting, laptops, ventilation, and a portable refrigerator, averaging 400W load.
             </p>
-            <div className="space-y-1.5 text-xs font-mono bg-white p-3 rounded border border-slate-200 text-slate-800">
+            <div className="space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-800">
               <div>Average Burn Rate: 0.12 GPH with Eco-Throttle active</div>
               <div>Operating Profile: 12 hours daily over a 4-day weekend (48 hours total)</div>
               <div>Total Fuel Consumed: 48 hrs × 0.12 GPH = 5.76 Gallons</div>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               A single 6-gallon fuel container covers the entire 4-day trip comfortably. Pair with our <Link href="/battery-capacity-calculator" className="text-blue-600 hover:underline font-semibold">battery capacity calculator</Link> for hybrid solar setups.
             </p>
           </div>
 
           {/* Scenario C */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100/70 px-2.5 py-0.5 rounded">
+              <span className="text-xs font-bold text-slate-700 bg-slate-50 px-2.5 py-0.5 rounded">
                 Scenario C
               </span>
-              <span className="text-xs font-semibold text-slate-500">Whole-House Standby</span>
+              <span className="text-xs font-semibold text-slate-600">Whole-House Standby</span>
             </div>
             <h4 className="text-base font-bold text-slate-900">
               22kW Standby Generator (Natural Gas vs. 500-Gal Propane)
@@ -518,23 +481,23 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             <p className="text-xs text-slate-600 leading-relaxed">
               Automatic transfer switch powers entire 2,800-sq-ft residence during an extended 5-day grid outage.
             </p>
-            <div className="space-y-1.5 text-xs font-mono bg-white p-3 rounded border border-slate-200 text-slate-800">
+            <div className="space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-800">
               <div>Average Diversified Load: 8,000 Watts (~36% capacity)</div>
               <div>Natural Gas Burn: 1.95 CCF/hr × 120 hrs = 234 CCF (23,400 cu ft)</div>
               <div>Propane Burn: 1.75 GPH × 120 hrs = 210 Gallons propane</div>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               A 500-gallon propane tank filled to 80% (400 gallons) easily sustains the complete 5-day blackout.
             </p>
           </div>
 
           {/* Scenario D */}
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2.5 py-0.5 rounded">
+              <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded">
                 Scenario D
               </span>
-              <span className="text-xs font-semibold text-slate-500">Critical Commercial EPS</span>
+              <span className="text-xs font-semibold text-slate-600">Critical Commercial EPS</span>
             </div>
             <h4 className="text-base font-bold text-slate-900">
               35kW Stationary Diesel Generator under NFPA 110 Class 48
@@ -542,13 +505,13 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             <p className="text-xs text-slate-600 leading-relaxed">
               Outpatient surgical clinic requires 48 hours of continuous emergency operation at 18kW average load.
             </p>
-            <div className="space-y-1.5 text-xs font-mono bg-white p-3 rounded border border-slate-200 text-slate-800">
+            <div className="space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-800">
               <div>Burn Rate at 50% Load: 1.55 GPH Diesel #2</div>
               <div>Base 48-Hour Burn: 48 hrs × 1.55 GPH = 74.4 Gallons</div>
               <div>133% NFPA 110 Mandate: 74.4 × 1.33 = 98.95 Gallons Net Usable</div>
               <div>Total Tank Specification: 120-Gallon belly sub-base fuel tank</div>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               A 120-gallon sub-base tank provides the required 99 gallons usable capacity while leaving reserve for sediment and expansion.
             </p>
           </div>
@@ -556,11 +519,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
       </div>
 
       {/* Section 7: Fuel Storage Safety, Stabilization & Maintenance */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-            <Wrench className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             7. Fuel Storage Safety, Chemical Stabilization and Maintenance
           </h3>
@@ -570,9 +530,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="flex items-center gap-2 text-rose-700 font-bold text-sm">
-              <Droplet className="w-4 h-4" />
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+            <div className="flex items-center gap-2 text-red-700 font-bold text-sm">
               <span>Gasoline Stabilization</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -586,9 +545,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
-              <Flame className="w-4 h-4" />
               <span>Propane Tank Integrity</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -602,9 +560,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
-              <ShieldCheck className="w-4 h-4" />
               <span>Diesel Fuel Polishing</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -620,9 +577,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Wrench className="w-4 h-4 text-slate-700" />
               <span>Engine Oil Inspection Intervals</span>
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -633,9 +589,8 @@ export const GeneratorFuelGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
               <span>Preventing Diesel Wet Stacking</span>
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

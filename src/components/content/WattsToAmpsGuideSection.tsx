@@ -17,7 +17,7 @@ export const WattsToAmpsGuideSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-6 text-slate-800">
       <div className="space-y-3">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Choosing a Breaker and Wire From the Amps
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -40,14 +40,14 @@ export const WattsToAmpsGuideSection: React.FC = () => {
         </li>
       </ol>
 
-      <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-2">
+      <div className="p-5 rounded-lg border border-slate-200 bg-white shadow-sm space-y-2">
         <h3 className="text-base font-bold text-slate-900">Motor loads draw more than watts divided by volts</h3>
         <p className="text-sm text-slate-600 leading-relaxed">
           A 1,800W air conditioner on 120V draws {rvAcUnity.currentAmps.toFixed(2)} A at PF 1.0 but {rvAc.currentAmps.toFixed(2)} A at PF 0.85. That is over a 15A breaker, so enter the nameplate power factor before choosing a circuit.
         </p>
       </div>
 
-      <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-blue-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 text-sm text-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span>Need the other direction, from a 15A or 20A breaker to the watts it can carry?</span>
         <Link
           href="/how-many-watts-can-a-15-amp-or-20-amp-circuit-handle"

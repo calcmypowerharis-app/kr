@@ -1,19 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import {
-  Zap,
-  Calculator,
-  Activity,
-  ShieldCheck,
-  AlertTriangle,
-  Layers,
-  Wrench,
-  Gauge,
-  Cpu,
-  BarChart3,
-  Flame,
-  CheckCircle2,
-} from "lucide-react";
 
 interface NemaMotorRow {
   hp: number;
@@ -204,11 +190,10 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-12 text-slate-800">
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold uppercase tracking-wider">
-          <Zap className="w-3.5 h-3.5" />
+        <div className="text-sm font-medium text-slate-600">
           <span>Polyphase Engineering &amp; Power Distribution Standards</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Three-Phase Electrical Engineering Guide: Delta vs. Wye, Motor Circuits &amp; Harmonics
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -220,11 +205,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
       </div>
 
       {/* Section 1: US Commercial & Industrial Three-Phase Systems */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-            <Layers className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             1. US Commercial and Industrial Three-Phase Distribution Systems
           </h3>
@@ -236,7 +218,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           The table below outlines nominal line-to-line and line-to-neutral ratings, transformer secondary grounding methods, and typical facility applications across North America.
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -261,7 +243,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
                 <td className="py-2.5 px-3 font-semibold text-slate-900">240V</td>
                 <td className="py-2.5 px-3">3-Wire Delta</td>
                 <td className="py-2.5 px-3 font-mono">240 V RMS</td>
-                <td className="py-2.5 px-3 font-mono text-slate-400">None (No neutral)</td>
+                <td className="py-2.5 px-3 font-mono text-slate-600">None (No neutral)</td>
                 <td className="py-2.5 px-3">Ungrounded or Corner-Grounded</td>
                 <td className="py-2.5 px-3 text-slate-600">Heavy industrial motor shops, fabrication, rural irrigation</td>
               </tr>
@@ -269,7 +251,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
                 <td className="py-2.5 px-3 font-semibold text-slate-900">120/240V</td>
                 <td className="py-2.5 px-3">4-Wire High-Leg Delta</td>
                 <td className="py-2.5 px-3 font-mono">240 V RMS</td>
-                <td className="py-2.5 px-3 font-mono text-amber-700 font-semibold">120V / 208V Wild</td>
+                <td className="py-2.5 px-3 font-mono text-slate-700 font-semibold">120V / 208V Wild</td>
                 <td className="py-2.5 px-3">Center-Tapped on Phase A-C</td>
                 <td className="py-2.5 px-3 text-slate-600">Small manufacturing plants with combined power and lighting</td>
               </tr>
@@ -295,11 +277,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
       </div>
 
       {/* Section 2: Delta vs. Wye Vector Derivation & High-Leg Delta */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-            <Calculator className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             2. Delta vs. Wye Mathematical Derivation and Vector Geometry
           </h3>
@@ -308,7 +287,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           The relationship between line-to-line voltage and line-to-neutral voltage in a three-phase Wye system is derived from phasor trigonometry. In a balanced system, the three phase voltages are separated by 120 electrical degrees:
         </p>
 
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 font-mono text-xs sm:text-sm text-slate-900 space-y-1.5">
+        <div className="bg-slate-50 rounded-lg p-4 border border-slate-200 font-mono text-xs sm:text-sm text-slate-900 space-y-1.5">
           <div>V_A = V_LN ∠ 0° = V_LN (1.0 + j0.0)</div>
           <div>V_B = V_LN ∠ -120° = V_LN (-0.5 - j0.8660)</div>
           <div>V_AB = V_A - V_B = V_LN [1.0 - (-0.5) + j(0 - (-0.8660))] = V_LN (1.5 + j0.8660)</div>
@@ -323,9 +302,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
         </p>
 
         {/* High-Leg Delta Callout Card */}
-        <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-5 space-y-3">
-          <div className="flex items-center gap-2 font-bold text-amber-950 text-sm sm:text-base">
-            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-5 space-y-3">
+          <div className="flex items-center gap-2 font-bold text-amber-900 text-sm sm:text-base">
             <span>High-Leg Delta 208V Wild Leg Hazard (NEC 110.15)</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -334,7 +312,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             Because Phase B sits geometrically opposite the center tap, the voltage between Phase B and neutral calculates to:
           </p>
-          <div className="bg-white p-2.5 rounded border border-amber-200 font-mono text-xs text-amber-950 font-bold">
+          <div className="bg-white p-2.5 rounded-lg border border-amber-200 font-mono text-xs text-amber-900 font-bold">
             V_B-N = √((240)² - (120)²) = √(57,600 - 14,400) = √43,200 ≈ 207.85 Volts
           </div>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -346,9 +324,6 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
       {/* Section 3: Master NEMA Design B Motor Sizing Table */}
       <div className="space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-            <Gauge className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             3. Master NEMA Design B Motor Sizing Table (5 HP to 200 HP)
           </h3>
@@ -360,7 +335,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           To calculate electrical full-load current (FLA), divide shaft power by operating efficiency and power factor. The reference table below details electrical parameters, locked-rotor inrush current, and minimum conductor ampacities based on NEC Table 430.250.
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -386,7 +361,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
                   <td className="py-2.5 px-3 font-mono">{row.fla208v}</td>
                   <td className="py-2.5 px-3 font-mono">{row.fla240v}</td>
                   <td className="py-2.5 px-3 font-mono font-semibold text-blue-700">{row.fla480v}</td>
-                  <td className="py-2.5 px-3 font-mono text-rose-700 font-semibold">{row.lra480v}</td>
+                  <td className="py-2.5 px-3 font-mono text-red-700 font-semibold">{row.lra480v}</td>
                   <td className="py-2.5 px-3 font-mono text-emerald-700 font-semibold">{row.minWireAmpacity}</td>
                   <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{row.maxBreaker480v}</td>
                 </tr>
@@ -394,17 +369,14 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           FLA values conform to NEC Table 430.250 for squirrel-cage induction motors operating at standard 1,800 RPM synchronous speeds. LRA values reflect NEMA Code G locked-rotor standards.
         </p>
       </div>
 
       {/* Section 4: NEC Article 430 Motor Branch Circuit Sizing & Worked Example */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-purple-50 text-purple-600 rounded-lg">
-            <Wrench className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             4. NEC Article 430 Motor Branch Circuit Sizing and Worked Example
           </h3>
@@ -414,7 +386,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
             <div className="font-bold text-slate-900 text-sm">Part 1: Branch Conductors</div>
             <div className="text-xs text-blue-700 font-mono font-semibold">NEC Section 430.22</div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -422,7 +394,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
             <div className="font-bold text-slate-900 text-sm">Part 2: Overload Protection</div>
             <div className="text-xs text-blue-700 font-mono font-semibold">NEC Section 430.32</div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -430,7 +402,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
             <div className="font-bold text-slate-900 text-sm">Part 3: Short-Circuit Protection</div>
             <div className="text-xs text-blue-700 font-mono font-semibold">NEC Table 430.52</div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -438,7 +410,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
             <div className="font-bold text-slate-900 text-sm">Part 4: Disconnecting Means</div>
             <div className="text-xs text-blue-700 font-mono font-semibold">NEC 430.109 / 430.110</div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -448,32 +420,29 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
         </div>
 
         {/* Worked Walkthrough Card */}
-        <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+        <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 space-y-3">
           <h4 className="text-base font-bold text-slate-900">
             Worked Engineering Walkthrough: 30 HP 480V Commercial Chiller Motor
           </h4>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Consider a 30 HP, 480V, 3-phase commercial chiller motor with a nameplate FLA of 36.5 Amps and a 1.15 service factor.
           </p>
-          <div className="space-y-2 text-xs font-mono bg-white p-4 rounded border border-slate-200 text-slate-800">
+          <div className="space-y-2 text-xs font-mono bg-slate-50 p-4 rounded-lg border border-slate-200 text-slate-800">
             <div>Step 1 (Table FLA): NEC Table 430.250 establishes standard 30 HP 480V motor FLA as 40.0 Amps.</div>
             <div>Step 2 (Conductors): 40.0 A × 125% = 50.0 Amps minimum ampacity. Selecting 75°C THHN copper requires 6 AWG (rated 65 Amps).</div>
             <div>Step 3 (Overload): 36.5 A nameplate × 125% = 45.6 Amps maximum overload trip setting.</div>
             <div>Step 4 (Breaker): 40.0 A × 250% = 100.0 Amps. Selecting a standard 100A 3-pole inverse-time thermal-magnetic circuit breaker.</div>
             <div>Step 5 (Disconnect): 40.0 A × 115% = 46.0 Amps. Requires a 60A / 30 HP rated heavy-duty fused safety switch.</div>
           </div>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed">
             Verify voltage drop across the feeder run with our <Link href="/voltage-drop-calculator" className="text-blue-600 hover:underline font-semibold">voltage drop calculator</Link> to ensure voltage loss remains below 3% under continuous full load.
           </p>
         </div>
       </div>
 
       {/* Section 5: Unbalanced Phase Loads & Triplen Harmonics */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-rose-50 text-rose-600 rounded-lg">
-            <Activity className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             5. Unbalanced Loads, Neutral Return Currents and Triplen Harmonics
           </h3>
@@ -485,7 +454,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           However, real commercial facilities connect single-phase branch circuits unevenly across phases, creating current unbalance. The return current flowing through the neutral conductor is determined by vector summation:
         </p>
 
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 font-mono text-center text-xs sm:text-sm text-slate-900 font-bold">
+        <div className="bg-slate-50 rounded-lg p-4 border border-slate-200 font-mono text-center text-xs sm:text-sm text-slate-900 font-bold">
           I_Neutral = √(I_A² + I_B² + I_C² - (I_A × I_B + I_B × I_C + I_C × I_A))
         </div>
 
@@ -494,9 +463,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
         </p>
 
         {/* Harmonics Sub-card */}
-        <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+        <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 space-y-3">
           <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Flame className="w-4 h-4 text-rose-600" />
             <span>Zero-Sequence Triplen Harmonics and 200% Neutral Sizing</span>
           </h4>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -508,7 +476,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Unlike fundamental 60 Hz currents that cancel at 120-degree phase angles, third harmonic currents (180 Hz) are in-phase with one another. Triplen harmonics sum arithmetically inside the neutral conductor:
           </p>
-          <div className="bg-white p-2.5 rounded border border-slate-200 font-mono text-xs text-rose-950 font-bold">
+          <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-mono text-xs text-red-800 font-bold">
             I_Neutral(triplen) = 3 × I_Phase(3rd harmonic)
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -518,11 +486,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
       </div>
 
       {/* Section 6: Power Factor Correction Capacitors & Utility Economics */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-cyan-50 text-cyan-600 rounded-lg">
-            <BarChart3 className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             6. Power Factor Correction Capacitors and Utility Demand Economics
           </h3>
@@ -535,9 +500,9 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <h4 className="text-sm font-bold text-slate-900">Capacitor Bank Sizing Equation</h4>
-            <div className="text-xs font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800">
+            <div className="text-xs font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-slate-800">
               Q_cap (kVAR) = P (kW) × (tan(θ₁) - tan(θ₂))
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -545,9 +510,9 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
             <h4 className="text-sm font-bold text-slate-900">Conductor Thermal Loss Reduction</h4>
-            <div className="text-xs font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800">
+            <div className="text-xs font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-slate-800">
               Loss Reduction % = (1 - (PF₁ ÷ PF₂)²) × 100%
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -562,11 +527,8 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
       </div>
 
       {/* Section 7: Field Power Measurement & Two-Wattmeter Method */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-            <Cpu className="w-5 h-5" />
-          </div>
           <h3 className="text-xl font-bold text-slate-900">
             7. Field Power Measurement: Blondel&apos;s Theorem and Two-Wattmeter Method
           </h3>
@@ -578,7 +540,7 @@ export const ThreePhasePowerGuideSection: React.FC = () => {
           In a 3-wire system (Delta or ungrounded Wye without neutral), exactly two wattmeters are sufficient to measure total real power and calculate load power factor using the Aron two-wattmeter method:
         </p>
 
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 font-mono text-xs sm:text-sm text-slate-900 space-y-1.5">
+        <div className="bg-slate-50 rounded-lg p-4 border border-slate-200 font-mono text-xs sm:text-sm text-slate-900 space-y-1.5">
           <div>P_Total = P₁ + P₂</div>
           <div>P₁ = V_AC × I_A × cos(30° - θ)</div>
           <div>P₂ = V_BC × I_B × cos(30° + θ)</div>

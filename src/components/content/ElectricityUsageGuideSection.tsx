@@ -1,5 +1,4 @@
 import React from "react";
-import { Activity, AlertTriangle, ShieldCheck } from "lucide-react";
 import {
   PRESET_APPLIANCE_LIBRARY,
   calculateApplianceEnergy,
@@ -48,7 +47,7 @@ export const ElectricityUsageGuideSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-10 text-slate-800">
       <div className="space-y-4">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           How Many kWh Do Common Appliances Use?
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -57,7 +56,7 @@ export const ElectricityUsageGuideSection: React.FC = () => {
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
         <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
           <thead className="bg-slate-50 text-slate-700 font-bold">
             <tr>
@@ -90,9 +89,8 @@ export const ElectricityUsageGuideSection: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-white space-y-3">
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-amber-600" />
             <span>Cycling loads</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -101,9 +99,8 @@ export const ElectricityUsageGuideSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-white space-y-3">
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-600" />
             <span>Standby power</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -114,9 +111,8 @@ export const ElectricityUsageGuideSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-6 rounded-2xl border border-blue-200 bg-blue-50/50 space-y-3">
+      <div className="p-6 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 space-y-3">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-blue-600" />
           <span>Where to find real wattage</span>
         </h3>
         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">

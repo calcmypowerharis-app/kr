@@ -3,21 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Battery,
-  BatteryCharging,
-  Zap,
-  Plug,
   ArrowRight,
-  ShieldAlert,
-  Info,
-  Sliders,
-  Cpu,
-  CheckCircle2,
-  Clock,
-  HelpCircle,
   Calculator,
-  Flame,
-  Thermometer,
-  Sun,
 } from "lucide-react";
 import {
   generateArticleSchema,
@@ -175,7 +162,7 @@ export default function BatteryAmpHoursExplainedPage() {
         {/* Breadcrumb Context */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -203,12 +190,11 @@ export default function BatteryAmpHoursExplainedPage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-900 font-semibold">
                   Battery Engineering
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>9 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -219,7 +205,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 What Does Ah Mean on a Battery? Amp-Hours Explained
               </h1>
 
@@ -269,28 +255,27 @@ export default function BatteryAmpHoursExplainedPage() {
               </ul>
 
               {/* Direct AEO Summary Callout */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 space-y-4 shadow-sm">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
-                  <Zap className="w-5 h-5 text-blue-600" />
                   <h3>Three Core Facts About Battery Amp-Hours</h3>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block">1. Ah is Charge, Not Energy</span>
                     <p className="text-slate-600 leading-relaxed">
                       Amp-hours measure the total volume of electrical charge. To calculate actual work or energy (Watt-hours), you must multiply Ah by the battery operating voltage.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block">2. Usable Ah Depends on Chemistry</span>
                     <p className="text-slate-600 leading-relaxed">
                       A lead-acid battery only provides roughly 50% safe depth of discharge (50 usable Ah per 100Ah pack), whereas Lithium Iron Phosphate (LiFePO4) safely yields 80% to 90% (80 to 90 usable Ah).
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block">3. Discharge Speed Affects Delivery</span>
                     <p className="text-slate-600 leading-relaxed">
                       Lead-acid capacity ratings are standardized at a slow 20-hour rate (C/20). Heavy current draws trigger Peukert losses that cut delivered capacity by 20% to 40%.
@@ -311,7 +296,7 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-lg border border-slate-200">
                   <thead className="bg-slate-100 text-slate-900 border-b border-slate-200">
                     <tr>
                       <th className="p-3 font-bold">Metric</th>
@@ -380,9 +365,8 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
-                    <Zap className="w-4 h-4 text-amber-500" />
                     <span>Amps (A) = Speedometer</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -390,9 +374,8 @@ export default function BatteryAmpHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
-                    <BatteryCharging className="w-4 h-4 text-emerald-600" />
                     <span>Amp-Hours (Ah) = Fuel Gauge</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -417,7 +400,7 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-2">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm space-y-2">
                   <div className="font-bold text-slate-900 text-base">
                     Example: AA Rechargeable Cell vs. 12V Deep Cycle Marine Battery vs. 48V Solar Bank
                   </div>
@@ -467,38 +450,38 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               {/* Formula Card */}
-              <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-4 shadow-md">
-                <div className="text-xs uppercase tracking-wider text-blue-400 font-bold">
+              <div className="bg-slate-50 border border-slate-200 text-slate-900 rounded-lg p-6 space-y-4 shadow-sm">
+                <div className="text-xs text-slate-600 font-bold">
                   Governing Energy Conversion Formulas
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                    <span className="text-xs text-slate-400 block">Convert Ah to Watt-Hours:</span>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-emerald-400">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
+                    <span className="text-xs text-slate-600 block">Convert Ah to Watt-Hours:</span>
+                    <div className="text-xl sm:text-2xl font-mono font-bold text-slate-900">
                       Wh = Ah × V
                     </div>
-                    <span className="text-xs text-slate-400 block pt-1">
+                    <span className="text-xs text-slate-600 block pt-1">
                       Watt-hours = Amp-hours × Nominal Voltage
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                    <span className="text-xs text-slate-400 block">Convert Watt-Hours to Ah:</span>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-blue-400">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
+                    <span className="text-xs text-slate-600 block">Convert Watt-Hours to Ah:</span>
+                    <div className="text-xl sm:text-2xl font-mono font-bold text-slate-600">
                       Ah = Wh ÷ V
                     </div>
-                    <span className="text-xs text-slate-400 block pt-1">
+                    <span className="text-xs text-slate-600 block pt-1">
                       Amp-hours = Watt-hours ÷ Nominal Voltage
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span>Need to convert Ah to Wh and calculate usable energy for your specific battery?</span>
                   <Link
                     href="/battery-capacity-calculator"
-                    className="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:text-emerald-300 transition"
+                    className="inline-flex items-center gap-1.5 font-bold text-slate-900 hover:text-emerald-300 transition"
                   >
                     <span>Open Battery Capacity Calculator</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -515,7 +498,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 </p>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-lg border border-slate-200">
                     <thead className="bg-slate-100 text-slate-900 border-b border-slate-200">
                       <tr>
                         <th className="p-3 font-bold">System Voltage</th>
@@ -577,18 +560,17 @@ export default function BatteryAmpHoursExplainedPage() {
                 Let us examine the single most common battery setup in North America: a <strong>12V 100Ah deep-cycle battery</strong> powering household AC electronics through an inverter.
               </p>
 
-              <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
-                <div className="font-bold text-blue-900 text-base flex items-center gap-2">
-                  <Calculator className="w-5 h-5 text-blue-600" />
+              <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
+                <div className="font-bold text-slate-900 text-base flex items-center gap-2">
                   <span>The Theoretical Math</span>
                 </div>
-                <p className="text-sm text-blue-900 leading-relaxed font-mono">
+                <p className="text-sm text-slate-900 leading-relaxed font-mono">
                   12 Volts × 100 Amp-hours = 1,200 Watt-hours (Wh)
                 </p>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   If you connect a 100-Watt appliance (such as an office computer monitor, internet router, and LED desk lamp), simple theoretical division suggests:
                 </p>
-                <p className="text-sm text-blue-900 font-mono font-bold">
+                <p className="text-sm text-slate-900 font-mono font-bold">
                   1,200 Watt-hours ÷ 100 Watts = 12 Hours of Runtime
                 </p>
               </div>
@@ -601,7 +583,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 In the real world, you will not get 12 hours of runtime from a 12V 100Ah battery running a 100W load. Depending on chemistry and inverter efficiency (85% to 90%), delivered runtime ranges from 5.1 to 5.4 hours for lead-acid and 9.2 to 9.7 hours for LiFePO4 lithium.
               </p>
 
-              <p className="text-xs sm:text-sm text-slate-600 bg-blue-50/70 p-4 rounded-xl border border-blue-200 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-200 leading-relaxed">
                 For a detailed appliance-by-appliance breakdown covering refrigerators, TVs, laptops, CPAP machines, and continuous AC loads, see our sizing guide for{" "}
                 <Link
                   href="/how-long-will-a-100ah-battery-last"
@@ -625,12 +607,12 @@ export default function BatteryAmpHoursExplainedPage() {
 
               <div className="space-y-4 pt-2">
                 {/* Factor 1: Depth of Discharge */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 text-base">
                       1. Depth of Discharge (DoD) Limits
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-900">
                       Major Factor
                     </span>
                   </div>
@@ -648,12 +630,12 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Factor 2: Peukert Effect */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 text-base">
                       2. Peukert&apos;s Law &amp; Discharge Rate (C-Rating)
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                    <span className="text-xs font-semibold text-slate-600">
                       Discharge Rate
                     </span>
                   </div>
@@ -672,12 +654,12 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Factor 3: Inverter Efficiency */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 text-base">
                       3. Inverter DC-to-AC Conversion Losses
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-blue-700">
                       8% to 15% Loss
                     </span>
                   </div>
@@ -693,12 +675,12 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Factor 4: Temperature */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 text-base">
                       4. Ambient Operating Temperature
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-blue-700">
                       Thermal Factor
                     </span>
                   </div>
@@ -715,7 +697,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Factor 5: Voltage Sag & Inverter Cutoff */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 text-base">
                       5. Terminal Voltage Sag &amp; Low-Voltage Disconnect (LVD)
@@ -734,17 +716,17 @@ export default function BatteryAmpHoursExplainedPage() {
               </div>
 
               {/* Realistic Runtime Calculation Summary */}
-              <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-3 mt-6">
-                <div className="text-xs uppercase tracking-wider text-emerald-400 font-bold">
+              <div className="bg-slate-50 border border-slate-200 text-slate-900 rounded-lg p-6 space-y-3 mt-6">
+                <div className="text-xs text-slate-900 font-bold">
                   The Realistic Runtime Comparison for a 100W Load on a 12V 100Ah Battery
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 space-y-2">
-                    <div className="font-bold text-slate-100 text-base">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2">
+                    <div className="font-bold text-slate-900 text-base">
                       Lead-Acid / AGM Battery (50% DoD)
                     </div>
-                    <ul className="space-y-1 text-slate-300 font-mono text-xs">
+                    <ul className="space-y-1 text-slate-600 font-mono text-xs">
                       <li>Nominal Energy: 1,200 Wh</li>
                       <li>Safe Usable Energy (50%): 600 Wh</li>
                       <li>Inverter Efficiency (85% to 90%): 600 × (0.85 to 0.90) = 510 to 540 Wh</li>
@@ -752,11 +734,11 @@ export default function BatteryAmpHoursExplainedPage() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 space-y-2">
-                    <div className="font-bold text-slate-100 text-base">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2">
+                    <div className="font-bold text-slate-900 text-base">
                       LiFePO4 Lithium Battery (90% DoD)
                     </div>
-                    <ul className="space-y-1 text-slate-300 font-mono text-xs">
+                    <ul className="space-y-1 text-slate-600 font-mono text-xs">
                       <li>Nominal Energy: 1,200 Wh</li>
                       <li>Safe Usable Energy (90%): 1,080 Wh</li>
                       <li>Inverter Efficiency (85% to 90%): 1,080 × (0.85 to 0.90) = 918 to 972 Wh</li>
@@ -765,7 +747,7 @@ export default function BatteryAmpHoursExplainedPage() {
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-400 pt-1">
+                <p className="text-xs text-slate-600 pt-1">
                   The LiFePO4 battery delivers <strong>nearly 80% longer real-world runtime</strong> (9.2 to 9.7 hours vs. 5.1 to 5.4 hours) from the same 100Ah nameplate rating due to higher usable depth of discharge and reduced voltage sag.
                 </p>
               </div>
@@ -785,7 +767,7 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-lg border border-slate-200">
                   <thead className="bg-slate-100 text-slate-900 border-b border-slate-200">
                     <tr>
                       <th className="p-3 font-bold">Parameter</th>
@@ -799,37 +781,37 @@ export default function BatteryAmpHoursExplainedPage() {
                       <td className="p-3 font-semibold text-slate-900">Recommended Safe DoD</td>
                       <td className="p-3 font-mono">50%</td>
                       <td className="p-3 font-mono">50% to 60%</td>
-                      <td className="p-3 font-mono font-bold text-emerald-600">80% to 95%</td>
+                      <td className="p-3 font-mono font-bold text-emerald-700">80% to 95%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Usable Energy per 100Ah (12V)</td>
                       <td className="p-3 font-mono">600 Wh</td>
                       <td className="p-3 font-mono">600 to 720 Wh</td>
-                      <td className="p-3 font-mono font-bold text-emerald-600">960 to 1,140 Wh</td>
+                      <td className="p-3 font-mono font-bold text-emerald-700">960 to 1,140 Wh</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Cycle Life (to 80% original cap)</td>
                       <td className="p-3">300 to 500 cycles</td>
                       <td className="p-3">500 to 800 cycles</td>
-                      <td className="p-3 font-bold text-emerald-600">3,000 to 5,000+ cycles</td>
+                      <td className="p-3 font-bold text-emerald-700">3,000 to 5,000+ cycles</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Typical Weight (12V 100Ah)</td>
                       <td className="p-3">60 to 68 lbs</td>
                       <td className="p-3">62 to 72 lbs</td>
-                      <td className="p-3 font-bold text-emerald-600">24 to 28 lbs</td>
+                      <td className="p-3 font-bold text-emerald-700">24 to 28 lbs</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Peukert Sensitivity</td>
                       <td className="p-3 text-red-600 font-semibold">High (1.20 to 1.30)</td>
-                      <td className="p-3 text-amber-600 font-semibold">Moderate (1.15 to 1.25)</td>
-                      <td className="p-3 text-emerald-600 font-semibold">Very Low (1.02 to 1.05)</td>
+                      <td className="p-3 text-slate-900 font-semibold">Moderate (1.15 to 1.25)</td>
+                      <td className="p-3 text-emerald-700 font-semibold">Very Low (1.02 to 1.05)</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Round-Trip Efficiency</td>
                       <td className="p-3 font-mono">75% to 80%</td>
                       <td className="p-3 font-mono">80% to 85%</td>
-                      <td className="p-3 font-mono font-bold text-emerald-600">92% to 98%</td>
+                      <td className="p-3 font-mono font-bold text-emerald-700">92% to 98%</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Routine Maintenance</td>
@@ -839,9 +821,9 @@ export default function BatteryAmpHoursExplainedPage() {
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Off-Gassing / Ventilation</td>
-                      <td className="p-3 text-amber-700">Releases explosive H2 gas</td>
+                      <td className="p-3 text-slate-900">Releases explosive H2 gas</td>
                       <td className="p-3">VRLA sealed, rare off-gas</td>
-                      <td className="p-3 font-bold text-emerald-600">Zero off-gassing (safe indoors)</td>
+                      <td className="p-3 font-bold text-emerald-700">Zero off-gassing (safe indoors)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -860,9 +842,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
               <div className="space-y-4 pt-2">
                 {/* Application 1: UPS Backup */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-2 text-base">
-                    <Cpu className="w-5 h-5 text-blue-600" />
                     <span>1. Uninterruptible Power Supply (UPS) Runtime</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -877,9 +858,8 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Application 2: RV Boondocking */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-2 text-base">
-                    <Sliders className="w-5 h-5 text-indigo-600" />
                     <span>2. RV &amp; Camper Van Boondocking DC Budgets</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -901,9 +881,8 @@ export default function BatteryAmpHoursExplainedPage() {
                 </div>
 
                 {/* Application 3: Solar Storage Bank */}
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-2 text-base">
-                    <Zap className="w-5 h-5 text-amber-500" />
                     <span>3. Off-Grid Solar Energy Storage Bank</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -923,54 +902,54 @@ export default function BatteryAmpHoursExplainedPage() {
               </h2>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Mistake 1: Confusing Starting Batteries (CCA) with Deep-Cycle Batteries (Ah)
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Starting batteries feature thin plates designed to deliver high burst current (CCA) for a few seconds to crank an engine. They lack Amp-hour ratings and fail quickly under cyclic loads.
                   </p>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Deep-cycle batteries use thick solid plates or lithium cells engineered specifically for sustained discharge over many hours.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Mistake 2: Discharging Lead-Acid Batteries Down to 0%
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     A completely drained lead-acid battery does not measure 0 Volts; an open-circuit voltage below 10.5V indicates a 100% discharged battery.
                   </p>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Repeatedly discharging lead-acid batteries past 50% DoD causes permanent sulfation that can destroy capacity in 50 to 100 cycles instead of the expected 500.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Mistake 3: Forgetting Inverter No-Load Idle Consumption
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Even with no loads plugged in, an idle inverter consumes continuous background power (typically 1.0 to 2.5 Amps at 12V DC, or 12W to 30W).
                   </p>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Leaving an inverter running continuously drains 24 to 60 Amp-hours per day solely to power its internal standby circuitry.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Mistake 4: Mismatching Series and Parallel Battery Wiring
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Wiring two 12V 100Ah batteries in parallel doubles capacity to 200Ah at 12V (2,400Wh). Wiring them in series doubles voltage to 24V while capacity remains 100Ah (2,400Wh).
                   </p>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-900 leading-relaxed">
                     Total stored energy is identical across both setups, but operating voltages and inverter requirements are completely different. Learn step-by-step connection formulas and busbar balancing rules in our complete guide to{" "}
                     <Link
                       href="/battery-capacity-calculator"
-                      className="font-medium text-amber-950 underline underline-offset-2 hover:text-amber-800"
+                      className="font-medium text-slate-900 underline underline-offset-2 hover:text-blue-700"
                     >
                       how to calculate amp-hours of a battery bank
                     </Link>
@@ -982,24 +961,23 @@ export default function BatteryAmpHoursExplainedPage() {
 
             {/* Section 11: Interactive Calculator Bridge */}
             <section id="calculator-bridge" className="space-y-4 scroll-mt-24">
-              <div className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg border border-blue-800">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
-                  <Calculator className="w-4 h-4 text-emerald-400" />
+              <div className="bg-white border-l-4 border-l-blue-600 text-slate-900 rounded-lg p-6 sm:p-8 space-y-4 shadow-sm border border-slate-200">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
                   <span>Free Engineering Calculator</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                   Calculate Your Battery Backup Runtime Hours
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                   Skip the manual math. Our interactive UPS Battery Backup Calculator uses published engineering formulas to factor in appliance wattage, battery voltage, Amp-hour capacity, chemistry depth of discharge (DoD), and inverter conversion efficiency.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href="/ups-battery-backup-calculator"
-                    className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-md"
+                    className="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-sm"
                   >
                     <span>Open UPS Battery Runtime Calculator</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1007,14 +985,14 @@ export default function BatteryAmpHoursExplainedPage() {
 
                   <Link
                     href="/watts-to-amps-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-600 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-200"
                   >
                     <span>Watts to Amps Calculator</span>
                   </Link>
 
                   <Link
                     href="/amps-to-watts-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-600 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-200"
                   >
                     <span>Amps to Watts Calculator</span>
                   </Link>
@@ -1033,9 +1011,8 @@ export default function BatteryAmpHoursExplainedPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2">
+                <div className="p-4 rounded-lg bg-red-50 border border-red-200 space-y-2">
                   <div className="font-bold text-red-900 flex items-center gap-1.5 text-base">
-                    <ShieldAlert className="w-4 h-4 text-red-600" />
                     <span>Overcurrent Protection (Fusing)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-red-900 leading-relaxed">
@@ -1046,9 +1023,8 @@ export default function BatteryAmpHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 space-y-2">
                   <div className="font-bold text-amber-900 flex items-center gap-1.5 text-base">
-                    <Flame className="w-4 h-4 text-amber-600" />
                     <span>Hydrogen Ventilation (Lead-Acid)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
@@ -1056,19 +1032,17 @@ export default function BatteryAmpHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
-                  <div className="font-bold text-blue-900 flex items-center gap-1.5 text-base">
-                    <Cpu className="w-4 h-4 text-blue-600" />
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                  <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
                     <span>Battery Management System (BMS)</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-blue-900 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-900 leading-relaxed">
                     Never use lithium batteries that lack an internal or external Battery Management System. The BMS protects the cells against over-charging, over-discharging, over-current short circuits, high temperatures, and low-temperature charging.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
-                    <Thermometer className="w-4 h-4 text-slate-700" />
                     <span>Proper Cable Gauge Sizing</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -1087,7 +1061,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   Clear, practical answers to common questions about battery Amp-hour ratings and runtime calculations.
                 </p>
               </div>
@@ -1096,7 +1070,7 @@ export default function BatteryAmpHoursExplainedPage() {
                 {FAQ_DATA.map((faq, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition space-y-2"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 open:shadow-xs transition space-y-2"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4 text-base sm:text-lg">
                       <span>{faq.question}</span>
@@ -1117,18 +1091,15 @@ export default function BatteryAmpHoursExplainedPage() {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Related Power, Battery Backup &amp; Sizing Tools
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Explore companion calculators and residential power guides on CalcMyPower:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <Link
                   href="/battery-capacity-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Battery className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Battery Capacity &amp; Sizing Calculator
                   </h3>
@@ -1139,11 +1110,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/solar-battery-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Sun className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Solar Battery Calculator
                   </h3>
@@ -1154,11 +1122,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/ups-battery-backup-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <BatteryCharging className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     UPS Battery Backup Run-Time Calculator
                   </h3>
@@ -1169,11 +1134,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Cpu className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Watts to Amps Electrical Calculator
                   </h3>
@@ -1184,11 +1146,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/amps-to-watts-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Amps to Watts Electrical Calculator
                   </h3>
@@ -1199,11 +1158,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/what-is-a-watt-hour"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     What Is a Watt-Hour (Wh)?
                   </h3>
@@ -1214,11 +1170,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/what-size-generator-do-i-need-for-my-house"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Plug className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     What Size Generator Do I Need for My House?
                   </h3>
@@ -1229,11 +1182,8 @@ export default function BatteryAmpHoursExplainedPage() {
 
                 <Link
                   href="/how-long-will-a-100ah-battery-last"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Clock className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     How Long Will a 100Ah Battery Last?
                   </h3>
@@ -1245,7 +1195,7 @@ export default function BatteryAmpHoursExplainedPage() {
             </section>
 
             {/* Section 15: Authoritative Sources & References */}
-            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-500">
+            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-600">
               <h2 className="font-bold text-slate-700 text-sm">
                 Authoritative Sources &amp; References
               </h2>

@@ -29,16 +29,10 @@ import {
   type RelatedTool,
 } from "@/components/calculators/RelatedCalculators";
 import {
-  Zap,
-  BatteryCharging,
-  Sliders,
-  ShieldAlert,
   Plus,
   Trash2,
   ChevronDown,
   ChevronUp,
-  Cpu,
-  Info,
 } from "lucide-react";
 
 const INITIAL_SELECTED_APPLIANCES: SelectedInverterAppliance[] = [
@@ -318,7 +312,7 @@ export const InverterSizeCalculator: React.FC = () => {
         <div className="space-y-6">
           {/* Step 1: System DC Voltage Selection */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+            <label className="block text-xs font-bold text-slate-700">
               1. Battery Bank System Voltage (DC)
             </label>
             <div className="grid grid-cols-3 gap-3">
@@ -327,7 +321,7 @@ export const InverterSizeCalculator: React.FC = () => {
                   key={v}
                   type="button"
                   onClick={() => setSystemVoltage(v)}
-                  className={`py-2.5 px-2 sm:px-4 rounded-xl font-bold text-sm border transition flex flex-col items-center justify-center gap-1 ${
+                  className={`py-2.5 px-2 sm:px-4 rounded-lg font-bold text-sm border transition flex flex-col items-center justify-center gap-1 ${
                     systemVoltage === v
                       ? "bg-blue-600 text-white border-blue-600 shadow-sm"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -336,7 +330,7 @@ export const InverterSizeCalculator: React.FC = () => {
                 >
                   <span className="text-base">{v}V DC</span>
                   <span
-                    className={`text-[11px] font-medium text-center ${
+                    className={`text-xs font-medium text-center ${
                       systemVoltage === v ? "text-white" : "text-slate-600"
                     }`}
                   >
@@ -350,14 +344,14 @@ export const InverterSizeCalculator: React.FC = () => {
           {/* Step 2: Active Loads Summary */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label className="text-xs font-bold text-slate-700">
                 2. Active Electrical Loads ({selectedAppliances.length} Selected)
               </label>
               {selectedAppliances.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSelectedAppliances([])}
-                  className="text-xs font-semibold text-rose-600 hover:text-rose-700 transition"
+                  className="text-xs font-semibold text-red-600 hover:text-red-700 transition"
                 >
                   Clear All
                 </button>
@@ -365,11 +359,11 @@ export const InverterSizeCalculator: React.FC = () => {
             </div>
 
             {selectedAppliances.length === 0 ? (
-              <div className="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center text-sm text-slate-500">
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-center text-sm text-slate-600">
                 No active appliances selected. Add presets below or enter a custom appliance to calculate inverter requirements.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50">
+              <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden bg-slate-50/50">
                 {selectedAppliances.map((item) => (
                   <div
                     key={item.id}
@@ -379,10 +373,10 @@ export const InverterSizeCalculator: React.FC = () => {
                       <div className="font-semibold text-slate-900 text-sm truncate">
                         {item.name}
                       </div>
-                      <div className="text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+                      <div className="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
                         <span>Running: <strong className="text-slate-700">{item.runningWatts}W</strong></span>
                         {item.startingWatts > item.runningWatts && (
-                          <span>Surge: <strong className="text-amber-800">{item.startingWatts}W</strong></span>
+                          <span>Surge: <strong className="text-slate-900">{item.startingWatts}W</strong></span>
                         )}
                         <span>Total: <strong className="text-blue-600">{item.runningWatts * item.quantity}W</strong></span>
                       </div>
@@ -411,7 +405,7 @@ export const InverterSizeCalculator: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedAppliances((prev) => prev.filter((x) => x.id !== item.id))}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 transition ml-1"
+                        className="p-1.5 text-slate-400 hover:text-red-600 transition ml-1"
                         aria-label={`Remove ${item.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -426,7 +420,7 @@ export const InverterSizeCalculator: React.FC = () => {
           {/* Step 3: Add Appliance Presets */}
           <div className="space-y-3 pt-2 border-t border-slate-100">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label className="text-xs font-bold text-slate-700">
                 3. Add Standard US Appliances
               </label>
             </div>
@@ -448,7 +442,7 @@ export const InverterSizeCalculator: React.FC = () => {
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`px-2.5 py-1 rounded-lg font-medium transition ${
                     categoryFilter === cat.id
-                      ? "bg-slate-900 text-white"
+                      ? "bg-blue-600 text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -466,9 +460,9 @@ export const InverterSizeCalculator: React.FC = () => {
                     key={preset.id}
                     type="button"
                     onClick={() => handleAddPreset(preset)}
-                    className={`text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+                    className={`text-left p-2.5 rounded-lg border transition flex items-center justify-between gap-2 ${
                       isSelected
-                        ? "bg-blue-50/50 border-blue-200 hover:border-blue-300"
+                        ? "bg-blue-50 border-blue-200 hover:border-blue-300"
                         : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50"
                     }`}
                   >
@@ -476,10 +470,10 @@ export const InverterSizeCalculator: React.FC = () => {
                       <div className="text-xs font-semibold text-slate-900 truncate">
                         {preset.name}
                       </div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-xs text-slate-600">
                         {preset.defaultRunningWatts}W
                         {preset.hasMotorSurge && (
-                          <span className="text-amber-800 ml-1">
+                          <span className="text-slate-600 ml-1">
                             ({preset.defaultStartingWatts}W surge)
                           </span>
                         )}
@@ -497,14 +491,14 @@ export const InverterSizeCalculator: React.FC = () => {
           {/* Custom Appliance Form */}
           <form
             onSubmit={handleAddCustomAppliance}
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs"
+            className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5 text-xs"
           >
             <div className="font-semibold text-slate-800">Add Custom Appliance</div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
                 <label
                   htmlFor="custom-appliance-name"
-                  className="block text-[11px] font-medium text-slate-600 mb-0.5"
+                  className="block text-xs font-medium text-slate-600 mb-0.5"
                 >
                   Appliance Name
                 </label>
@@ -521,7 +515,7 @@ export const InverterSizeCalculator: React.FC = () => {
               <div>
                 <label
                   htmlFor="custom-running-watts"
-                  className="block text-[11px] font-medium text-slate-600 mb-0.5"
+                  className="block text-xs font-medium text-slate-600 mb-0.5"
                 >
                   Running Watts
                 </label>
@@ -539,7 +533,7 @@ export const InverterSizeCalculator: React.FC = () => {
               <div>
                 <label
                   htmlFor="custom-starting-watts"
-                  className="block text-[11px] font-medium text-slate-600 mb-0.5"
+                  className="block text-xs font-medium text-slate-600 mb-0.5"
                 >
                   Surge Watts
                 </label>
@@ -558,28 +552,27 @@ export const InverterSizeCalculator: React.FC = () => {
             <button
               type="submit"
               disabled={!customName.trim() || !customRunning}
-              className="w-full py-2 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-900 disabled:opacity-50 transition"
+              className="w-full py-2 bg-slate-900 text-white font-semibold rounded-lg hover:bg-slate-800 disabled:opacity-50 transition"
             >
               Add Custom Load
             </button>
           </form>
 
           {/* Advanced Electrical Parameters Accordion */}
-          <div className="border border-slate-200 rounded-xl overflow-hidden">
+          <div className="border border-slate-200 rounded-lg overflow-hidden">
             <button
               type="button"
               onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
-              className="w-full py-3 px-4 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-slate-700 transition"
+              className="w-full py-3 px-4 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs font-bold text-slate-700 transition"
               aria-expanded={isAdvancedOpen}
             >
               <div className="flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-slate-500" />
                 <span>Advanced Inverter &amp; Battery Settings</span>
               </div>
               {isAdvancedOpen ? (
-                <ChevronUp className="w-4 h-4 text-slate-500" />
+                <ChevronUp className="w-4 h-4 text-slate-600" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-slate-500" />
+                <ChevronDown className="w-4 h-4 text-slate-600" />
               )}
             </button>
 
@@ -603,7 +596,7 @@ export const InverterSizeCalculator: React.FC = () => {
                     className="w-full accent-blue-600"
                     aria-label="Continuous headroom factor"
                   />
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Recommended 25% safety buffer prevents running inverters at 100% capacity continuously.
                   </p>
                 </div>
@@ -626,7 +619,7 @@ export const InverterSizeCalculator: React.FC = () => {
                     className="w-full accent-blue-600"
                     aria-label="Inverter efficiency percentage"
                   />
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     High-grade pure sine wave inverters typically test between 88% and 94% efficiency under moderate loads.
                   </p>
                 </div>
@@ -642,7 +635,7 @@ export const InverterSizeCalculator: React.FC = () => {
                       onClick={() => setBatteryChemistry("lifepo4")}
                       className={`py-2 px-3 rounded-lg font-semibold border transition text-center ${
                         batteryChemistry === "lifepo4"
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                          ? "bg-blue-50 text-blue-700 border-blue-600"
                           : "bg-slate-50 text-slate-600 border-slate-200"
                       }`}
                     >
@@ -653,14 +646,14 @@ export const InverterSizeCalculator: React.FC = () => {
                       onClick={() => setBatteryChemistry("lead_acid")}
                       className={`py-2 px-3 rounded-lg font-semibold border transition text-center ${
                         batteryChemistry === "lead_acid"
-                          ? "bg-amber-50 text-amber-800 border-amber-300"
+                          ? "bg-blue-50 text-blue-700 border-blue-600"
                           : "bg-slate-50 text-slate-600 border-slate-200"
                       }`}
                     >
                       Lead-Acid / AGM (0.2C Safe)
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Lead-acid chemistry suffers severe Peukert capacity loss if discharged faster than 0.2C rate.
                   </p>
                 </div>
@@ -732,9 +725,8 @@ export const InverterSizeCalculator: React.FC = () => {
 
           {/* High Voltage Alert & Guidance */}
           {calculationResult.voltageOptimizationNotice && (
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed space-y-1">
-              <div className="font-bold flex items-center gap-1.5 text-amber-800">
-                <ShieldAlert className="w-4 h-4 shrink-0" />
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs leading-relaxed space-y-1">
+              <div className="font-bold flex items-center gap-1.5 text-slate-900">
                 <span>Voltage Stepping Recommendation</span>
               </div>
               <p>{calculationResult.voltageOptimizationNotice}</p>
@@ -742,19 +734,17 @@ export const InverterSizeCalculator: React.FC = () => {
           )}
 
           {/* Pure Sine Wave Recommendation Box */}
-          <div className="p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 space-y-2 text-xs">
-            <div className="flex items-center gap-2 text-emerald-400 font-bold">
-              <Cpu className="w-4 h-4" />
+          <div className="p-4 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 space-y-2 text-xs">
+            <div className="flex items-center gap-2 text-slate-900 font-bold">
               <span>Inverter Technology Recommendation</span>
             </div>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-600 leading-relaxed">
               {calculationResult.inverterTypeRecommendation}
             </p>
           </div>
 
           {/* Sizing Companion Note */}
-          <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
             <div className="space-y-1">
               <span className="font-bold">Next Step: Battery Bank & Solar Sizing</span>
               <p className="text-blue-800 leading-relaxed">

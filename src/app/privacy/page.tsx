@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Lock, Eye, Cookie, FileText, Mail, Info } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/seo/registry";
@@ -29,7 +28,7 @@ export default function PrivacyPolicyPage() {
         <header className="space-y-3 border-b border-slate-200 pb-6">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs font-medium text-slate-500"
+            className="flex items-center gap-2 text-xs font-medium text-slate-600"
           >
             <Link href="/" className="hover:text-blue-600 transition">
               Home
@@ -38,18 +37,17 @@ export default function PrivacyPolicyPage() {
             <span className="text-slate-800 font-semibold">Privacy Policy</span>
           </nav>
 
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
             Privacy Policy
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-600">
             Last Updated: October 14, 2026 • Effective Date: September 28, 2026
           </p>
         </header>
 
         {/* Core Privacy Highlights Card */}
-        <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-6 space-y-3">
-          <div className="flex items-center gap-2 text-blue-900 font-bold text-base">
-            <ShieldCheck className="w-5 h-5 text-blue-600" />
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 space-y-3">
+          <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
             <h2>Zero Personal Equipment Data Harvesting</h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -61,7 +59,6 @@ export default function PrivacyPolicyPage() {
           {/* Section 1 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Eye className="w-5 h-5 text-slate-700" />
               <span>1. Information We Collect</span>
             </h2>
             <p>
@@ -78,7 +75,6 @@ export default function PrivacyPolicyPage() {
           {/* Section 2 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Cookie className="w-5 h-5 text-slate-700" />
               <span>2. Cookies and Advertising Technologies</span>
             </h2>
             <p>
@@ -113,7 +109,6 @@ export default function PrivacyPolicyPage() {
           {/* Section 3 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-slate-700" />
               <span>3. Amazon Associates Affiliate Disclosure</span>
             </h2>
             <p>
@@ -130,7 +125,6 @@ export default function PrivacyPolicyPage() {
           {/* Section 4 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Lock className="w-5 h-5 text-slate-700" />
               <span>4. Your Privacy Rights (CCPA, CPRA &amp; GDPR)</span>
             </h2>
             <p>
@@ -155,7 +149,6 @@ export default function PrivacyPolicyPage() {
           {/* Section 5 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Info className="w-5 h-5 text-slate-700" />
               <span>5. External Links</span>
             </h2>
             <p>
@@ -169,13 +162,12 @@ export default function PrivacyPolicyPage() {
           {/* Section 6 */}
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Mail className="w-5 h-5 text-slate-700" />
               <span>6. Contact Information</span>
             </h2>
             <p>
               If you have questions regarding this Privacy Policy, cookie settings, or data practices, contact us at:
             </p>
-            <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm font-mono text-slate-800">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900">
               Email: contact@calcmypower.com
             </div>
             <p>

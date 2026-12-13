@@ -33,15 +33,7 @@ import {
   RelatedTool,
 } from "@/components/calculators/RelatedCalculators";
 import {
-  Zap,
-  Gauge,
-  Activity,
-  Sliders,
-  CheckCircle2,
   AlertTriangle,
-  Info,
-  ArrowRight,
-  HelpCircle,
   RotateCcw,
 } from "lucide-react";
 
@@ -260,10 +252,10 @@ export const ThreePhasePowerCalculator: React.FC = () => {
         <div className="space-y-6">
           {/* Mode Switcher */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 mb-2">
               Calculation Mode
             </label>
-            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-lg border border-slate-200">
               <button
                 type="button"
                 onClick={() => setMode("solve_power")}
@@ -292,14 +284,14 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           {/* Scenario Presets */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <p className="text-xs font-bold text-slate-700">
                 Common 3-Phase Equipment Presets
               </p>
               {activeScenarioId && (
                 <button
                   type="button"
                   onClick={() => setActiveScenarioId("")}
-                  className="text-[11px] text-blue-600 hover:underline flex items-center gap-1"
+                  className="text-xs text-blue-600 hover:underline flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" /> Clear preset
                 </button>
@@ -313,7 +305,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                     key={sc.id}
                     type="button"
                     onClick={() => handleSelectScenario(sc)}
-                    className={`p-2.5 text-left rounded-xl border transition flex flex-col justify-between ${
+                    className={`p-2.5 text-left rounded-lg border transition flex flex-col justify-between ${
                       isActive
                         ? "bg-blue-50/80 border-blue-500 shadow-sm"
                         : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50"
@@ -321,11 +313,11 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900">{sc.name}</span>
-                      <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                      <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
                         {sc.category}
                       </span>
                     </div>
-                    <span className="text-[11px] text-slate-500 mt-1">
+                    <span className="text-xs text-slate-600 mt-1">
                       {sc.voltage}V | {sc.currentAmps}A | PF {sc.powerFactor}
                     </span>
                   </button>
@@ -337,7 +329,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           {/* Voltage Selection Section */}
           <div className="space-y-3 pt-2 border-t border-slate-200">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-slate-700">
                 System Voltage &amp; Reference
               </label>
               <div className="flex items-center gap-1 text-xs">
@@ -483,7 +475,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           {/* Power Factor Section */}
           <div className="space-y-3 pt-2 border-t border-slate-200">
             <div className="flex items-center justify-between">
-              <label htmlFor="powerFactor" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <label htmlFor="powerFactor" className="block text-xs font-bold text-slate-700">
                 Power Factor (cos θ)
               </label>
               <span className="font-mono text-sm font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
@@ -520,9 +512,9 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                     setPowerFactor(item.val);
                     setActiveScenarioId("");
                   }}
-                  className={`text-[11px] px-2 py-1 rounded border transition ${
+                  className={`text-xs px-2 py-1 rounded border transition ${
                     powerFactor === item.val
-                      ? "bg-blue-50 border-blue-400 text-blue-700 font-bold"
+                      ? "bg-blue-600 border-blue-600 text-white font-bold"
                       : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                   }`}
                 >
@@ -530,7 +522,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-slate-500 leading-normal">
+            <p className="text-xs text-slate-600 leading-normal">
               Ratio of active real power (kW) to apparent power (kVA). Pure resistive loads have PF = 1.0; AC motors typically operate between 0.80 and 0.90.
             </p>
           </div>
@@ -540,10 +532,9 @@ export const ThreePhasePowerCalculator: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowMotorHelper(!showMotorHelper)}
-              className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left flex items-center justify-between transition text-xs font-semibold text-slate-800"
+              className="w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left flex items-center justify-between transition text-xs font-semibold text-slate-800"
             >
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-blue-600" />
                 <span>3-Phase Electric Motor Power Sizing Helper</span>
               </div>
               <span className="text-blue-600 text-xs font-medium">
@@ -552,7 +543,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
             </button>
 
             {showMotorHelper && (
-              <div className="p-4 mt-2 bg-blue-50/50 rounded-xl border border-blue-200/80 space-y-3 text-xs">
+              <div className="p-4 mt-2 bg-blue-50/50 rounded-lg border border-blue-200/80 space-y-3 text-xs">
                 <p className="text-slate-600 leading-relaxed">
                   Electric motor nameplates specify <strong>mechanical output horsepower (HP)</strong> at the shaft, not electrical input draw. To calculate line current, convert shaft power to electrical input power using motor efficiency:
                 </p>
@@ -611,7 +602,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
         <div className="space-y-6">
           {/* Validation Errors */}
           {result.errors.length > 0 && (
-            <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 space-y-1">
+            <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 space-y-1">
               <div className="font-bold flex items-center gap-1.5 text-sm">
                 <AlertTriangle className="w-4 h-4 text-red-600" /> Input Required
               </div>
@@ -628,7 +619,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
             <ResultCard
               icon="zap"
               primaryTitle="Calculated Three-Phase Real Power"
-              primaryValue={result.isValid ? `${result.formattedRealPowerKw} kW` : "--"}
+              primaryValue={result.isValid ? `${result.formattedRealPowerKw} kW` : "N/A"}
               primarySubtext={
                 result.isValid
                   ? `${result.formattedRealPowerWatts} Watts at ${voltage}V (${voltageReference === "line_to_line" ? "V_LL" : "V_LN"}) with PF ${result.powerFactor.toFixed(2)}`
@@ -637,32 +628,32 @@ export const ThreePhasePowerCalculator: React.FC = () => {
               stats={[
                 {
                   label: "Apparent Power",
-                  value: result.isValid ? `${result.formattedApparentPowerKva} kVA` : "--",
+                  value: result.isValid ? `${result.formattedApparentPowerKva} kVA` : "N/A",
                   subtext: `${result.formattedApparentPowerVa} VA total demand (S)`,
                 },
                 {
                   label: "Reactive Power",
-                  value: result.isValid ? `${result.formattedReactivePowerKvar} kVAR` : "--",
+                  value: result.isValid ? `${result.formattedReactivePowerKvar} kVAR` : "N/A",
                   subtext: "Magnetizing field (Q)",
                 },
                 {
                   label: "Operating Line Current",
-                  value: result.isValid ? `${result.formattedLineCurrentAmps} A` : "--",
+                  value: result.isValid ? `${result.formattedLineCurrentAmps} A` : "N/A",
                   subtext: "Per-phase line current",
                 },
                 {
                   label: "Line-to-Line Voltage",
-                  value: result.isValid ? `${formatDecimal(result.vLineToLine, 1)} V` : "--",
+                  value: result.isValid ? `${formatDecimal(result.vLineToLine, 1)} V` : "N/A",
                   subtext: "Phase-to-phase potential",
                 },
                 {
                   label: "Line-to-Neutral Voltage",
-                  value: result.isValid ? `${formatDecimal(result.vLineToNeutral, 1)} V` : "--",
+                  value: result.isValid ? `${formatDecimal(result.vLineToNeutral, 1)} V` : "N/A",
                   subtext: "Phase-to-neutral potential",
                 },
                 {
                   label: "Power Factor",
-                  value: result.isValid ? result.powerFactor.toFixed(2) : "--",
+                  value: result.isValid ? result.powerFactor.toFixed(2) : "N/A",
                   subtext: "cos(θ) ratio",
                 },
               ]}
@@ -671,7 +662,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
             <ResultCard
               icon="zap"
               primaryTitle="Calculated Operating Line Current"
-              primaryValue={result.isValid ? `${result.formattedLineCurrentAmps} A` : "--"}
+              primaryValue={result.isValid ? `${result.formattedLineCurrentAmps} A` : "N/A"}
               primarySubtext={
                 result.isValid
                   ? `Balanced across Phases A, B, and C at ${voltage}V (${voltageReference === "line_to_line" ? "V_LL" : "V_LN"})`
@@ -680,32 +671,32 @@ export const ThreePhasePowerCalculator: React.FC = () => {
               stats={[
                 {
                   label: "Active Real Power",
-                  value: result.isValid ? `${result.formattedRealPowerKw} kW` : "--",
+                  value: result.isValid ? `${result.formattedRealPowerKw} kW` : "N/A",
                   subtext: `${result.formattedRealPowerWatts} Watts (P)`,
                 },
                 {
                   label: "Apparent Demand",
-                  value: result.isValid ? `${result.formattedApparentPowerKva} kVA` : "--",
+                  value: result.isValid ? `${result.formattedApparentPowerKva} kVA` : "N/A",
                   subtext: `${result.formattedApparentPowerVa} VA capacity (S)`,
                 },
                 {
                   label: "Reactive Power",
-                  value: result.isValid ? `${result.formattedReactivePowerKvar} kVAR` : "--",
+                  value: result.isValid ? `${result.formattedReactivePowerKvar} kVAR` : "N/A",
                   subtext: "Magnetizing field (Q)",
                 },
                 {
                   label: "Line-to-Line Voltage",
-                  value: result.isValid ? `${formatDecimal(result.vLineToLine, 1)} V` : "--",
+                  value: result.isValid ? `${formatDecimal(result.vLineToLine, 1)} V` : "N/A",
                   subtext: "Phase-to-phase potential",
                 },
                 {
                   label: "Line-to-Neutral Voltage",
-                  value: result.isValid ? `${formatDecimal(result.vLineToNeutral, 1)} V` : "--",
+                  value: result.isValid ? `${formatDecimal(result.vLineToNeutral, 1)} V` : "N/A",
                   subtext: "Phase-to-neutral potential",
                 },
                 {
                   label: "Applied Power Factor",
-                  value: result.isValid ? result.powerFactor.toFixed(2) : "--",
+                  value: result.isValid ? result.powerFactor.toFixed(2) : "N/A",
                   subtext: "cos(θ) ratio",
                 },
               ]}
@@ -713,33 +704,32 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           )}
 
           {/* Supporting Electrical Metrics Card */}
-          <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
-            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Activity className="w-4 h-4 text-blue-600" />
+          <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
+            <h3 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
               Polyphase System Metrics
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Line Current</span>
+                <span className="text-xs text-slate-600 block">Line Current</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {result.formattedLineCurrentAmps} A
                 </span>
               </div>
               <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Line Voltage (V_LL)</span>
+                <span className="text-xs text-slate-600 block">Line Voltage (V_LL)</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatDecimal(result.vLineToLine, 1)} V
                 </span>
               </div>
               <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Neutral Voltage (V_LN)</span>
+                <span className="text-xs text-slate-600 block">Neutral Voltage (V_LN)</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {formatDecimal(result.vLineToNeutral, 1)} V
                 </span>
               </div>
               <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                <span className="text-[11px] text-slate-500 block">Reactive (Q)</span>
+                <span className="text-xs text-slate-600 block">Reactive (Q)</span>
                 <span className="font-mono font-bold text-slate-900 text-sm">
                   {result.formattedReactivePowerKvar} kVAR
                 </span>
@@ -748,12 +738,12 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           </div>
 
           {/* Power Triangle Visual Breakdown */}
-          <div className="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+          <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-700">
                 Power Triangle Relationship
               </span>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-slate-600">
                 PF = {result.powerFactor.toFixed(2)}
               </span>
             </div>
@@ -771,11 +761,11 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                   style={{ width: `${Math.min(100, Math.max(1, result.powerFactor * 100))}%` }}
                 />
                 <div
-                  className="bg-amber-400 h-full transition-all duration-300"
+                  className="bg-slate-400 h-full transition-all duration-300"
                   style={{ width: `${Math.min(100, Math.max(0, (1 - result.powerFactor) * 100))}%` }}
                 />
               </div>
-              <div className="flex justify-between text-[11px] text-slate-500 pt-0.5">
+              <div className="flex justify-between text-xs text-slate-600 pt-0.5">
                 <span>Total Demand: {result.formattedApparentPowerKva} kVA</span>
                 <span>Reactive Magnetizing: {result.formattedReactivePowerKvar} kVAR</span>
               </div>
@@ -783,14 +773,14 @@ export const ThreePhasePowerCalculator: React.FC = () => {
           </div>
 
           {/* Formula Steps Breakdown */}
-          <div className="bg-slate-900 text-slate-200 rounded-xl p-4 space-y-2 border border-slate-800">
-            <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold flex items-center justify-between">
+          <div className="bg-slate-50 text-slate-900 rounded-lg p-4 space-y-2 border border-slate-200">
+            <div className="text-xs text-slate-700 font-bold flex items-center justify-between">
               <span>Step-by-Step Mathematical Calculation</span>
-              <span className="text-emerald-400 font-mono">Balanced 3Φ</span>
+              <span className="text-slate-600 font-mono">Balanced 3Φ</span>
             </div>
             <div className="space-y-1.5 text-xs font-mono">
               {result.formulaSteps.map((step, idx) => (
-                <div key={idx} className="p-1.5 bg-slate-800/80 rounded border border-slate-700/60 text-slate-200">
+                <div key={idx} className="p-1.5 bg-white rounded border border-slate-200 text-slate-900">
                   {step}
                 </div>
               ))}
@@ -803,7 +793,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
               {result.warnings.map((w, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-start gap-2"
+                  className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 flex items-start gap-2"
                 >
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <p className="leading-relaxed">{w}</p>
@@ -818,9 +808,9 @@ export const ThreePhasePowerCalculator: React.FC = () => {
       {/* Editorial Content Below Shell */}
       <div className="space-y-10 mt-12">
         {/* Technical Overview Diagram / Photo */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm">
           <div className="max-w-3xl mx-auto space-y-4">
-            <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+            <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
               <Image
                 src="/images/calculators/three-phase-power-calculator.webp"
                 alt="Commercial three phase electrical power distribution panel with digital kW kVA meter and L1 L2 L3 busbars"
@@ -830,7 +820,7 @@ export const ThreePhasePowerCalculator: React.FC = () => {
                 priority
               />
             </div>
-            <p className="text-xs text-slate-500 text-center italic">
+            <p className="text-xs text-slate-600 text-center italic">
               Three-phase distribution panel showing insulated phase conductors (L1, L2, L3) and multi-function digital power metering for commercial active (kW) and apparent (kVA) power measurement.
             </p>
           </div>

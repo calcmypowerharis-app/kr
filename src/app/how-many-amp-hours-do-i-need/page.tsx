@@ -12,23 +12,7 @@ import { MobileArticleNavigator } from "@/components/article/MobileArticleNaviga
 import { TocItem } from "@/components/article/tocData";
 import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
-import {
-  Clock,
-  Zap,
-  ArrowRight,
-  ShieldAlert,
-  ChevronDown,
-  CheckCircle2,
-  AlertTriangle,
-  Layers,
-  Calculator,
-  Battery,
-  Sliders,
-  Scale,
-  Gauge,
-  HelpCircle,
-  BookOpen,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Calculator, Battery } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "How Many Amp Hours Do I Need for a Battery?",
@@ -176,7 +160,7 @@ export default function HowManyAmpHoursDoINeedPage() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -197,12 +181,11 @@ export default function HowManyAmpHoursDoINeedPage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 font-semibold">
+                <span className="text-xs font-medium text-slate-600">
                   Battery Storage Engineering Guide
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>13 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -213,7 +196,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 How Many Amp Hours Do I Need for a Battery Bank?
               </h1>
 
@@ -246,10 +229,9 @@ export default function HowManyAmpHoursDoINeedPage() {
               {/* Direct Answer Callout Box */}
               <section
                 id="quick-answer"
-                className="p-6 bg-white rounded-xl border border-sky-200 shadow-sm space-y-4"
+                className="p-6 bg-white rounded-lg border border-blue-200 shadow-sm space-y-4"
               >
-                <div className="flex items-center gap-2.5 text-sky-800 font-bold text-lg">
-                  <Zap className="w-5 h-5 text-sky-600" />
+                <div className="flex items-center gap-2.5 text-slate-700 font-bold text-lg">
                   <h2>Direct Answer: The Master Battery Sizing Formula</h2>
                 </div>
                 <p className="text-sm text-slate-700 leading-relaxed">
@@ -259,7 +241,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   and divide by the product of your nominal system voltage,
                   usable depth of discharge (DoD), and electrical inverter efficiency:
                 </p>
-                <div className="p-4 bg-slate-900 rounded-lg text-sky-300 font-mono text-sm sm:text-base leading-relaxed overflow-x-auto">
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono text-sm sm:text-base leading-relaxed overflow-x-auto">
                   Required Bank Ah = (Daily Load Wh × Autonomy Days) ÷ (System Voltage × Usable DoD × Inverter Efficiency)
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-600">
@@ -285,7 +267,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                     <strong className="text-slate-900">377 Ah at 48V</strong>.
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-500 pt-1">
+                <p className="text-xs text-slate-600 pt-1">
                   Note: Inverter efficiencies and usable DoD figures above are illustrative planning assumptions. Sizing for real installations should use equipment manufacturer specifications.
                 </p>
               </section>
@@ -314,14 +296,14 @@ export default function HowManyAmpHoursDoINeedPage() {
                   For in-depth conceptual fundamentals, see our technical guides on{" "}
                   <Link
                     href="/what-does-ah-mean-on-a-battery"
-                    className="text-sky-600 hover:text-sky-800 font-semibold underline"
+                    className="text-blue-600 hover:text-slate-700 font-semibold underline"
                   >
                     what Ah means on a battery
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/what-is-a-watt-hour"
-                    className="text-sky-600 hover:text-sky-800 font-semibold underline"
+                    className="text-blue-600 hover:text-slate-700 font-semibold underline"
                   >
                     Watt-hours explained
                   </Link>.
@@ -388,9 +370,9 @@ export default function HowManyAmpHoursDoINeedPage() {
                         <td className="p-3">100% continuous</td>
                         <td className="p-3 font-semibold text-slate-900">600 Wh</td>
                       </tr>
-                      <tr className="bg-sky-50 font-bold text-sky-950">
+                      <tr className="bg-blue-50 font-bold text-slate-700">
                         <td className="p-3" colSpan={4}>Sample Total Daily Energy Demand</td>
-                        <td className="p-3 text-sky-900 font-mono">1,585 Wh / day</td>
+                        <td className="p-3 text-slate-700 font-mono">1,585 Wh / day</td>
                       </tr>
                     </tbody>
                   </table>
@@ -483,12 +465,12 @@ export default function HowManyAmpHoursDoINeedPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-2 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-2 shadow-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">
                         Lithium Iron Phosphate (LiFePO4)
                       </span>
-                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">
+                      <span className="text-xs font-medium text-slate-600">
                         80% to 90% Illustrative DoD
                       </span>
                     </div>
@@ -501,12 +483,12 @@ export default function HowManyAmpHoursDoINeedPage() {
                     </p>
                   </div>
 
-                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-2 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-2 shadow-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">
                         Deep-Cycle Lead-Acid (AGM / Gel / Flooded)
                       </span>
-                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800">
+                      <span className="text-xs font-medium text-slate-600">
                         50% Illustrative DoD Benchmark
                       </span>
                     </div>
@@ -519,8 +501,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
                 </div>
 
-                <div className="p-4 bg-amber-50 rounded-lg border border-amber-200 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 flex items-start gap-3 text-xs sm:text-sm text-slate-700">
                   <div className="space-y-1.5">
                     <p>
                       <strong>Important Engineering Qualification:</strong> The 80% to 90% and 50% values used in these sizing examples are illustrative planning assumptions, not universal limits.
@@ -560,7 +541,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   consult our{" "}
                   <Link
                     href="/inverter-size-calculator"
-                    className="text-sky-600 hover:text-sky-800 font-semibold underline"
+                    className="text-blue-600 hover:text-slate-700 font-semibold underline"
                   >
                     inverter size calculator
                   </Link>.
@@ -579,12 +560,12 @@ export default function HowManyAmpHoursDoINeedPage() {
 
                 <div className="space-y-4">
                   {/* Scenario 1 */}
-                  <div className="p-5 bg-white rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <span className="font-bold text-slate-900 text-sm sm:text-base">
                         Scenario 1: Small Camper Van (12V DC Loads)
                       </span>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-100 text-sky-800">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-100 text-slate-700">
                         12V Architecture
                       </span>
                     </div>
@@ -604,12 +585,12 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   {/* Scenario 2 */}
-                  <div className="p-5 bg-white rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <span className="font-bold text-slate-900 text-sm sm:text-base">
                         Scenario 2: Home Emergency Outage Backup (12V Inverter)
                       </span>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-100 text-sky-800">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-100 text-slate-700">
                         12V Architecture
                       </span>
                     </div>
@@ -626,7 +607,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                         <div className="font-mono text-xs text-slate-900">
                           2,100 ÷ (12 × 0.85 × 0.85) = <strong>242 Ah</strong>
                         </div>
-                        <span className="text-[11px] text-slate-500 mt-1 block">
+                        <span className="text-xs text-slate-600 mt-1 block">
                           Illustrative option: (2) 12V 100Ah or (1) 12V 250Ah battery
                         </span>
                       </div>
@@ -637,7 +618,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                         <div className="font-mono text-xs text-slate-900">
                           2,100 ÷ (12 × 0.50 × 0.85) = <strong>412 Ah</strong>
                         </div>
-                        <span className="text-[11px] text-slate-500 mt-1 block">
+                        <span className="text-xs text-slate-600 mt-1 block">
                           Illustrative option: (4) 12V 100Ah deep-cycle AGM batteries
                         </span>
                       </div>
@@ -645,12 +626,12 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   {/* Scenario 3 */}
-                  <div className="p-5 bg-white rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <span className="font-bold text-slate-900 text-sm sm:text-base">
                         Scenario 3: Off-Grid Weekend Cabin (24V System)
                       </span>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-50 text-slate-700">
                         24V Architecture
                       </span>
                     </div>
@@ -670,12 +651,12 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   {/* Scenario 4 */}
-                  <div className="p-5 bg-white rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                  <div className="p-5 bg-white rounded-lg border border-slate-200 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <span className="font-bold text-slate-900 text-sm sm:text-base">
                         Scenario 4: Whole-Home Solar Storage (48V System)
                       </span>
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-50 text-emerald-700">
                         48V Architecture
                       </span>
                     </div>
@@ -696,23 +677,22 @@ export default function HowManyAmpHoursDoINeedPage() {
                 </div>
 
                 {/* Companion Callout Card: Battery Bank Calculations & Runtime */}
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-2 text-sm text-slate-700">
-                  <div className="flex items-center gap-2 font-semibold text-blue-900">
-                    <Battery className="w-4 h-4 text-blue-600 shrink-0" />
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2 text-sm text-slate-700">
+                  <div className="flex items-center gap-2 font-semibold text-slate-700">
                     <span>Connecting Individual Batteries into a Bank?</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     If you are combining multiple 12V or 24V units, model series and parallel bank configurations with our{" "}
                     <Link
                       href="/battery-capacity-calculator"
-                      className="text-blue-700 hover:text-blue-900 font-medium underline underline-offset-2"
+                      className="text-blue-700 hover:text-slate-700 font-medium underline underline-offset-2"
                     >
                       Battery Capacity &amp; Bank Calculator
                     </Link>{" "}
                     for series and parallel wiring rules. For real-world runtime charts across popular appliances, see{" "}
                     <Link
                       href="/how-long-will-a-100ah-battery-last"
-                      className="text-blue-700 hover:text-blue-900 font-medium underline underline-offset-2"
+                      className="text-blue-700 hover:text-slate-700 font-medium underline underline-offset-2"
                     >
                       how long a 100Ah battery lasts
                     </Link>.
@@ -755,7 +735,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                         <td className="p-3">100 Ah</td>
                         <td className="p-3 font-mono">2,400 Wh</td>
                         <td className="p-3 font-mono">2.40 kWh</td>
-                        <td className="p-3 font-semibold text-indigo-700">2x Baseline</td>
+                        <td className="p-3 font-semibold text-slate-700">2x Baseline</td>
                       </tr>
                       <tr>
                         <td className="p-3 font-semibold text-slate-800">48V DC Bank</td>
@@ -798,7 +778,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                         </tr>
                         <tr>
                           <td className="p-3 font-semibold text-slate-800">24V DC</td>
-                          <td className="p-3 font-mono text-indigo-700">~63A to ~74A</td>
+                          <td className="p-3 font-mono text-slate-700">~63A to ~74A</td>
                           <td className="p-3 text-slate-600">Halving current reduces I2R losses by 75% for the same wire, allowing lighter cabling.</td>
                           <td className="p-3 text-slate-600">Medium off-grid cabins, workshop backup, larger mobile builds.</td>
                         </tr>
@@ -812,7 +792,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                     </table>
                   </div>
 
-                  <div className="text-xs text-slate-500 leading-relaxed pt-1 space-y-1">
+                  <div className="text-xs text-slate-600 leading-relaxed pt-1 space-y-1">
                     <p>
                       <strong>Conductor Sizing Note:</strong> Conductor selection requires evaluating continuous current, one-way and round-trip cable length, permissible voltage drop (commonly 2% to 3%), and insulation temperature ratings.
                     </p>
@@ -868,7 +848,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   series-parallel strings are used. For wiring rules, see our sizing guide for{" "}
                   <Link
                     href="/solar-panels-series-vs-parallel"
-                    className="text-sky-600 hover:text-sky-800 font-semibold underline"
+                    className="text-blue-600 hover:text-slate-700 font-semibold underline"
                   >
                     series versus parallel circuit configurations
                   </Link>.
@@ -903,7 +883,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                     <li>Parallel strings: 300 Ah ÷ 100 Ah = 3 strings</li>
                     <li>Total batteries required: 2 × 3 = <strong>6 batteries</strong></li>
                   </ul>
-                  <p className="text-xs text-slate-500 pt-1">
+                  <p className="text-xs text-slate-600 pt-1">
                     Verify that your battery manufacturer supports the planned
                     number of series and parallel connections in their technical documentation.
                   </p>
@@ -917,7 +897,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                 </h2>
                 <div className="space-y-3">
                   <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       1
                     </span>
                     <div>
@@ -934,7 +914,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       2
                     </span>
                     <div>
@@ -950,7 +930,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       3
                     </span>
                     <div>
@@ -966,7 +946,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       4
                     </span>
                     <div>
@@ -982,7 +962,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   </div>
 
                   <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       5
                     </span>
                     <div>
@@ -1053,7 +1033,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                       and charge controller amperage match your bank size using our{" "}
                       <Link
                         href="/solar-charge-controller-calculator"
-                        className="text-sky-600 hover:text-sky-800 font-semibold underline"
+                        className="text-blue-600 hover:text-slate-700 font-semibold underline"
                       >
                         solar charge controller calculator
                       </Link>.
@@ -1065,23 +1045,20 @@ export default function HowManyAmpHoursDoINeedPage() {
               {/* Section 14: Calculator CTA Bridge */}
               <section
                 id="interactive-calculator"
-                className="p-6 bg-gradient-to-r from-sky-900 to-slate-900 rounded-xl text-white space-y-4 shadow-md"
+                className="p-6 bg-white border border-slate-200 border-l-4 border-l-blue-600 rounded-lg text-slate-900 space-y-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-sky-500/20 text-sky-400">
-                    <Calculator className="w-6 h-6" />
-                  </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">
+                    <h2 className="text-xl font-bold text-slate-900">
                       Calculate Your Battery Bank Capacity Interactively
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-300">
+                    <p className="text-xs sm:text-sm text-slate-600">
                       Run custom load audits, adjust depth of discharge, and size LiFePO4 vs. lead-acid banks instantly.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-200 leading-relaxed">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   Use our free online tool to test different autonomy days,
                   toggle inverter efficiency ratings, and determine estimated Ah requirements
                   for your specific project.
@@ -1090,7 +1067,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                 <div className="pt-2">
                   <Link
                     href="/battery-capacity-calculator"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-sm"
                   >
                     <span>Open Battery Capacity Calculator</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1101,7 +1078,6 @@ export default function HowManyAmpHoursDoINeedPage() {
               {/* Section 15: FAQ Accordion */}
               <section id="faq" className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-sky-600" />
                   <h2 className="text-2xl font-bold text-slate-900">
                     Frequently Asked Questions
                   </h2>
@@ -1110,7 +1086,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                   {FAQ_DATA.map((item, idx) => (
                     <details
                       key={idx}
-                      className="group p-4 bg-white rounded-lg border border-slate-200 [&_summary::-webkit-details-marker]:none cursor-pointer shadow-2xs"
+                      className="group p-4 bg-white rounded-lg border border-slate-200 [&_summary::-webkit-details-marker]:none cursor-pointer shadow-sm"
                     >
                       <summary className="flex items-center justify-between font-semibold text-slate-900 text-sm sm:text-base">
                         <span>{item.question}</span>
@@ -1127,10 +1103,9 @@ export default function HowManyAmpHoursDoINeedPage() {
               {/* Section 16: Authoritative References */}
               <section
                 id="sources"
-                className="p-6 bg-slate-100 rounded-xl border border-slate-200 space-y-3 text-xs text-slate-600"
+                className="p-6 bg-slate-100 rounded-lg border border-slate-200 space-y-3 text-xs text-slate-600"
               >
                 <div className="flex items-center gap-2 font-bold text-slate-800 text-sm">
-                  <BookOpen className="w-4 h-4 text-slate-600" />
                   <h2>Authoritative Sources & Engineering Standards</h2>
                 </div>
                 <p>
@@ -1153,7 +1128,7 @@ export default function HowManyAmpHoursDoINeedPage() {
                     <strong>U.S. Department of Energy (DOE):</strong> Energy Saver Guidelines for Battery Storage and Backup Power Systems.
                   </li>
                 </ul>
-                <div className="pt-2 text-slate-500 border-t border-slate-200 space-y-1">
+                <div className="pt-2 text-slate-600 border-t border-slate-200 space-y-1">
                   <p>
                     <strong>Disclaimer:</strong> Sizing formulas and calculations presented on this page are for preliminary planning and educational purposes only.
                   </p>

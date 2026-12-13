@@ -1,24 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Zap,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Clock,
-  HelpCircle,
-  Calculator,
-  Flame,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Activity,
-  AlertTriangle,
-  Sliders,
-  Scale,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Calculator } from "lucide-react";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -175,7 +158,7 @@ export default function CircuitWattageGuidePage() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -200,12 +183,11 @@ export default function CircuitWattageGuidePage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 font-semibold">
+                <span className="text-xs font-medium text-slate-600">
                   Electrical Circuit Sizing Guide
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>13 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -216,7 +198,7 @@ export default function CircuitWattageGuidePage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 How Many Watts on a 15-Amp or 20-Amp Circuit?
               </h1>
 
@@ -247,7 +229,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 1: Quick Answer */}
             <section id="quick-answer" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Quick Answer: 15-Amp vs. 20-Amp Circuit Limits
                 </h2>
               </div>
@@ -261,17 +243,17 @@ export default function CircuitWattageGuidePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-blue-50 border border-blue-200 space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                    <span className="text-xs font-bold text-blue-700">
                       15-Amp Branch Circuit
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-600 text-white">
+                    <span className="text-xs font-medium text-slate-600">
                       14 AWG Copper
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900">1,800W Max</div>
-                  <div className="text-sm font-semibold text-blue-900">
+                  <div className="text-3xl font-bold text-slate-900">1,800W Max</div>
+                  <div className="text-sm font-semibold text-slate-700">
                     1,440W Continuous Limit (80%)
                   </div>
                   <p className="text-xs text-slate-600">
@@ -279,17 +261,17 @@ export default function CircuitWattageGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    <span className="text-xs font-bold text-emerald-700">
                       20-Amp Branch Circuit
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-600 text-white">
+                    <span className="text-xs font-medium text-slate-600">
                       12 AWG Copper
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-slate-900">2,400W Max</div>
-                  <div className="text-sm font-semibold text-emerald-900">
+                  <div className="text-3xl font-bold text-slate-900">2,400W Max</div>
+                  <div className="text-sm font-semibold text-emerald-700">
                     1,920W Continuous Limit (80%)
                   </div>
                   <p className="text-xs text-slate-600">
@@ -306,7 +288,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 2: Power Formula */}
             <section id="power-formula" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   How to Calculate Circuit Wattage (P = V x I)
                 </h2>
               </div>
@@ -315,15 +297,14 @@ export default function CircuitWattageGuidePage() {
                 Electric power calculations rely on the fundamental relationship between potential, current flow, and work done. In pure resistive AC circuits, real electrical power in watts equals voltage multiplied by current in amperes.
               </p>
 
-              <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
-                  <Cpu className="w-4 h-4" />
+              <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-700">
                   <span>The Fundamental Power Law</span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-mono font-bold tracking-wide text-amber-300">
+                <div className="text-2xl sm:text-3xl font-mono font-bold text-slate-700">
                   Watts = Volts x Amperes x Power Factor
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   For purely resistive loads like space heaters, toasters, and incandescent lights, the power factor equals 1.0. Inductive motor loads carry power factors between 0.80 and 0.95.
                 </p>
               </div>
@@ -340,7 +321,7 @@ export default function CircuitWattageGuidePage() {
                 Circuit breakers respond to total current in amperes (apparent power) rather than real watts alone. For appliances with a power factor below 1.0, current draw is higher than a simple watts divided by 120 volts calculation.
               </p>
 
-              <div className="p-4 rounded-xl bg-blue-50 border-l-4 border-blue-600 text-sm text-blue-900">
+              <div className="p-4 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 text-sm text-slate-700">
                 <strong>Calculation Tip:</strong> If your appliance only lists amperage on its label, multiply that number by 120 to find its approximate running wattage.
               </div>
             </section>
@@ -348,7 +329,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 3: The NEC 80% Rule */}
             <section id="continuous-vs-peak" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   The NEC 80% Continuous Load Rule
                 </h2>
               </div>
@@ -361,9 +342,8 @@ export default function CircuitWattageGuidePage() {
                 The National Electrical Code (NEC Article 100) formally defines a continuous load as any load where maximum current continues for 3 hours or longer. Space heaters, vehicle chargers, and grow lights meet this definition.
               </p>
 
-              <div className="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+              <div className="p-6 rounded-lg bg-amber-50 border border-amber-200 space-y-3">
                 <div className="flex items-center gap-2 text-amber-800 font-bold text-sm">
-                  <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
                   <span>NEC 210.19(A)(1) &amp; NEC 210.20(A) Requirement</span>
                 </div>
                 <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
@@ -391,7 +371,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 4: Comparison Chart */}
             <section id="comparison-table" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   15-Amp vs. 20-Amp Quick-Reference Chart
                 </h2>
               </div>
@@ -400,7 +380,7 @@ export default function CircuitWattageGuidePage() {
                 Comparing electrical parameters side by side clarifies why modern building codes require 20-amp branch circuits in demanding household zones.
               </p>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+              <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
                 <table className="w-full text-left text-xs sm:text-sm text-slate-700">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
                     <tr>
@@ -415,43 +395,43 @@ export default function CircuitWattageGuidePage() {
                       <td className="py-3 px-4 font-semibold text-slate-900">Breaker Amperage</td>
                       <td className="py-3 px-4">15 Amps</td>
                       <td className="py-3 px-4">20 Amps</td>
-                      <td className="py-3 px-4 text-slate-500">Panel breaker handle rating</td>
+                      <td className="py-3 px-4 text-slate-600">Panel breaker handle rating</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Nominal Voltage</td>
                       <td className="py-3 px-4">120 Volts AC</td>
                       <td className="py-3 px-4">120 Volts AC</td>
-                      <td className="py-3 px-4 text-slate-500">Standard single-phase line</td>
+                      <td className="py-3 px-4 text-slate-600">Standard single-phase line</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Absolute Peak Wattage</td>
                       <td className="py-3 px-4 font-bold text-slate-900">1,800 Watts</td>
                       <td className="py-3 px-4 font-bold text-slate-900">2,400 Watts</td>
-                      <td className="py-3 px-4 text-slate-500">100% rated non-continuous</td>
+                      <td className="py-3 px-4 text-slate-600">100% rated non-continuous</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Continuous Wattage (80%)</td>
                       <td className="py-3 px-4 font-bold text-blue-700">1,440 Watts</td>
-                      <td className="py-3 px-4 font-bold text-emerald-700">1,920 Watts</td>
-                      <td className="py-3 px-4 text-slate-500">NEC continuous load (3+ hrs)</td>
+                      <td className="py-3 px-4 font-bold text-slate-900">1,920 Watts</td>
+                      <td className="py-3 px-4 text-slate-600">NEC continuous load (3+ hrs)</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Minimum Wire Gauge</td>
                       <td className="py-3 px-4">14 AWG Copper</td>
                       <td className="py-3 px-4">12 AWG Copper</td>
-                      <td className="py-3 px-4 text-slate-500">NEC 240.4(D) small conductors</td>
+                      <td className="py-3 px-4 text-slate-600">NEC 240.4(D) small conductors</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Receptacle Types</td>
                       <td className="py-3 px-4">NEMA 5-15R</td>
                       <td className="py-3 px-4">NEMA 5-15R, NEMA 5-20R</td>
-                      <td className="py-3 px-4 text-slate-500">T-slot required for 20A plugs</td>
+                      <td className="py-3 px-4 text-slate-600">T-slot required for 20A plugs</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Primary Home Locations</td>
                       <td className="py-3 px-4">Bedrooms, living rooms, hallways</td>
                       <td className="py-3 px-4">Kitchens, baths, garage, laundry</td>
-                      <td className="py-3 px-4 text-slate-500">NEC 210.11(C) required circuits</td>
+                      <td className="py-3 px-4 text-slate-600">NEC 210.11(C) required circuits</td>
                     </tr>
                   </tbody>
                 </table>
@@ -465,7 +445,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 5: Space Heater Case Study */}
             <section id="space-heater-example" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   The 1,500W Space Heater: Why Breakers Trip
                 </h2>
               </div>
@@ -474,23 +454,22 @@ export default function CircuitWattageGuidePage() {
                 Nearly all consumer portable electric heaters sold in the United States are rated at 1,500 watts on high heat. Manufacturers design 120-volt portable heaters around this limit to ensure compatibility with standard 15-amp residential receptacles (NEMA 5-15R) under safety testing standards such as UL 1278.
               </p>
 
-              <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+              <div className="p-6 rounded-lg bg-white border border-slate-200 shadow-sm space-y-4">
                 <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                  <Flame className="w-5 h-5 text-amber-500" />
                   <span>The 1,500W Space Heater Calculation</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <span className="text-xs text-slate-500 block">Current Draw</span>
+                  <div className="p-3 bg-slate-50 rounded-lg">
+                    <span className="text-xs text-slate-600 block">Current Draw</span>
                     <span className="text-xl font-bold text-slate-900">12.5 Amps</span>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <span className="text-xs text-slate-500 block">15A Continuous Limit</span>
+                  <div className="p-3 bg-slate-50 rounded-lg">
+                    <span className="text-xs text-slate-600 block">15A Continuous Limit</span>
                     <span className="text-xl font-bold text-blue-600">1,440 Watts</span>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <span className="text-xs text-slate-500 block">Continuous Deficit</span>
-                    <span className="text-xl font-bold text-rose-600">+60 Watts</span>
+                  <div className="p-3 bg-slate-50 rounded-lg">
+                    <span className="text-xs text-slate-600 block">Continuous Deficit</span>
+                    <span className="text-xl font-bold text-red-600">+60 Watts</span>
                   </div>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -518,7 +497,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 6: Everyday Household Loads */}
             <section id="real-world-loads" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Everyday Household Appliances and Circuit Headroom
                 </h2>
               </div>
@@ -527,7 +506,7 @@ export default function CircuitWattageGuidePage() {
                 Multiple outlets in a room are almost always wired in parallel onto a single branch circuit. Knowing the running wattage of common appliances helps you balance loads across separate rooms.
               </p>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+              <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
                 <table className="w-full text-left text-xs sm:text-sm text-slate-700">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
                     <tr>
@@ -542,25 +521,25 @@ export default function CircuitWattageGuidePage() {
                       <td className="py-3 px-4 font-semibold text-slate-900">Space Heater (High)</td>
                       <td className="py-3 px-4 font-mono">1,500W</td>
                       <td className="py-3 px-4 font-mono">12.5A</td>
-                      <td className="py-3 px-4 text-rose-700 font-medium">Consumes 83% capacity alone</td>
+                      <td className="py-3 px-4 text-red-700 font-medium">Consumes 83% capacity alone</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Hair Dryer</td>
                       <td className="py-3 px-4 font-mono">1,500W - 1,875W</td>
                       <td className="py-3 px-4 font-mono">12.5A - 15.6A</td>
-                      <td className="py-3 px-4 text-rose-700 font-medium">Requires dedicated circuit</td>
+                      <td className="py-3 px-4 text-red-700 font-medium">Requires dedicated circuit</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Microwave Oven</td>
                       <td className="py-3 px-4 font-mono">1,000W - 1,500W</td>
                       <td className="py-3 px-4 font-mono">8.3A - 12.5A</td>
-                      <td className="py-3 px-4 text-amber-700 font-medium">Heavy intermittent draw</td>
+                      <td className="py-3 px-4 text-slate-700 font-medium">Heavy intermittent draw</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Coffee Maker</td>
                       <td className="py-3 px-4 font-mono">800W - 1,200W</td>
                       <td className="py-3 px-4 font-mono">6.7A - 10.0A</td>
-                      <td className="py-3 px-4 text-amber-700 font-medium">High heating load during brew</td>
+                      <td className="py-3 px-4 text-slate-700 font-medium">High heating load during brew</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
                       <td className="py-3 px-4 font-semibold text-slate-900">Refrigerator (Running)</td>
@@ -602,7 +581,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 7: Inrush Current & Trip Curves */}
             <section id="inrush-surge-current" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Inrush Current, Motor Surge, and Trip Curves
                 </h2>
               </div>
@@ -615,13 +594,12 @@ export default function CircuitWattageGuidePage() {
                 When an electric motor starts from a dead standstill, its rotor has zero back-electromotive force. For the first two to six AC cycles, the motor draws three to six times its normal running amperage.
               </p>
 
-              <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+              <div className="p-6 rounded-lg bg-white border border-slate-200 shadow-sm space-y-4">
                 <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-blue-600" />
                   <span>Dual-Action Inverse-Time Circuit Breakers</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                     <span className="font-bold text-slate-900 block text-base">
                       Thermal Protection (Bimetallic)
                     </span>
@@ -629,7 +607,7 @@ export default function CircuitWattageGuidePage() {
                       Defends against continuous minor overloads. A bimetallic strip bends as it warms, triggering the trip mechanism over seconds or minutes depending on load severity.
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                     <span className="font-bold text-slate-900 block text-base">
                       Magnetic Protection (Solenoid)
                     </span>
@@ -648,7 +626,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 8: Wire Gauge and Outlets */}
             <section id="wire-gauge-receptacles" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Wire Gauge and Outlets: 14 AWG vs. 12 AWG
                 </h2>
               </div>
@@ -662,27 +640,27 @@ export default function CircuitWattageGuidePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-500 uppercase">14 AWG Copper Wire</span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-800">
+                    <span className="text-xs font-bold text-slate-600">14 AWG Copper Wire</span>
+                    <span className="text-xs font-medium text-slate-600">
                       White Sheath (NM-B)
                     </span>
                   </div>
-                  <div className="text-2xl font-black text-slate-900">15 Amps Maximum</div>
+                  <div className="text-2xl font-bold text-slate-900">15 Amps Maximum</div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Governed by NEC 240.4(D)(3). 14-gauge copper wire is strictly limited to 15-amp overcurrent protection to prevent insulation breakdown.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-500 uppercase">12 AWG Copper Wire</span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900">
+                    <span className="text-xs font-bold text-slate-600">12 AWG Copper Wire</span>
+                    <span className="text-xs font-medium text-slate-600">
                       Yellow Sheath (NM-B)
                     </span>
                   </div>
-                  <div className="text-2xl font-black text-slate-900">20 Amps Maximum</div>
+                  <div className="text-2xl font-bold text-slate-900">20 Amps Maximum</div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Governed by NEC 240.4(D)(5). 12-gauge copper wire has a larger cross-sectional area and safely carries up to 20 amps without overheating.
                   </p>
@@ -713,7 +691,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 9: Critical Safety Warning */}
             <section id="breaker-upgrade-safety" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Safety Warning: Why You Cannot Just Swap Breakers
                 </h2>
               </div>
@@ -722,12 +700,11 @@ export default function CircuitWattageGuidePage() {
                 When a circuit breaker trips repeatedly from a space heater or microwave, homeowners sometimes ask if they can simply replace the 15-amp breaker with a 20-amp breaker.
               </p>
 
-              <div className="p-6 rounded-2xl bg-rose-50 border-2 border-rose-400 space-y-3">
-                <div className="flex items-center gap-2 text-rose-800 font-bold text-base">
-                  <AlertTriangle className="w-6 h-6 text-rose-600 shrink-0" />
+              <div className="p-6 rounded-lg bg-red-50 border border-red-200 space-y-3">
+                <div className="flex items-center gap-2 text-red-800 font-bold text-base">
                   <span>Critical Fire Safety Hazard</span>
                 </div>
-                <p className="text-xs sm:text-sm text-rose-950 font-medium leading-relaxed">
+                <p className="text-xs sm:text-sm text-red-800 font-medium leading-relaxed">
                   Never swap a 15-amp circuit breaker for a 20-amp breaker without upgrading all branch circuit conductors to 12 AWG copper. Installing a 20-amp breaker on 14 AWG wire turns the wire inside your walls into an unprotected heating element.
                 </p>
               </div>
@@ -748,7 +725,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 10: Step-by-Step Audit */}
             <section id="how-to-check-capacity" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Step-by-Step Circuit Capacity Audit
                 </h2>
               </div>
@@ -758,7 +735,7 @@ export default function CircuitWattageGuidePage() {
               </p>
 
               <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm flex items-start gap-4">
                   <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">
                     1
                   </div>
@@ -772,7 +749,7 @@ export default function CircuitWattageGuidePage() {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm flex items-start gap-4">
                   <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">
                     2
                   </div>
@@ -786,7 +763,7 @@ export default function CircuitWattageGuidePage() {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm flex items-start gap-4">
                   <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 text-sm">
                     3
                   </div>
@@ -809,7 +786,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 11: Related Calculators */}
             <section id="related-calculators" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Related Electrical &amp; Power Calculators
                 </h2>
               </div>
@@ -821,10 +798,9 @@ export default function CircuitWattageGuidePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Link
                   href="/amps-to-watts-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
                   <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                    <Zap className="w-4 h-4" />
                     <span>Amps to Watts Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -834,10 +810,9 @@ export default function CircuitWattageGuidePage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-indigo-600 font-bold text-sm">
-                    <Calculator className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-slate-700 font-bold text-sm">
                     <span>Watts to Amps Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -847,10 +822,9 @@ export default function CircuitWattageGuidePage() {
 
                 <Link
                   href="/voltage-drop-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                    <Sliders className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-slate-700 font-bold text-sm">
                     <span>Voltage Drop Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -860,10 +834,9 @@ export default function CircuitWattageGuidePage() {
 
                 <Link
                   href="/electricity-cost-calculator"
-                  className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm">
-                    <Scale className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                     <span>Electricity Cost Calculator</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -876,7 +849,7 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 12: FAQ Accordion */}
             <section id="faq" className="space-y-6 scroll-mt-24">
               <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
               </div>
@@ -885,7 +858,7 @@ export default function CircuitWattageGuidePage() {
                 {FAQ_DATA.map((faq, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 transition"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm sm:text-base">
                       <span>{faq.question}</span>
@@ -904,10 +877,9 @@ export default function CircuitWattageGuidePage() {
             {/* SECTION 13: Authoritative Engineering Sources & Disclaimers */}
             <section
               id="sources-and-disclaimers"
-              className="space-y-4 pt-6 border-t border-slate-200 text-xs text-slate-500 scroll-mt-24"
+              className="space-y-4 pt-6 border-t border-slate-200 text-xs text-slate-600 scroll-mt-24"
             >
-              <div className="font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                <Info className="w-4 h-4 text-slate-400" />
+              <div className="font-bold text-slate-700 flex items-center gap-2">
                 <span>Authoritative Engineering Sources &amp; Electrical Standards</span>
               </div>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
@@ -931,10 +903,10 @@ export default function CircuitWattageGuidePage() {
                 </li>
               </ul>
 
-              <p className="pt-2 italic text-[11px] leading-relaxed text-slate-500">
+              <p className="pt-2 italic text-xs leading-relaxed text-slate-600">
                 Preliminary Planning Disclaimer: Calculations and circuit sizing on this page are for informational planning purposes. Residential installations must comply with the National Electrical Code (NFPA 70) and local building regulations.
               </p>
-              <p className="italic text-[11px] leading-relaxed text-slate-500">
+              <p className="italic text-xs leading-relaxed text-slate-600">
                 Always consult a licensed electrician or professional electrical engineer before modifying breakers, panel schedules, or branch wiring.
               </p>
             </section>

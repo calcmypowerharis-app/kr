@@ -1,15 +1,13 @@
 import React from "react";
-import { Sun } from "lucide-react";
 
 export const SolarChargeControllerGuideSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-10 text-slate-800">
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold uppercase tracking-wider">
-          <Sun className="w-3.5 h-3.5" />
+        <div className="text-sm font-medium text-slate-600">
           <span>NEC 690.7 and 690.8 basics</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           MPPT vs. PWM and Cold-Weather Voc
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -18,7 +16,7 @@ export const SolarChargeControllerGuideSection: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl border border-indigo-200 bg-indigo-50/40 space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
           <h3 className="text-lg font-bold text-slate-900">MPPT</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
             A DC-to-DC converter that steps higher array voltage down to battery voltage and raises current to match. It accepts strings well above battery voltage.
@@ -29,7 +27,7 @@ export const SolarChargeControllerGuideSection: React.FC = () => {
           </ul>
         </div>
 
-        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-white space-y-3">
           <h3 className="text-lg font-bold text-slate-900">PWM</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
             A switch that ties the array to the battery. Panel voltage is pulled down to battery voltage, so the extra voltage is not converted into current.
@@ -49,7 +47,7 @@ export const SolarChargeControllerGuideSection: React.FC = () => {
           Panel voltage rises as temperature falls. When a datasheet coefficient is not available, NEC 690.7 lets you apply a multiplier by lowest expected ambient temperature. The example uses two 40V Voc panels in series (80V at STC).
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -81,8 +79,8 @@ export const SolarChargeControllerGuideSection: React.FC = () => {
               <tr className="bg-slate-50/50">
                 <td className="py-2.5 px-4 font-semibold text-slate-900">-13°F to -5°F</td>
                 <td className="py-2.5 px-4">-25°C to -21°C</td>
-                <td className="py-2.5 px-4 font-mono font-bold text-rose-700">1.20</td>
-                <td className="py-2.5 px-4 font-mono text-rose-700 font-semibold">96.0V (a 150V controller leaves margin)</td>
+                <td className="py-2.5 px-4 font-mono font-bold text-red-700">1.20</td>
+                <td className="py-2.5 px-4 font-mono text-red-700 font-semibold">96.0V (a 150V controller leaves margin)</td>
               </tr>
             </tbody>
           </table>

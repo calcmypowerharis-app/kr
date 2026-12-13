@@ -41,17 +41,17 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
   const isExceeded = voltageStatus === "exceeded";
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h3 className="text-base font-bold text-slate-900">
             System Power & Sizing Architecture
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Visualizing electrical power conversion from the solar array through the charge controller to the battery bank.
           </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
+        <span className="text-xs font-medium text-slate-600 self-start sm:self-auto">
           Live Interactive Model
         </span>
       </div>
@@ -142,7 +142,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               <text
                 x="16"
                 y="145"
-                fill={isExceeded ? "#dc2626" : "#059669"}
+                fill={isExceeded ? "#dc2626" : "#047857"}
                 fontSize="11"
                 fontWeight="600"
               >
@@ -170,7 +170,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               y="16"
               textAnchor="middle"
               fill="#475569"
-              fontSize="10"
+              fontSize="11"
               fontWeight="bold"
             >
               {isMppt ? "P ÷ V" : "Isc"}
@@ -183,8 +183,8 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               width="300"
               height="180"
               rx="12"
-              fill={isExceeded ? "#fef2f2" : "#f0fdf4"}
-              stroke={isExceeded ? "#fca5a5" : "#86efac"}
+              fill={isExceeded ? "#fef2f2" : "#f8fafc"}
+              stroke={isExceeded ? "#fca5a5" : "#cbd5e1"}
               strokeWidth="2"
             />
             {/* Header badge */}
@@ -192,18 +192,18 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               width="300"
               height="36"
               rx="12"
-              fill={isExceeded ? "#fee2e2" : "#dcfce7"}
+              fill={isExceeded ? "#fee2e2" : "#e2e8f0"}
             />
             <rect
               y="24"
               width="300"
               height="12"
-              fill={isExceeded ? "#fee2e2" : "#dcfce7"}
+              fill={isExceeded ? "#fee2e2" : "#e2e8f0"}
             />
             <text
               x="16"
               y="23"
-              fill={isExceeded ? "#991b1b" : "#166534"}
+              fill={isExceeded ? "#991b1b" : "#047857"}
               fontSize="12"
               fontWeight="bold"
               letterSpacing="0.05em"
@@ -225,7 +225,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
             <text
               x="160"
               y="85"
-              fill={isExceeded ? "#dc2626" : "#16a34a"}
+              fill={isExceeded ? "#dc2626" : "#047857"}
               fontSize="18"
               fontWeight="bold"
             >
@@ -237,7 +237,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               y1="102"
               x2="284"
               y2="102"
-              stroke={isExceeded ? "#fecaca" : "#bbf7d0"}
+              stroke={isExceeded ? "#fecaca" : "#e2e8f0"}
               strokeWidth="1"
             />
 
@@ -258,7 +258,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               <text
                 x="16"
                 y="152"
-                fill={isExceeded ? "#b91c1c" : "#15803d"}
+                fill={isExceeded ? "#b91c1c" : "#047857"}
                 fontSize="11"
                 fontWeight="500"
               >
@@ -286,7 +286,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
               y="16"
               textAnchor="middle"
               fill="#475569"
-              fontSize="10"
+              fontSize="11"
               fontWeight="bold"
             >
               DC Bus
@@ -328,7 +328,7 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
             <text x="16" y="120" fill="#64748b" fontSize="11">
               DC Charging Flow:
             </text>
-            <text x="16" y="142" fill="#0284c7" fontSize="13" fontWeight="bold">
+            <text x="16" y="142" fill="#2563eb" fontSize="13" fontWeight="bold">
               {formatAmps(nominalCurrentAmps)} Continuous
             </text>
           </g>
@@ -341,11 +341,11 @@ export const SolarChargeControllerFlowDiagram: React.FC<SolarChargeControllerFlo
           <span>1. Array Wattage: Baseline generation</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
           <span>2. Controller Ampere: Step-down current</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
           <span>3. Battery Bus: Voltage level determines amperage</span>
         </div>
       </div>

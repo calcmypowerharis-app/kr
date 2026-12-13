@@ -29,13 +29,13 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
   bankAh,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg border border-slate-200 p-5 md:p-6 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h3 className="text-base font-bold text-slate-900">
             Energy Tier Flow: Sizing Deration Sequence
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Visualizing the mathematical transition from raw daily consumption down to nominal battery-bank Amp-hours.
           </p>
         </div>
@@ -259,15 +259,15 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               width="45"
               height="24"
               rx="6"
-              fill="#fffbeb"
-              stroke="#fde68a"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
               strokeWidth="1"
             />
             <text
               x="22.5"
               y="16"
               textAnchor="middle"
-              fill="#b45309"
+              fill="#334155"
               fontSize="10"
               fontWeight="700"
             >
@@ -322,7 +322,7 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               x="80"
               y="82"
               textAnchor="middle"
-              fill="#b45309"
+              fill="#334155"
               fontSize="11"
               fontWeight="600"
             >
@@ -348,15 +348,15 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               width="45"
               height="24"
               rx="6"
-              fill="#f0fdf4"
-              stroke="#bbf7d0"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
               strokeWidth="1"
             />
             <text
               x="22.5"
               y="16"
               textAnchor="middle"
-              fill="#15803d"
+              fill="#334155"
               fontSize="10"
               fontWeight="700"
             >
@@ -381,11 +381,11 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               height="160"
               rx="14"
               fill="#eff6ff"
-              stroke="#3b82f6"
+              stroke="#2563eb"
               strokeWidth="2"
             />
-            <rect width="160" height="32" rx="14" fill="#3b82f6" />
-            <rect y="16" width="160" height="16" fill="#3b82f6" />
+            <rect width="160" height="32" rx="14" fill="#2563eb" />
+            <rect y="16" width="160" height="16" fill="#2563eb" />
             <text
               x="80"
               y="21"
@@ -471,12 +471,12 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               width="100"
               height="160"
               rx="14"
-              fill="#ecfdf5"
-              stroke="#10b981"
+              fill="#eff6ff"
+              stroke="#2563eb"
               strokeWidth="2"
             />
-            <rect width="100" height="32" rx="14" fill="#10b981" />
-            <rect y="16" width="100" height="16" fill="#10b981" />
+            <rect width="100" height="32" rx="14" fill="#2563eb" />
+            <rect y="16" width="100" height="16" fill="#2563eb" />
             <text
               x="50"
               y="21"
@@ -491,7 +491,7 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               x="50"
               y="74"
               textAnchor="middle"
-              fill="#065f46"
+              fill="#1e3a8a"
               fontSize="20"
               fontWeight="900"
             >
@@ -501,18 +501,18 @@ export const SolarBatteryFlowDiagram: React.FC<SolarBatteryFlowDiagramProps> = (
               x="50"
               y="94"
               textAnchor="middle"
-              fill="#059669"
+              fill="#1d4ed8"
               fontSize="11"
               fontWeight="700"
             >
               Amp-hours
             </text>
-            <line x1="10" y1="112" x2="90" y2="112" stroke="#a7f3d0" strokeWidth="1" />
+            <line x1="10" y1="112" x2="90" y2="112" stroke="#bfdbfe" strokeWidth="1" />
             <text
               x="50"
               y="134"
               textAnchor="middle"
-              fill="#047857"
+              fill="#1d4ed8"
               fontSize="10"
               fontWeight="600"
             >

@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
 import {
   calculateUpsRuntime,
   CHEMISTRY_DEFAULTS,
@@ -130,7 +129,7 @@ export const UpsCalculator: React.FC = () => {
         <div className="space-y-5">
           {/* Quick Preset Selector */}
           <div>
-            <p className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+            <p className="block text-xs font-semibold text-slate-700 mb-2">
               Quick Appliance Presets
             </p>
             <div className="flex flex-wrap gap-2">
@@ -210,7 +209,7 @@ export const UpsCalculator: React.FC = () => {
           </div>
 
           {showAdvanced && (
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                 <InputField
                   id="inverterEfficiency"
@@ -397,7 +396,7 @@ export const UpsCalculator: React.FC = () => {
       <DisclaimerSection />
 
       {/* Contextual Inverter Sizing Cross-Link */}
-      <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <span className="font-bold">Need to size your power inverter for battery backup?</span>{" "}
           <span>Verify continuous wattage and motor startup surge headroom with our dedicated tool:</span>
@@ -407,11 +406,10 @@ export const UpsCalculator: React.FC = () => {
           className="font-bold text-blue-700 hover:text-blue-900 underline inline-flex items-center gap-1 shrink-0"
         >
           <span>Inverter Size Calculator</span>
-          <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
       {/* Master UPS Runtime Lookup Table */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+      <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
             UPS Runtime Table by Unit Size &amp; Connected Load
@@ -421,7 +419,7 @@ export const UpsCalculator: React.FC = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -439,11 +437,11 @@ export const UpsCalculator: React.FC = () => {
                 <tr key={row.ratingVa} className="hover:bg-slate-50/70 transition">
                   <td className="py-2.5 px-4 font-bold text-slate-900 font-mono">{row.ratingVa}</td>
                   <td className="py-2.5 px-4 font-mono font-medium text-slate-700">{row.ratingWatts}</td>
-                  <td className="py-2.5 px-4 text-xs text-slate-500 font-mono">{row.internalBattery}</td>
-                  <td className="py-2.5 px-4 font-mono text-emerald-700 font-semibold">{row.router20w}</td>
-                  <td className="py-2.5 px-4 font-mono text-blue-700 font-semibold">{row.cpap45w}</td>
+                  <td className="py-2.5 px-4 text-xs text-slate-600 font-mono">{row.internalBattery}</td>
+                  <td className="py-2.5 px-4 font-mono text-slate-800 font-medium">{row.router20w}</td>
+                  <td className="py-2.5 px-4 font-mono text-slate-800 font-medium">{row.cpap45w}</td>
                   <td className="py-2.5 px-4 font-mono text-slate-800 font-medium">{row.workstation100w}</td>
-                  <td className="py-2.5 px-4 font-mono text-amber-700 font-semibold">{row.gamingPc350w}</td>
+                  <td className="py-2.5 px-4 font-mono text-slate-800 font-medium">{row.gamingPc350w}</td>
                 </tr>
               ))}
             </tbody>
@@ -452,10 +450,9 @@ export const UpsCalculator: React.FC = () => {
       </section>
 
       {/* Volt-Amps vs Watts Section */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-3">
+      <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-3">
         <h2 className="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Zap className="w-5 h-5 text-blue-600" />
-          <span>VA vs. Watts in UPS Sizing</span>
+                    <span>VA vs. Watts in UPS Sizing</span>
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
           UPS units list capacity in volt-amps (VA) and watts. Computer power supplies with power factor correction run near 0.95 to 0.99, while some budget units are rated at about 0.6, so a 1,000 VA unit may deliver only 600 W.

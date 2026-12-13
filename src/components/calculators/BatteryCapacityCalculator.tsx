@@ -28,13 +28,7 @@ import { RelatedCalculators, RelatedTool } from "@/components/calculators/Relate
 import {
   AlertCircle,
   Battery,
-  BatteryCharging,
-  Zap,
-  Sliders,
-  Layers,
   ArrowRight,
-  ShieldAlert,
-  Info,
 } from "lucide-react";
 
 type CalculatorMode = "evaluate" | "size";
@@ -378,10 +372,10 @@ export const BatteryCapacityCalculator: React.FC = () => {
         <div className="space-y-6">
           {/* Mode Switcher Tabs */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-slate-700 mb-2">
               Calculator Mode
             </label>
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-lg border border-slate-200">
               <button
                 type="button"
                 onClick={() => setMode("evaluate")}
@@ -436,15 +430,15 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     required
                   />
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Select:</span>
+                    <span className="text-xs font-semibold text-slate-600 mr-1">Quick Select:</span>
                     {COMMON_BATTERY_VOLTAGES.map((v) => (
                       <button
                         key={v.value}
                         type="button"
                         onClick={() => setEvalVoltage(v.value)}
-                        className={`text-[11px] px-2.5 py-1 rounded border font-mono transition ${
+                        className={`text-xs px-2.5 py-1 rounded border font-mono transition ${
                           evalVoltage === v.value
-                            ? "bg-slate-900 text-white border-slate-900"
+                            ? "bg-blue-600 text-white border-blue-600"
                             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
                         }`}
                       >
@@ -468,11 +462,11 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     required
                   />
                   <div className="flex items-center gap-2 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-500">Unit:</span>
+                    <span className="text-xs font-semibold text-slate-600">Unit:</span>
                     <button
                       type="button"
                       onClick={() => setEvalUnit("ah")}
-                      className={`text-[11px] px-2.5 py-1 rounded border font-semibold transition ${
+                      className={`text-xs px-2.5 py-1 rounded border font-semibold transition ${
                         evalUnit === "ah"
                           ? "bg-blue-600 text-white border-blue-600"
                           : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -483,7 +477,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setEvalUnit("mah")}
-                      className={`text-[11px] px-2.5 py-1 rounded border font-semibold transition ${
+                      className={`text-xs px-2.5 py-1 rounded border font-semibold transition ${
                         evalUnit === "mah"
                           ? "bg-blue-600 text-white border-blue-600"
                           : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -522,8 +516,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 />
 
                 {evalWiring === "single" && (
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
-                    <Info className="w-4 h-4 text-blue-500 shrink-0" />
+                  <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
                     <span>Single standalone battery (1S1P). Bank voltage is {evalVoltage}V and capacity is {evalCapacity} Ah.</span>
                   </div>
                 )}
@@ -542,7 +535,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                       helpText="Number of identical batteries connected in series to step up bank voltage."
                       required
                     />
-                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-xl border border-blue-200/70">
+                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-lg border border-blue-200/70">
                       <span className="font-bold">Series Rule:</span> Bank Voltage multiplies ({evalVoltage}V × {evalSeriesCount} = {evalVoltage * evalSeriesCount}V). Bank capacity remains {evalCapacity} Ah. Total batteries: {evalSeriesCount}.
                     </div>
                   </div>
@@ -562,7 +555,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                       helpText="Number of identical strings wired in parallel to multiply Amp-hour capacity."
                       required
                     />
-                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-xl border border-blue-200/70">
+                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-lg border border-blue-200/70">
                       <span className="font-bold">Parallel Rule:</span> Bank Capacity multiplies ({evalCapacity} Ah × {evalParallelStrings} = {evalCapacity * evalParallelStrings} Ah). Bank voltage remains {evalVoltage}V. Total batteries: {evalParallelStrings}.
                     </div>
                   </div>
@@ -596,7 +589,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                         required
                       />
                     </div>
-                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-xl border border-blue-200/70">
+                    <div className="text-xs text-blue-800 bg-blue-50/80 p-3 rounded-lg border border-blue-200/70">
                       <span className="font-bold">Series-Parallel Rule:</span> Total {evalSeriesCount * evalParallelStrings} batteries in a {evalSeriesCount}S{evalParallelStrings}P bank ({evalVoltage * evalSeriesCount}V @ {evalCapacity * evalParallelStrings} Ah). Nominal energy: {((evalVoltage * evalSeriesCount * evalCapacity * evalParallelStrings) / 1000).toFixed(2)} kWh.
                     </div>
                   </div>
@@ -608,9 +601,9 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 <div
                   role="alert"
                   aria-live="polite"
-                  className="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2"
+                  className="p-4 rounded-lg bg-red-50 border border-red-200 space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-red-800 font-bold text-xs">
                     <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                     <span>Input Validation Notice</span>
                   </div>
@@ -641,7 +634,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     required
                   />
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Presets:</span>
+                    <span className="text-xs font-semibold text-slate-600 mr-1">Presets:</span>
                     {[
                       { label: "150W (Starlink / Laptop)", w: 150 },
                       { label: "300W (CPAP / Refrig)", w: 300 },
@@ -652,9 +645,9 @@ export const BatteryCapacityCalculator: React.FC = () => {
                         key={p.label}
                         type="button"
                         onClick={() => setSizeLoadWatts(p.w)}
-                        className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all duration-150 ${
+                        className={`text-xs px-2.5 py-1 rounded-lg border transition-all duration-150 ${
                           sizeLoadWatts === p.w
-                            ? "bg-blue-600 text-white border-blue-600 font-bold shadow-xs ring-2 ring-blue-600/20 scale-[1.02]"
+                            ? "bg-blue-600 text-white border-blue-600 font-bold "
                             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-blue-400"
                         }`}
                       >
@@ -678,7 +671,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     required
                   />
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Duration:</span>
+                    <span className="text-xs font-semibold text-slate-600 mr-1">Duration:</span>
                     {[
                       { label: "4h", h: 4 },
                       { label: "8h", h: 8 },
@@ -689,9 +682,9 @@ export const BatteryCapacityCalculator: React.FC = () => {
                         key={p.label}
                         type="button"
                         onClick={() => setSizeRuntimeHours(p.h)}
-                        className={`text-[11px] px-2 py-1 rounded border transition ${
+                        className={`text-xs px-2 py-1 rounded border transition ${
                           sizeRuntimeHours === p.h
-                            ? "bg-slate-900 text-white border-slate-900 font-semibold"
+                            ? "bg-blue-600 text-white border-blue-600 font-semibold"
                             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
                         }`}
                       >
@@ -718,15 +711,15 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     required
                   />
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Select:</span>
+                    <span className="text-xs font-semibold text-slate-600 mr-1">Quick Select:</span>
                     {[12, 24, 48].map((v) => (
                       <button
                         key={v}
                         type="button"
                         onClick={() => setSizeVoltage(v)}
-                        className={`text-[11px] px-2.5 py-1 rounded border font-mono transition ${
+                        className={`text-xs px-2.5 py-1 rounded border font-mono transition ${
                           sizeVoltage === v
-                            ? "bg-slate-900 text-white border-slate-900"
+                            ? "bg-blue-600 text-white border-blue-600"
                             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
                         }`}
                       >
@@ -761,7 +754,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                     helpText="Typically 85% to 90% for pure sine wave inverters factoring standby consumption."
                   />
                 ) : (
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                  <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
                     <span className="font-bold text-slate-800">Direct DC Mode: </span>
                     100% direct electrical efficiency (no DC-to-AC conversion loss).
                   </div>
@@ -795,9 +788,9 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 <div
                   role="alert"
                   aria-live="polite"
-                  className="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2"
+                  className="p-4 rounded-lg bg-red-50 border border-red-200 space-y-2"
                 >
-                  <div className="flex items-center gap-2 text-red-800 font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-red-800 font-bold text-xs">
                     <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                     <span>Input Validation Notice</span>
                   </div>
@@ -820,7 +813,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
               <ResultCard
                 icon="zap"
                 primaryTitle="Estimated Usable Energy"
-                primaryValue={evalResults.isValid ? evalResults.formattedUsableWh : "--"}
+                primaryValue={evalResults.isValid ? evalResults.formattedUsableWh : "N/A"}
                 primarySubtext={
                   evalResults.isValid
                     ? `${evalResults.formattedUsableKwh} usable at ${evalResults.dodPercentUsed}% Depth of Discharge (${evalResults.bankVoltage}V Bank)`
@@ -829,12 +822,12 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 stats={[
                   {
                     label: "Total Nominal Energy",
-                    value: evalResults.isValid ? evalResults.formattedNominalWh : "--",
+                    value: evalResults.isValid ? evalResults.formattedNominalWh : "N/A",
                     subtext: evalResults.isValid ? `(${evalResults.formattedNominalKwh})` : undefined,
                   },
                   {
                     label: "Bank Capacity (Ah)",
-                    value: evalResults.isValid ? evalResults.formattedBankAh : "--",
+                    value: evalResults.isValid ? evalResults.formattedBankAh : "N/A",
                     subtext:
                       evalResults.totalBatteries > 1
                         ? `${evalResults.parallelStrings} parallel string(s)`
@@ -842,7 +835,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   },
                   {
                     label: "Bank Voltage",
-                    value: evalResults.isValid ? `${evalResults.bankVoltage} V` : "--",
+                    value: evalResults.isValid ? `${evalResults.bankVoltage} V` : "N/A",
                     subtext:
                       evalResults.totalBatteries > 1
                         ? `${evalResults.seriesCount} in series per string`
@@ -850,7 +843,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   },
                   {
                     label: "Total Batteries in Bank",
-                    value: evalResults.isValid ? `${evalResults.totalBatteries} Units` : "--",
+                    value: evalResults.isValid ? `${evalResults.totalBatteries} Units` : "N/A",
                     subtext:
                       evalResults.totalBatteries > 1
                         ? `${evalResults.seriesCount}S${evalResults.parallelStrings}P arrangement`
@@ -873,12 +866,11 @@ export const BatteryCapacityCalculator: React.FC = () => {
 
               {/* Wiring Summary Detail Card */}
               {evalResults.isValid && evalResults.totalBatteries > 1 && (
-                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider">
-                    <Layers className="w-4 h-4 text-blue-400" />
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
                     <span>Bank Wiring Architecture</span>
                   </div>
-                  <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
                     {evalResults.wiringSummary}
                   </p>
                 </div>
@@ -886,8 +878,8 @@ export const BatteryCapacityCalculator: React.FC = () => {
 
               {/* Calculation Methodology Callout */}
               {evalResults.isValid && (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1 font-mono leading-relaxed">
-                  <div className="font-sans font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-1">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1 font-mono leading-relaxed">
+                  <div className="font-sans font-bold text-slate-900 text-xs mb-1">
                     Active Formula Breakdown
                   </div>
                   <div>{evalResults.formulaExplanation}</div>
@@ -900,7 +892,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
               <ResultCard
                 icon="zap"
                 primaryTitle="Required Nominal Capacity"
-                primaryValue={sizeResults.isValid ? sizeResults.formattedNominalWh : "--"}
+                primaryValue={sizeResults.isValid ? sizeResults.formattedNominalWh : "N/A"}
                 primarySubtext={
                   sizeResults.isValid
                     ? `${sizeResults.formattedBankAh} at ${sizeVoltage}V DC (Provides ${sizeResults.formattedRawWh} usable load energy)`
@@ -909,7 +901,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 stats={[
                   {
                     label: "Required Bank Capacity",
-                    value: sizeResults.isValid ? sizeResults.formattedBankAh : "--",
+                    value: sizeResults.isValid ? sizeResults.formattedBankAh : "N/A",
                     subtext: `@ ${sizeVoltage}V System`,
                   },
                   {
@@ -922,12 +914,12 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   },
                   {
                     label: "Continuous DC Draw",
-                    value: sizeResults.isValid ? `${sizeResults.dcCurrentAmps} A` : "--",
+                    value: sizeResults.isValid ? `${sizeResults.dcCurrentAmps} A` : "N/A",
                     subtext: "Current from battery",
                   },
                   {
                     label: "Raw Appliance Demand",
-                    value: sizeResults.isValid ? sizeResults.formattedRawWh : "--",
+                    value: sizeResults.isValid ? sizeResults.formattedRawWh : "N/A",
                     subtext: `${sizeLoadWatts}W × ${sizeRuntimeHours}h`,
                   },
                 ]}
@@ -942,8 +934,8 @@ export const BatteryCapacityCalculator: React.FC = () => {
 
               {/* Sizing Step Breakdown Card */}
               {sizeResults.isValid && (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1 font-mono leading-relaxed">
-                  <div className="font-sans font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-1">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1 font-mono leading-relaxed">
+                  <div className="font-sans font-bold text-slate-900 text-xs mb-1">
                     Sizing Formula Steps
                   </div>
                   <div>{sizeResults.formulaExplanation}</div>
@@ -953,8 +945,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
           )}
 
           {/* Quick Cross-Link to Battery Bank Amp Hours Guide & Related Tools */}
-          <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-start gap-3">
-            <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-start gap-3">
             <div className="space-y-1.5">
               <span className="font-bold">Need help calculating or wiring a multi-battery bank?</span>
               <p className="text-blue-800 leading-relaxed">
@@ -998,7 +989,7 @@ export const BatteryCapacityCalculator: React.FC = () => {
       }
     >
       {/* Visual Diagram: Nominal vs Usable DoD */}
-      <div className="my-8 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+      <div className="my-8 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm">
         <Image
           src="/images/calculators/battery-capacity-nominal-vs-usable-dod.webp"
           alt="Educational diagram comparing nominal battery capacity in Watt-hours versus usable energy across LiFePO4 lithium at 85% depth of discharge and lead-acid AGM at 50% depth of discharge."
@@ -1015,11 +1006,8 @@ export const BatteryCapacityCalculator: React.FC = () => {
       {/* In-depth Educational Guide & Reference Content */}
       <div className="space-y-10 mt-10">
         {/* Section 1: Understanding Nominal vs Usable */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-              <Battery className="w-5 h-5" />
-            </div>
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Understanding Nominal vs. Usable Battery Capacity
             </h2>
@@ -1032,24 +1020,24 @@ export const BatteryCapacityCalculator: React.FC = () => {
               Discharging past recommended limits damages cells and shortens lifespan. If you charge your battery bank with solar panels, calculate your array&apos;s optimal angle using our <Link href="/solar-panel-tilt-calculator" className="text-blue-600 hover:underline font-medium">Solar Panel Tilt Angle Calculator</Link>.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                <div className="font-bold text-emerald-900 text-sm mb-1">LiFePO4 Lithium</div>
-                <div className="text-2xl font-black text-emerald-700 mb-2">80% to 90%</div>
-                <p className="text-xs text-emerald-800 leading-relaxed">
+              <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
+                <div className="font-bold text-slate-900 text-sm mb-1">LiFePO4 Lithium</div>
+                <div className="text-2xl font-bold text-blue-600 mb-2">80% to 90%</div>
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Safely discharges 80% to 90% of rated capacity daily. Delivers 3,000 to 5,000+ full charge-discharge cycles without rapid degradation.
                 </p>
               </div>
-              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
-                <div className="font-bold text-amber-900 text-sm mb-1">Lead-Acid (AGM / Gel)</div>
-                <div className="text-2xl font-black text-amber-700 mb-2">50% Max</div>
-                <p className="text-xs text-amber-800 leading-relaxed">
+              <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
+                <div className="font-bold text-slate-900 text-sm mb-1">Lead-Acid (AGM / Gel)</div>
+                <div className="text-2xl font-bold text-blue-600 mb-2">50% Max</div>
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Industry standard guidelines recommend a maximum 50% depth of discharge. Draining lead-acid below 50% accelerates lead sulfate crystallization and destroys plate life.
                 </p>
               </div>
-              <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/50">
-                <div className="font-bold text-blue-900 text-sm mb-1">Lithium-Ion (NMC)</div>
-                <div className="text-2xl font-black text-blue-700 mb-2">80% Typical</div>
-                <p className="text-xs text-blue-800 leading-relaxed">
+              <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
+                <div className="font-bold text-slate-900 text-sm mb-1">Lithium-Ion (NMC)</div>
+                <div className="text-2xl font-bold text-blue-600 mb-2">80% Typical</div>
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Used in consumer portable power stations and electronics. High energy density with an optimal operating window of 10% to 90% state of charge.
                 </p>
               </div>
@@ -1090,11 +1078,8 @@ export const BatteryCapacityCalculator: React.FC = () => {
         />
 
         {/* Section: Usable Energy Comparison by Chemistry */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-              <Battery className="w-5 h-5" />
-            </div>
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Same battery, different chemistry: usable energy compared
             </h2>
@@ -1112,12 +1097,12 @@ export const BatteryCapacityCalculator: React.FC = () => {
                 <tr>
                   <td className="py-3 px-4 font-bold text-slate-900">LiFePO4</td>
                   <td className="py-3 px-4 font-medium text-slate-800">85% usable</td>
-                  <td className="py-3 px-4 font-mono text-emerald-600 font-semibold">1,200 Wh x 0.85 = 1,020 Wh usable</td>
+                  <td className="py-3 px-4 font-mono text-slate-900 font-semibold">1,200 Wh x 0.85 = 1,020 Wh usable</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-slate-900">Lead-acid (AGM / Gel / Flooded)</td>
                   <td className="py-3 px-4 font-medium text-slate-800">50% usable</td>
-                  <td className="py-3 px-4 font-mono text-amber-600 font-semibold">1,200 Wh x 0.50 = 600 Wh usable</td>
+                  <td className="py-3 px-4 font-mono text-slate-900 font-semibold">1,200 Wh x 0.50 = 600 Wh usable</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-slate-900">Lithium-ion NMC</td>
@@ -1127,17 +1112,14 @@ export const BatteryCapacityCalculator: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-600">
             Same 12V 100Ah battery - usable energy changes with chemistry. These DoD figures are the same ones the calculator above uses.
           </p>
         </section>
 
         {/* Section 4: Battery Bank Wiring (Series vs Parallel) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        <section className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="p-2 bg-purple-50 text-purple-600 rounded-lg">
-              <Layers className="w-5 h-5" />
-            </div>
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Battery Bank Wiring: Series vs. Parallel Architecture
             </h2>
@@ -1163,29 +1145,28 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   <td className="py-3 px-4">Positive (+) to Negative (-)</td>
                   <td className="py-3 px-4 font-mono font-semibold text-blue-600">Adds Up (V × N)</td>
                   <td className="py-3 px-4 font-mono">Unchanged (1 × Ah)</td>
-                  <td className="py-3 px-4 font-mono font-semibold text-emerald-600">Multiplies (Wh × N)</td>
+                  <td className="py-3 px-4 font-mono font-semibold text-slate-900">Multiplies (Wh × N)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-slate-900">Parallel</td>
                   <td className="py-3 px-4">Positive (+) to (+), Neg (-) to (-)</td>
                   <td className="py-3 px-4 font-mono">Unchanged (1 × V)</td>
                   <td className="py-3 px-4 font-mono font-semibold text-blue-600">Adds Up (Ah × N)</td>
-                  <td className="py-3 px-4 font-mono font-semibold text-emerald-600">Multiplies (Wh × N)</td>
+                  <td className="py-3 px-4 font-mono font-semibold text-slate-900">Multiplies (Wh × N)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-slate-900">Series-Parallel</td>
                   <td className="py-3 px-4">Pairs in series, then paralleled</td>
                   <td className="py-3 px-4 font-mono font-semibold text-blue-600">Increases (e.g. 24V)</td>
                   <td className="py-3 px-4 font-mono font-semibold text-blue-600">Increases (e.g. 200Ah)</td>
-                  <td className="py-3 px-4 font-mono font-semibold text-emerald-600">Multiplies (Wh × N)</td>
+                  <td className="py-3 px-4 font-mono font-semibold text-slate-900">Multiplies (Wh × N)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs md:text-sm space-y-2">
+          <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs md:text-sm space-y-2">
             <div className="flex items-center gap-2 font-bold text-amber-800">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-amber-700" />
               <span>Critical Multi-Battery Safety Rule</span>
             </div>
             <p className="leading-relaxed">

@@ -1,26 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Battery,
-  Zap,
-  BatteryCharging,
-  Plug,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Sliders,
-  Cpu,
-  CheckCircle2,
-  Clock,
-  HelpCircle,
-  Calculator,
-  Flame,
-  Thermometer,
-  Gauge,
-  Receipt,
-  SunMedium,
-} from "lucide-react";
+import { Battery, Plug, ArrowRight, Calculator } from "lucide-react";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -181,7 +162,7 @@ export default function WattHoursExplainedPage() {
         {/* Breadcrumb Context */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -209,12 +190,11 @@ export default function WattHoursExplainedPage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold uppercase tracking-wider">
+                <span className="text-xs font-medium text-slate-600">
                   Energy Fundamentals
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>9 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -225,7 +205,7 @@ export default function WattHoursExplainedPage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 What Is a Watt-Hour (Wh)? Watts vs. Watt-Hours Explained
               </h1>
 
@@ -266,12 +246,11 @@ export default function WattHoursExplainedPage() {
                 <strong>A Watt-hour (symbol: Wh) is a unit of electrical energy</strong> that quantifies the total work performed or power consumed over time. One Watt-hour represents exactly one Watt of power delivered continuously for one hour.
               </p>
 
-              <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
-                <div className="font-bold text-blue-900 text-base flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-blue-600" />
+              <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                <div className="font-bold text-slate-700 text-base flex items-center gap-2">
                   <span>The Fundamental Definition</span>
                 </div>
-                <p className="text-sm sm:text-base text-blue-950 font-mono font-bold">
+                <p className="text-sm sm:text-base text-slate-700 font-mono font-bold">
                   1 Watt-hour (Wh) = 1 Watt (W) × 1 Hour (h)
                 </p>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -302,9 +281,8 @@ export default function WattHoursExplainedPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
-                    <Gauge className="w-5 h-5 text-amber-500" />
                     <span>Watts (W) = Power (Rate)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -312,9 +290,8 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-base">
-                    <BatteryCharging className="w-5 h-5 text-emerald-600" />
                     <span>Watt-Hours (Wh) = Energy (Total Work)</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -324,9 +301,8 @@ export default function WattHoursExplainedPage() {
               </div>
 
               {/* The Driving Analogy Callout */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 space-y-3 shadow-sm">
                 <div className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <Info className="w-5 h-5 text-blue-600" />
                   <span>The Automotive Speed vs. Distance Analogy</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -353,28 +329,28 @@ export default function WattHoursExplainedPage() {
               </p>
 
               {/* Formula Card */}
-              <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-4 shadow-md">
-                <div className="text-xs uppercase tracking-wider text-blue-400 font-bold">
+              <div className="bg-slate-50 border border-slate-200 text-slate-900 rounded-lg p-6 space-y-4 shadow-sm">
+                <div className="text-xs text-slate-600 font-semibold">
                   Governing Calculation Formulas
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                    <span className="text-xs text-slate-400 block">Calculate Watt-Hours:</span>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-emerald-400">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
+                    <span className="text-xs text-slate-600 block">Calculate Watt-Hours:</span>
+                    <div className="text-xl sm:text-2xl font-mono font-bold text-slate-900">
                       Wh = W × Hours
                     </div>
-                    <span className="text-xs text-slate-400 block pt-1">
+                    <span className="text-xs text-slate-600 block pt-1">
                       Watt-hours = Power in Watts × Run Time in Hours
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                    <span className="text-xs text-slate-400 block">Calculate Kilowatt-Hours:</span>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-blue-400">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
+                    <span className="text-xs text-slate-600 block">Calculate Kilowatt-Hours:</span>
+                    <div className="text-xl sm:text-2xl font-mono font-bold text-slate-900">
                       kWh = (W × Hours) ÷ 1,000
                     </div>
-                    <span className="text-xs text-slate-400 block pt-1">
+                    <span className="text-xs text-slate-600 block pt-1">
                       Kilowatt-hours = Watt-hours divided by 1,000
                     </span>
                   </div>
@@ -392,7 +368,7 @@ export default function WattHoursExplainedPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Continuous Example */}
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-2 shadow-xs">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm space-y-2 shadow-sm">
                     <span className="font-bold text-slate-900 block text-base">
                       1. Constant Continuous Load
                     </span>
@@ -407,7 +383,7 @@ export default function WattHoursExplainedPage() {
                   </div>
 
                   {/* Cycling Example */}
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-2 shadow-xs">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm space-y-2 shadow-sm">
                     <span className="font-bold text-slate-900 block text-base">
                       2. Cycling Appliance Load (Duty Cycle)
                     </span>
@@ -435,7 +411,7 @@ export default function WattHoursExplainedPage() {
               </p>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse bg-white rounded-lg border border-slate-200">
                   <thead className="bg-slate-100 text-slate-900 border-b border-slate-200">
                     <tr>
                       <th className="p-3 font-bold">Unit Symbol</th>
@@ -454,7 +430,7 @@ export default function WattHoursExplainedPage() {
                       <td className="p-3 font-mono">W = V × A × PF</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono font-bold text-emerald-600">Wh (Watt-hours)</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">Wh (Watt-hours)</td>
                       <td className="p-3 font-semibold text-slate-900">Energy</td>
                       <td className="p-3">Total cumulative electricity consumed or stored</td>
                       <td className="p-3">500Wh used running a 100W load for 5 hours</td>
@@ -468,21 +444,21 @@ export default function WattHoursExplainedPage() {
                       <td className="p-3 font-mono">kW = W ÷ 1,000</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono font-bold text-emerald-600">kWh (Kilowatt-hours)</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">kWh (Kilowatt-hours)</td>
                       <td className="p-3 font-semibold text-slate-900">Energy</td>
                       <td className="p-3">1,000 Watt-hours of cumulative energy</td>
                       <td className="p-3">3kWh used running a 1,500W load for 2 hours</td>
                       <td className="p-3 font-mono">kWh = kW × Hours</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono font-bold text-indigo-600">Ah (Amp-hours)</td>
+                      <td className="p-3 font-mono font-bold text-slate-700">Ah (Amp-hours)</td>
                       <td className="p-3 font-semibold text-slate-900">Electric Charge</td>
                       <td className="p-3">Volume of electrical charge inside a battery</td>
                       <td className="p-3">100Ah deep-cycle marine or solar battery</td>
                       <td className="p-3 font-mono">Ah = A × Hours</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono font-bold text-purple-600">V (Volts)</td>
+                      <td className="p-3 font-mono font-bold text-slate-700">V (Volts)</td>
                       <td className="p-3 font-semibold text-slate-900">Potential Difference</td>
                       <td className="p-3">Electrical pressure driving current flow</td>
                       <td className="p-3">120V household wall outlet or 12V battery</td>
@@ -503,7 +479,7 @@ export default function WattHoursExplainedPage() {
                 In the International System of Units (SI), the prefix <strong>kilo</strong> means one thousand. Therefore:
               </p>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono font-bold text-slate-900 text-center">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm font-mono font-bold text-slate-900 text-center">
                 1 Kilowatt-Hour (kWh) = 1,000 Watt-Hours (Wh)
               </div>
 
@@ -515,9 +491,8 @@ export default function WattHoursExplainedPage() {
               </p>
 
               {/* Utility Billing Worked Calculation */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3 shadow-xs">
+              <div className="bg-white rounded-lg border border-slate-200 p-5 sm:p-6 space-y-3 shadow-sm">
                 <div className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <Receipt className="w-5 h-5 text-indigo-600" />
                   <span>How to Calculate the Operating Cost of Any Appliance</span>
                 </div>
 
@@ -537,7 +512,7 @@ export default function WattHoursExplainedPage() {
                   </li>
                 </ol>
 
-                <p className="text-xs sm:text-sm text-slate-600 bg-slate-100/70 p-3.5 rounded-xl border border-slate-200 leading-relaxed mt-3">
+                <p className="text-xs sm:text-sm text-slate-600 bg-slate-100/70 p-3.5 rounded-lg border border-slate-200 leading-relaxed mt-3">
                   For a complete walkthrough of calculating appliance energy consumption, duty cycles, standby phantom power, and electric bill cost calculations, read our in-depth guide on{" "}
                   <Link
                     href="/electricity-use-calculator"
@@ -559,7 +534,7 @@ export default function WattHoursExplainedPage() {
                 Batteries are frequently stamped with an <strong>Amp-hour (Ah)</strong> capacity rather than a Watt-hour rating. To find total energy stored inside any battery, multiply the Amp-hours by nominal operating voltage:
               </p>
 
-              <div className="p-4 rounded-xl bg-slate-900 text-white font-mono text-center text-lg sm:text-xl font-bold shadow-xs">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 font-mono text-center text-lg sm:text-xl font-bold shadow-sm">
                 Nominal Stored Energy (Wh) = Amp-Hours (Ah) × Nominal Voltage (V)
               </div>
 
@@ -568,9 +543,9 @@ export default function WattHoursExplainedPage() {
                   Consider a standard <strong>12V 100Ah deep-cycle battery</strong>:
                 </p>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-sm text-slate-800 space-y-1">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 font-mono text-sm text-slate-800 space-y-1">
                   <div>Nominal Stored Energy = 12 Volts × 100 Amp-hours = <strong>1,200 Watt-hours (Wh)</strong></div>
-                  <div className="text-xs text-slate-500 font-sans">
+                  <div className="text-xs text-slate-600 font-sans">
                     Equivalent to 1.20 kilowatt-hours (kWh) of gross stored energy.
                   </div>
                 </div>
@@ -597,7 +572,7 @@ export default function WattHoursExplainedPage() {
                 Once you know the energy capacity of your battery bank in Watt-hours and the power draw of your connected equipment in Watts, calculating basic theoretical backup duration is straightforward:
               </p>
 
-              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 font-mono text-sm sm:text-base font-bold text-blue-950 text-center">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 font-mono text-sm sm:text-base font-bold text-slate-700 text-center">
                 Theoretical Runtime (Hours) = Battery Energy (Wh) ÷ Connected Load (W)
               </div>
 
@@ -605,7 +580,7 @@ export default function WattHoursExplainedPage() {
                 Taking our 1,200Wh battery running a 100-Watt load:
               </p>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-sm text-slate-800 space-y-1">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 font-mono text-sm text-slate-800 space-y-1">
                 <div>Theoretical Duration = 1,200 Watt-hours ÷ 100 Watts = <strong>12 Hours</strong></div>
               </div>
 
@@ -617,7 +592,7 @@ export default function WattHoursExplainedPage() {
                 <strong>No. Real-world runtime will always be lower than the theoretical formula suggests.</strong> In practice, a 12V 100Ah battery running a 100W load will deliver approximately <strong>5.1 to 5.4 hours</strong> (for traditional lead-acid) to <strong>9.2 to 9.7 hours</strong> (for modern LiFePO4 lithium), depending on inverter conversion efficiency (85% to 90%).
               </p>
 
-              <p className="text-xs sm:text-sm text-slate-600 bg-blue-50/70 p-4 rounded-xl border border-blue-200 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 bg-blue-50/70 p-4 rounded-lg border border-blue-200 leading-relaxed">
                 For complete appliance runtimes covering refrigerators, TVs, laptops, CPAP machines, and inverters, read our dedicated guide on{" "}
                 <Link
                   href="/how-long-will-a-100ah-battery-last"
@@ -640,7 +615,7 @@ export default function WattHoursExplainedPage() {
               </p>
 
               <div className="space-y-4 pt-2">
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <span className="font-bold text-slate-900 text-base block">
                     1. Usable Depth of Discharge (DoD) Limits
                   </span>
@@ -652,7 +627,7 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <span className="font-bold text-slate-900 text-base block">
                     2. Inverter DC-to-AC Conversion Efficiency
                   </span>
@@ -664,7 +639,7 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <span className="font-bold text-slate-900 text-base block">
                     3. Discharge Rate &amp; Peukert&apos;s Law
                   </span>
@@ -673,7 +648,7 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <span className="font-bold text-slate-900 text-base block">
                     4. Appliance Cycling &amp; Startup Inrush Surges
                   </span>
@@ -682,7 +657,7 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <span className="font-bold text-slate-900 text-base block">
                     5. Ambient Operating Temperature
                   </span>
@@ -704,9 +679,8 @@ export default function WattHoursExplainedPage() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <SunMedium className="w-4 h-4 text-amber-500" />
                     <span>Off-Grid Solar Storage</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -717,9 +691,8 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <Cpu className="w-4 h-4 text-blue-600" />
                     <span>Home Office UPS Units</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -727,9 +700,8 @@ export default function WattHoursExplainedPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 shadow-sm">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <BatteryCharging className="w-4 h-4 text-emerald-600" />
                     <span>Portable Power Stations</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -746,29 +718,29 @@ export default function WattHoursExplainedPage() {
               </h2>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Misconception 1: &ldquo;Watts per Hour&rdquo; Does Not Exist
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-700 leading-relaxed">
                     Phrases like &ldquo;500 Watts per hour&rdquo; are physically inaccurate because power is already a rate (Joules per second). The correct terminology is <strong>Watt-hours</strong>, which represents power multiplied by time.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Misconception 2: Treating Inverter Wattage as Storage Capacity
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-700 leading-relaxed">
                     An inverter rated at 2,000 Watts can supply 2,000 Watts of instantaneous power, but stores zero energy. Stored energy comes solely from the connected battery bank, so a 2,000W inverter on an empty battery delivers zero Watt-hours.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm space-y-1">
-                  <span className="font-bold text-amber-900 text-sm block">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
+                  <span className="font-bold text-slate-900 text-sm block">
                     Misconception 3: Assuming Nameplate Wh Is 100% Usable
                   </span>
-                  <p className="text-amber-800 leading-relaxed">
+                  <p className="text-slate-700 leading-relaxed">
                     A battery rated for 1,200Wh never yields 1,200Wh to AC appliances. Always factor in depth of discharge safety margins and 10% to 15% inverter conversion losses when sizing emergency backup systems.
                   </p>
                 </div>
@@ -777,24 +749,23 @@ export default function WattHoursExplainedPage() {
 
             {/* Section 11: Calculator Bridge */}
             <section id="calculator-bridge" className="space-y-4 scroll-mt-24">
-              <div className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg border border-blue-800">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
-                  <Calculator className="w-4 h-4 text-emerald-400" />
+              <div className="bg-white border border-slate-200 border-l-4 border-l-blue-600 text-slate-900 rounded-lg p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
                   <span>Free Engineering Calculators</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                   Calculate Your Real-World Battery Runtime &amp; Circuit Amps
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                   Skip the manual calculations. Use CalcMyPower interactive tools to estimate battery runtime hours with chemistry depth of discharge and inverter efficiency, or convert circuit Watts and Amps across 12V DC, 120V AC, and 240V systems.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href="/battery-capacity-calculator"
-                    className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-md"
+                    className="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm inline-flex items-center gap-2 transition shadow-sm"
                   >
                     <span>Battery Capacity Calculator</span>
                     <ArrowRight className="w-4 h-4" />
@@ -802,28 +773,28 @@ export default function WattHoursExplainedPage() {
 
                   <Link
                     href="/ups-battery-backup-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-300"
                   >
                     <span>UPS Runtime Calculator</span>
                   </Link>
 
                   <Link
                     href="/watts-to-amps-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-300"
                   >
                     <span>Watts to Amps Calculator</span>
                   </Link>
 
                   <Link
                     href="/amps-to-watts-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-300"
                   >
                     <span>Amps to Watts Calculator</span>
                   </Link>
 
                   <Link
                     href="/three-phase-power-calculator"
-                    className="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-700"
+                    className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm inline-flex items-center gap-2 transition border border-slate-300"
                   >
                     <span>Three Phase Power Calculator</span>
                   </Link>
@@ -837,7 +808,7 @@ export default function WattHoursExplainedPage() {
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   Clear, practical answers to common questions about Watt-hours, kilowatt-hours, and electrical energy calculations.
                 </p>
               </div>
@@ -846,7 +817,7 @@ export default function WattHoursExplainedPage() {
                 {FAQ_DATA.map((faq, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition space-y-2"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 transition space-y-2"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4 text-base sm:text-lg">
                       <span>{faq.question}</span>
@@ -867,18 +838,15 @@ export default function WattHoursExplainedPage() {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Related Power, Battery Backup &amp; Sizing Tools
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Explore companion calculators and engineering guides on CalcMyPower:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <Link
                   href="/electricity-use-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2 sm:col-span-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2 sm:col-span-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Electricity Usage Calculator
                   </h3>
@@ -889,11 +857,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/battery-capacity-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Battery className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Battery Capacity &amp; Sizing Calculator
                   </h3>
@@ -904,11 +869,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/solar-battery-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <SunMedium className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Solar Battery Calculator
                   </h3>
@@ -919,11 +881,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/what-does-ah-mean-on-a-battery"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <BatteryCharging className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     What Does Ah Mean on a Battery?
                   </h3>
@@ -934,11 +893,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/ups-battery-backup-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Calculator className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     UPS Battery Backup Run-Time Calculator
                   </h3>
@@ -949,11 +905,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Cpu className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Watts to Amps Electrical Calculator
                   </h3>
@@ -964,11 +917,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/amps-to-watts-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Amps to Watts Electrical Calculator
                   </h3>
@@ -979,11 +929,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/how-long-will-a-100ah-battery-last"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Clock className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     100Ah Battery Runtime Guide
                   </h3>
@@ -994,11 +941,8 @@ export default function WattHoursExplainedPage() {
 
                 <Link
                   href="/electricity-use-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Receipt className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     How to Calculate Electricity Usage
                   </h3>
@@ -1010,7 +954,7 @@ export default function WattHoursExplainedPage() {
             </section>
 
             {/* Section 14: Authoritative Sources & References */}
-            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-500">
+            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-600">
               <h2 className="font-bold text-slate-700 text-sm">
                 Authoritative Sources &amp; References
               </h2>

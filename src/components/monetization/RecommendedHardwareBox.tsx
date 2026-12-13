@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ExternalLink, Package, ShoppingCart, Check } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { getAmazonSearchUrl, AMAZON_LINK_REL } from "@/config/affiliate";
 import {
   getHardwareClusterForSlug,
-  HardwareProduct,
 } from "@/lib/monetization/hardware-catalog";
 import { HardwareIcon } from "@/components/monetization/HardwareIcons";
 
@@ -25,29 +24,13 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
 
   if (!isMounted) return null;
 
-  const getRibbonBadgeClass = (color: HardwareProduct["ribbonColor"]) => {
-    switch (color) {
-      case "amber":
-        return "bg-amber-500 text-slate-950 border-amber-600/40";
-      case "blue":
-        return "bg-blue-600 text-white border-blue-700/40";
-      case "emerald":
-        return "bg-emerald-600 text-white border-emerald-700/40";
-      default:
-        return "bg-slate-800 text-white border-slate-700";
-    }
-  };
-
   return (
-    <section className="bg-slate-50/70 rounded-3xl border border-slate-200/90 p-6 md:p-8 shadow-sm space-y-6">
+    <section className="bg-white rounded-lg border border-slate-200 p-4 md:p-6 space-y-6">
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-amber-500/10 text-amber-600 rounded-xl border border-amber-500/20 shadow-xs">
-            <ShoppingCart className="w-5 h-5" />
-          </div>
           <div>
-            <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            <h3 className="text-lg md:text-xl font-bold text-slate-900">
               {cluster.clusterTitle}
             </h3>
             <p className="text-xs md:text-sm text-slate-600 mt-0.5">
@@ -55,10 +38,9 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
             </p>
           </div>
         </div>
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-xs self-start sm:self-auto">
-          <Package className="w-4 h-4 text-blue-600" />
-          <span>Recommended Hardware Sizing</span>
-        </div>
+        <p className="text-xs font-medium text-slate-600 self-start sm:self-auto">
+          Recommended Hardware Sizing
+        </p>
       </div>
 
       {/* 3-Column Wirecutter / Buyer's Guide Product Cards */}
@@ -68,37 +50,31 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
           return (
             <div
               key={item.id}
-              className="relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white hover:border-amber-400 hover:shadow-lg transition-all duration-200 overflow-hidden group"
+              className="relative flex flex-col justify-between rounded-lg border border-slate-200 bg-white hover:border-slate-400 transition overflow-hidden group"
             >
-              {/* Top Ribbon Badge */}
-              <div className="pt-3 px-4 flex items-center justify-between">
-                <span
-                  className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-xs ${getRibbonBadgeClass(
-                    item.ribbonColor
-                  )}`}
-                >
-                  {item.badge}
-                </span>
-              </div>
+              {/* Category label (plain text) */}
+              <p className="pt-3 px-4 text-xs font-medium text-slate-600">
+                {item.badge}
+              </p>
 
               {/* Product Visual Showcase Header with Polish */}
-              <div className="my-3 mx-4 p-2 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center relative overflow-hidden group-hover:border-amber-400/60 transition-colors">
-                <HardwareIcon name={item.iconName} className="w-full h-28 max-w-[200px] transition-transform duration-200 group-hover:scale-105" />
+              <div className="my-3 mx-4 p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center relative overflow-hidden">
+                <HardwareIcon name={item.iconName} className="w-full h-28 max-w-[200px]" />
               </div>
 
               {/* Product Info & Specs */}
               <div className="px-5 pb-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-amber-600 uppercase tracking-wide">
+                    <span className="text-xs font-semibold text-slate-600">
                       {item.brand}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="text-xs font-medium text-slate-600">
                       {item.priceTier}
                     </span>
                   </div>
 
-                  <h4 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition leading-snug">
+                  <h4 className="text-base font-semibold text-slate-900 leading-snug">
                     {item.title}
                   </h4>
 
@@ -114,24 +90,22 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
                       key={sIdx}
                       className="flex items-center gap-2 text-xs font-medium text-slate-700"
                     >
-                      <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
-                      </div>
+                      <span aria-hidden="true" className="text-slate-400">&bull;</span>
                       <span>{spec}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Full-Width High-Contrast Amazon Amber CTA Button */}
+                {/* Full-width Amazon CTA button */}
                 <div className="pt-2">
                   <a
                     href={searchUrl}
                     target="_blank"
                     rel={AMAZON_LINK_REL}
-                    className="w-full bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2 text-xs sm:text-sm transition-all group-hover:shadow-md"
+                    className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   >
                     <span>Check Price on Amazon</span>
-                    <ExternalLink className="w-4 h-4 text-slate-950 shrink-0" />
+                    <ExternalLink className="w-4 h-4 shrink-0" />
                   </a>
                 </div>
               </div>
@@ -141,7 +115,7 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
       </div>
 
       {/* FTC Associate Micro-Disclosure */}
-      <div className="pt-2 border-t border-slate-200/80 text-[11px] text-slate-500 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2">
         <p>
           As an Amazon Associate, CalcMyPower earns from qualifying purchases. Pricing and availability subject to change.
         </p>

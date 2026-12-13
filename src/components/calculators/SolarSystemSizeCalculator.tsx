@@ -33,20 +33,6 @@ import {
   RelatedTool,
 } from "@/components/calculators/RelatedCalculators";
 import { SolarSystemSizeFlowDiagram } from "@/components/calculators/SolarSystemSizeFlowDiagram";
-import {
-  Sun,
-  Zap,
-  Layers,
-  Home,
-  Sliders,
-  CheckCircle2,
-  Info,
-  Calendar,
-  Grid,
-  Maximize2,
-  ArrowRight,
-  ShieldAlert,
-} from "lucide-react";
 
 const RELATED_TOOLS: RelatedTool[] = [
   {
@@ -235,7 +221,6 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                 htmlFor="monthly-kwh-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <Zap className="w-4 h-4 text-blue-600" />
                 <span>Monthly Electricity Consumption (kWh)</span>
               </label>
               <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
@@ -245,7 +230,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
 
             {/* Quick Reference Presets */}
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <div className="text-xs font-semibold text-slate-600">
                 Reference Consumption Presets (U.S. Homes)
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -256,14 +241,14 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => handleConsumptionPreset(preset.monthlyKwh)}
-                      className={`p-2.5 rounded-xl border text-left transition text-xs ${
+                      className={`p-2.5 rounded-lg border text-left transition text-xs ${
                         isSelected
-                          ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-bold"
+                          ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                           : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
                       <div className="font-semibold truncate">{preset.label.split("(")[0]}</div>
-                      <div className="text-slate-500 font-mono mt-0.5">
+                      <div className="text-slate-600 font-mono mt-0.5">
                         {preset.monthlyKwh} kWh/mo
                       </div>
                     </button>
@@ -292,7 +277,6 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                 htmlFor="solar-offset-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <Home className="w-4 h-4 text-blue-600" />
                 <span>Solar Offset Target (%)</span>
               </label>
               <span className="text-xs font-mono font-bold text-blue-700">
@@ -306,7 +290,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                   key={pct}
                   type="button"
                   onClick={() => setSolarOffsetPercent(pct)}
-                  className={`py-2 px-3 rounded-xl border text-center transition text-xs font-bold ${
+                  className={`py-2 px-3 rounded-lg border text-center transition text-xs font-bold ${
                     solarOffsetPercent === pct
                       ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950"
                       : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
@@ -337,7 +321,6 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                 htmlFor="peak-sun-hours-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <Sun className="w-4 h-4 text-blue-600" />
                 <span>Average Daily Peak Sun Hours (PSH)</span>
               </label>
               <span className="text-xs font-mono font-bold text-blue-700">
@@ -347,7 +330,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
 
             {/* Regional Insolation Presets */}
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <div className="text-xs font-semibold text-slate-600">
                 U.S. Regional Planning References (NREL Solar Insolation)
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -358,14 +341,14 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => handleSunPreset(preset.peakSunHours)}
-                      className={`p-2.5 rounded-xl border text-left transition text-xs ${
+                      className={`p-2.5 rounded-lg border text-left transition text-xs ${
                         isSelected
-                          ? "bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-bold"
+                          ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold"
                           : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
                       <div className="font-semibold truncate">{preset.label.split("(")[0]}</div>
-                      <div className="text-slate-500 text-[11px] truncate mt-0.5">
+                      <div className="text-slate-600 text-xs truncate mt-0.5">
                         {preset.label.split("(")[1]?.replace(")", "") || ""}
                       </div>
                     </button>
@@ -394,13 +377,12 @@ export const SolarSystemSizeCalculator: React.FC = () => {
               onClick={() => setShowAdvanced(!showAdvanced)}
               className="flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
             >
-              <Sliders className="w-4 h-4" />
               <span>{showAdvanced ? "Hide Equipment & Loss Parameters" : "Adjust Panel Wattage & Planning Performance Factor"}</span>
             </button>
           </div>
 
           {showAdvanced && (
-            <div className="space-y-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div className="space-y-5 p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs">
               {/* Input 4: Panel Wattage */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -420,7 +402,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                       }`}
                     >
                       <div className="font-semibold">{p.value}W</div>
-                      <div className="text-[10px] text-slate-500 truncate">{p.label.split("(")[1]?.replace(")", "") || ""}</div>
+                      <div className="text-xs text-slate-600 truncate">{p.label.split("(")[1]?.replace(")", "") || ""}</div>
                     </button>
                   ))}
                 </div>
@@ -491,9 +473,8 @@ export const SolarSystemSizeCalculator: React.FC = () => {
           />
 
           {/* Step-by-Step Energy & Production Breakdown Card */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-blue-600" />
+          <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
+            <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span>Step-by-Step Sizing & Production Breakdown</span>
             </div>
             <div className="space-y-2 text-xs">
@@ -527,22 +508,21 @@ export const SolarSystemSizeCalculator: React.FC = () => {
               </div>
               <div className="flex items-center justify-between pt-1 font-semibold">
                 <span className="text-slate-700">Estimated Annual Solar Production:</span>
-                <span className="text-emerald-700 font-bold">~{formatKwhNumber(result.estimatedAnnualProductionKwh)} kWh / year</span>
+                <span className="text-blue-700 font-bold">~{formatKwhNumber(result.estimatedAnnualProductionKwh)} kWh / year</span>
               </div>
             </div>
-            <p className="text-[11px] text-slate-500 italic pt-1 border-t border-slate-100">
+            <p className="text-xs text-slate-600 italic pt-1 border-t border-slate-100">
               Note: Rounding up panel count yields an installed capacity of {formatKw(result.actualArraySizeKw)} kW, providing a small margin above the exact baseline target.
             </p>
           </div>
 
           {/* Panel Wattage Comparison Table */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                <Grid className="w-4 h-4 text-blue-600" />
+              <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                 <span>Panel Wattage Comparison Table</span>
               </div>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-slate-600">
                 Target: {formatKw(result.systemSizeKw)} kW
               </span>
             </div>
@@ -566,8 +546,8 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                       key={row.panelWattage}
                       className={
                         row.isCurrentSelection
-                          ? "bg-blue-50/80 font-bold text-blue-950"
-                          : "hover:bg-slate-50/60 text-slate-800"
+                          ? "bg-blue-50 font-bold text-blue-900"
+                          : "hover:bg-slate-50 text-slate-800"
                       }
                     >
                       <td className="py-2 px-2.5 flex items-center gap-1.5">
@@ -576,7 +556,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                         )}
                         <span>{row.panelWattage} Watts</span>
                         {row.isCurrentSelection && (
-                          <span className="text-[10px] bg-blue-200 text-blue-900 px-1 rounded font-normal">
+                          <span className="text-xs bg-blue-100 text-blue-900 px-1 rounded font-normal">
                             selected
                           </span>
                         )}
@@ -598,23 +578,22 @@ export const SolarSystemSizeCalculator: React.FC = () => {
                 </tbody>
               </table>
             </div>
-            <p className="text-[11px] text-slate-500 italic">
+            <p className="text-xs text-slate-600 italic">
               Illustrative module area calculated using approximately 21 sq ft per panel. This illustrative estimate does not model local fire setbacks, access pathways, roof obstructions, structural constraints, or jurisdiction-specific requirements.
             </p>
           </div>
 
           {/* Illustrative Roof Area Estimate Card */}
-          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Maximize2 className="w-4 h-4 text-blue-600" />
+          <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+            <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span>Illustrative Roof Area Estimate</span>
             </div>
-            <div className="p-3 rounded-xl bg-white border border-slate-200">
+            <div className="p-3 rounded-lg bg-white border border-slate-200">
               <div className="text-xs font-semibold text-slate-600">Estimated Module Surface Area</div>
-              <div className="text-lg font-black text-blue-700 font-mono mt-0.5">
+              <div className="text-lg font-bold text-blue-700 font-mono mt-0.5">
                 ~{result.estimatedRoofAreaModulesSqFt} sq ft
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-xs text-slate-600 mt-0.5">
                 Based on ~{result.roundedPanelCount} modules at approximately 21 sq ft per panel
               </div>
             </div>
@@ -624,26 +603,23 @@ export const SolarSystemSizeCalculator: React.FC = () => {
           </div>
 
           {/* Contextual Companion Guide Callout */}
-          <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-start gap-3">
-            <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 flex items-start gap-3">
             <div className="space-y-1.5">
               <span className="font-bold">Planning physical roof layout or wondering how panel counts translate to daily generation?</span>
-              <p className="text-blue-800 leading-relaxed">
+              <p className="text-slate-700 leading-relaxed">
                 Review our comprehensive homeowner sizing guide on{" "}
                 <Link
                   href="/solar-panels-series-vs-parallel"
-                  className="font-bold underline hover:text-blue-950 inline-flex items-center gap-0.5"
+                  className="font-bold underline text-blue-700 hover:text-blue-900 inline-flex items-center gap-0.5"
                 >
                   solar panels in series vs parallel wiring
-                  <ArrowRight className="w-3 h-3" />
                 </Link>
                 , or see detailed daily production models in{" "}
                 <Link
                   href="/how-much-energy-does-a-solar-panel-produce"
-                  className="font-bold underline hover:text-blue-950 inline-flex items-center gap-0.5"
+                  className="font-bold underline text-blue-700 hover:text-blue-900 inline-flex items-center gap-0.5"
                 >
                   how much energy a solar panel produces
-                  <ArrowRight className="w-3 h-3" />
                 </Link>
                 .
               </p>
@@ -655,7 +631,7 @@ export const SolarSystemSizeCalculator: React.FC = () => {
       {/* Supporting Editorial, Diagrams, and Educational Sections */}
       <div className="space-y-12">
         {/* Figure 1: Hero Visual Image */}
-        <figure className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900">
+        <figure className="relative rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-white">
           <Image
             src="/images/calculators/solar-system-size-calculator.webp"
             alt="Modern residential single-family suburban home with sleek rooftop solar panel installation under clear midday sun"
@@ -664,8 +640,8 @@ export const SolarSystemSizeCalculator: React.FC = () => {
             priority
             className="w-full h-auto object-cover"
           />
-          <figcaption className="p-4 bg-slate-900/90 text-slate-300 text-xs leading-relaxed border-t border-slate-800">
-            <span className="font-semibold text-white">Figure 1: Residential Rooftop Solar Array Architecture: </span>
+          <figcaption className="p-4 bg-slate-50 text-slate-600 text-xs leading-relaxed border-t border-slate-200">
+            <span className="font-semibold text-slate-900">Figure 1: Residential Rooftop Solar Array Architecture: </span>
             A typical single-family residential home equipped with modern monocrystalline photovoltaic panels. Sizing an array requires balancing utility energy demand, local solar insolation (peak sun hours), and available unshaded south- and west-facing roof planes.
           </figcaption>
         </figure>
@@ -742,25 +718,25 @@ export const SolarSystemSizeCalculator: React.FC = () => {
             Solar panels carry a laboratory DC nameplate rating measured at Standard Test Conditions (STC: cell temperature of 25°C / 77°F, irradiance of 1,000 W/m², and air mass 1.5). Rooftop panels never operate permanently at STC. Several real-world factors reduce power generation:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-4">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <div className="font-bold text-slate-900 text-sm">Thermal Derating (Temperature Coefficient)</div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 As dark solar cells absorb sunlight on hot summer roofs, cell temperatures often reach 50°C to 65°C. Monocrystalline silicon exhibits a negative temperature coefficient of roughly -0.35% per °C above 25°C, causing an 8% to 14% drop in peak power on hot sunny days.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <div className="font-bold text-slate-900 text-sm">Inverter DC-to-AC Conversion Efficiency</div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 Solar modules generate direct current (DC), whereas household appliances and utility grids use alternating current (AC). Modern string inverters and microinverters operate at 95% to 97% peak conversion efficiency, representing a 3% to 5% loss.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <div className="font-bold text-slate-900 text-sm">Conductor Resistance & Voltage Drop</div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 Long wiring homeruns between roof solar strings, rapid-shutdown boxes, and service equipment introduce electrical resistance, consuming 1% to 2% of generated power as heat.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
               <div className="font-bold text-slate-900 text-sm">Soiling, Snow, and Module Mismatch</div>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 Pollen, dust, bird droppings, and slight factory tolerances between individual modules contribute an additional 2% to 4% in balance-of-system losses.

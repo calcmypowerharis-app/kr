@@ -1,16 +1,15 @@
 import React from "react";
 import Link from "next/link";
-import { Sun, Calculator, Compass, HelpCircle, Layers, CheckCircle2, ShieldCheck, TrendingUp, AlertTriangle, ArrowRight } from "lucide-react";
+import { Sun, Compass, ArrowRight } from "lucide-react";
 
 export const SolarSystemSizingGuideSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 space-y-12 text-slate-800">
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold uppercase tracking-wider">
-          <Sun className="w-3.5 h-3.5" />
+        <div className="text-sm font-medium text-slate-600">
           <span>PV Array Capacity &amp; Roof Area Engineering</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Residential Solar System Sizing: Array kW Demand, Panel Count &amp; Roof Area
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -19,15 +18,14 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
       </div>
 
       {/* Sizing Formula Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-lg border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Calculator className="w-5 h-5 text-amber-600" />
           <span>The Universal Solar Panel Count Formula</span>
         </h3>
         <p className="text-sm text-slate-600 leading-relaxed">
           Solar arrays generate power based on peak sun hours (hours per day when sunlight intensity averages 1,000 W/m²). For this simplified estimate, CalcMyPower uses an adjustable 78% planning performance factor to approximate combined system losses. Actual PV output varies with solar resource, tilt, azimuth, shading, soiling, temperature, wiring, and inverter behavior:
         </p>
-        <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 font-mono text-center text-sm sm:text-base text-slate-900 font-bold space-y-2">
+        <div className="bg-slate-50 rounded-lg p-5 border border-slate-200 font-mono text-center text-sm sm:text-base text-slate-900 font-bold space-y-2">
           <div>Array Size (kW) = [Daily Energy (kWh) ÷ (Peak Sun Hours × 0.78 System Derate)]</div>
           <div className="text-xs font-normal text-slate-600 font-sans">
             Number of Panels = [Array Size in Watts (kW × 1,000)] ÷ Individual Panel Wattage (e.g., 400W)
@@ -44,7 +42,7 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
           Array capacity and panel count required to offset the US average 900 kWh monthly electric bill using modern 400-Watt monocrystalline panels:
         </p>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-sm bg-white">
           <table className="min-w-full text-xs sm:text-sm text-left divide-y divide-slate-200">
             <thead className="bg-slate-50 text-slate-700 font-bold">
               <tr>
@@ -89,14 +87,14 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
         </div>
 
         {/* Editorial Cross-Link: 400W Solar Panel Energy Production Benchmarks */}
-        <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 text-sm text-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <span className="font-bold">Need exact daily and monthly kilowatt-hour benchmarks?</span>{" "}
             <span>See real-world output calculations across seasonal sun hours in our companion guide:</span>
           </div>
           <Link
             href="/how-much-energy-does-a-solar-panel-produce"
-            className="font-bold text-amber-800 hover:text-amber-950 underline inline-flex items-center gap-1 shrink-0"
+            className="font-bold text-blue-700 hover:text-blue-900 underline inline-flex items-center gap-1 shrink-0"
           >
             <span>How Much Energy Does a Solar Panel Produce?</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -106,9 +104,8 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
 
       {/* Roof Space & Orientation Callout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-white space-y-3">
           <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-blue-600" />
             <span>Roof Space &amp; Layout Constraints</span>
           </h4>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -116,9 +113,8 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-3">
+        <div className="p-6 rounded-lg border border-slate-200 bg-white space-y-3">
           <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Compass className="w-4 h-4 text-amber-600" />
             <span>Compass Orientation &amp; Roof Pitch</span>
           </h4>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

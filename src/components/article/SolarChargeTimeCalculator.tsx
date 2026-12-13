@@ -11,17 +11,6 @@ import {
   CHEMISTRY_PROFILES,
   CONTROLLER_PROFILES,
 } from "@/lib/calculators/solar-charge-time";
-import {
-  Sun,
-  Battery,
-  Sliders,
-  AlertTriangle,
-  Info,
-  Clock,
-  Zap,
-  CheckCircle2,
-  Calendar,
-} from "lucide-react";
 
 export function SolarChargeTimeCalculator() {
   const [voltage, setVoltage] = useState<SystemVoltage>(12);
@@ -79,17 +68,14 @@ export function SolarChargeTimeCalculator() {
   return (
     <section
       id="solar-charge-calculator"
-      className="my-10 rounded-2xl border-2 border-amber-300 bg-linear-to-b from-amber-50/60 via-white to-slate-50 p-5 sm:p-7 shadow-sm transition"
+      className="my-10 rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
       aria-label="Solar Battery Charge Time Calculator"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/80 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-1.5">
-            <Sun className="w-3.5 h-3.5 text-amber-600" />
-            <span>Interactive Engineering Tool</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          <p className="text-xs font-medium text-slate-600 mb-1.5">Interactive Engineering Tool</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
             Solar Panel Battery Charge Time Calculator
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -100,7 +86,7 @@ export function SolarChargeTimeCalculator() {
 
       {/* Preset Buttons */}
       <div className="mt-4 pt-1">
-        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+        <label className="block text-sm font-medium text-slate-700 mb-2">
           Quick Calculation Presets:
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
@@ -111,16 +97,16 @@ export function SolarChargeTimeCalculator() {
                 key={preset.id}
                 type="button"
                 onClick={() => handleApplyPreset(preset.id)}
-                className={`text-left p-2.5 rounded-xl border text-xs transition font-medium ${
+                className={`text-left p-2.5 rounded-lg border text-xs transition font-medium ${
                   isSelected
-                    ? "bg-amber-500 text-white border-amber-600 shadow-xs"
-                    : "bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50"
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-slate-400"
                 }`}
               >
                 <div className="font-bold truncate">{preset.name.split(":")[0]}</div>
                 <div
-                  className={`text-[11px] truncate mt-0.5 ${
-                    isSelected ? "text-amber-100" : "text-slate-500"
+                  className={`text-xs truncate mt-0.5 ${
+                    isSelected ? "text-slate-200" : "text-slate-600"
                   }`}
                 >
                   {preset.name.split(":")[1]?.trim() || preset.description}
@@ -135,9 +121,8 @@ export function SolarChargeTimeCalculator() {
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-2xs">
-            <div className="font-bold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-              <Battery className="w-4 h-4 text-amber-600" />
+          <div className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 space-y-4">
+            <div className="font-semibold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
               <span>1. Battery Bank Specifications</span>
             </div>
 
@@ -152,7 +137,7 @@ export function SolarChargeTimeCalculator() {
                     setVoltage(Number(e.target.value) as SystemVoltage);
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <option value={12}>12 Volts DC</option>
                   <option value={24}>24 Volts DC</option>
@@ -173,7 +158,7 @@ export function SolarChargeTimeCalculator() {
                     setCapacityAh(Math.max(1, Number(e.target.value)));
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
               </div>
             </div>
@@ -188,7 +173,7 @@ export function SolarChargeTimeCalculator() {
                   setChemistry(e.target.value as BatteryChemistry);
                   setActivePreset("");
                 }}
-                className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <option value="lifepo4">LiFePO4 Lithium (98% one-way energy efficiency, fast absorption)</option>
                 <option value="lead_acid_agm">Lead-Acid AGM / Sealed (85% one-way energy efficiency, 2-4h absorption soak)</option>
@@ -212,7 +197,7 @@ export function SolarChargeTimeCalculator() {
                     if (val > targetSoc) setTargetSoc(val);
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
               </div>
 
@@ -230,15 +215,14 @@ export function SolarChargeTimeCalculator() {
                     setTargetSoc(val);
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-2xs">
-            <div className="font-bold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-              <Sun className="w-4 h-4 text-amber-600" />
+          <div className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 space-y-4">
+            <div className="font-semibold text-sm text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
               <span>2. Solar Array &amp; Environmental Factors</span>
             </div>
 
@@ -257,7 +241,7 @@ export function SolarChargeTimeCalculator() {
                     setSolarWatts(Math.max(10, Number(e.target.value)));
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 />
               </div>
 
@@ -271,7 +255,7 @@ export function SolarChargeTimeCalculator() {
                     setControllerType(e.target.value as ControllerTechnology);
                     setActivePreset("");
                   }}
-                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-amber-500 focus:outline-hidden"
+                  className="w-full text-xs sm:text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:border-blue-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <option value="mppt">MPPT (82% net outdoor yield)</option>
                   <option value="pwm">PWM (65% net yield, voltage clamped)</option>
@@ -284,7 +268,7 @@ export function SolarChargeTimeCalculator() {
                 <label className="block text-xs font-semibold text-slate-700">
                   Daily Peak Sun Hours (PSH / day)
                 </label>
-                <span className="text-xs font-bold text-amber-700">
+                <span className="text-xs font-semibold text-blue-700">
                   {peakSunHours.toFixed(1)} hrs/day
                 </span>
               </div>
@@ -298,9 +282,9 @@ export function SolarChargeTimeCalculator() {
                   setPeakSunHours(Number(e.target.value));
                   setActivePreset("");
                 }}
-                className="w-full accent-amber-600 cursor-pointer"
+                className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-slate-400 mt-0.5">
+              <div className="flex justify-between text-xs text-slate-600 mt-0.5">
                 <span>Winter / Cloudy (2.0 PSH)</span>
                 <span>US Average (4.5 PSH)</span>
                 <span>Southwest Summer (6.5 PSH)</span>
@@ -311,27 +295,26 @@ export function SolarChargeTimeCalculator() {
 
         {/* Right Output Dashboard (5 cols) */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-          <div className="bg-slate-900 text-white rounded-xl p-5 sm:p-6 space-y-5 shadow-md">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5" />
+          <div className="bg-slate-50 text-slate-900 rounded-lg border border-slate-200 p-4 sm:p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span className="text-sm text-slate-900 font-semibold flex items-center gap-1.5">
                 Calculation Results
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-600">
                 {voltage}V · {capacityAh}Ah ({result.nominalBatteryEnergyWh} Wh)
               </span>
             </div>
 
             {/* Primary Big Metric 1: Peak Sun Hours */}
             <div>
-              <div className="text-xs text-slate-400 font-medium">
+              <div className="text-xs text-slate-600 font-medium">
                 Required Solar Peak Sun Hours
               </div>
-              <div className="text-3xl sm:text-4xl font-black text-amber-400 mt-0.5 tracking-tight flex items-baseline gap-2">
+              <div className="text-3xl sm:text-4xl font-bold text-slate-900 mt-0.5 tracking-tight flex items-baseline gap-2">
                 <span>{result.chargeTimePeakSunHours}</span>
-                <span className="text-sm font-semibold text-slate-300">Peak Sun Hours</span>
+                <span className="text-sm font-semibold text-slate-700">Peak Sun Hours</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {result.deficitEnergyWh === 0
                   ? "Battery is already at or above target state of charge (0 Wh deficit)."
                   : `Hours of 1,000 W/m² equivalent direct sunlight needed to deliver ${result.energyNeededWh} Wh input energy to replenish ${result.deficitEnergyWh} Wh stored deficit.`}
@@ -339,14 +322,13 @@ export function SolarChargeTimeCalculator() {
             </div>
 
             {/* Primary Big Metric 2: Estimated Days */}
-            <div className="border-t border-slate-800 pt-3.5">
-              <div className="text-xs text-slate-400 font-medium flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
+            <div className="border-t border-slate-200 pt-3.5">
+              <div className="text-xs text-slate-600 font-medium flex items-center gap-1.5">
                 <span>Estimated Calendar Days to Full Charge</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-white mt-0.5 tracking-tight flex items-baseline gap-2">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5 tracking-tight flex items-baseline gap-2">
                 <span>{result.chargeTimeDays}</span>
-                <span className="text-xs font-semibold text-slate-300">
+                <span className="text-xs font-semibold text-slate-700">
                   {result.chargeTimeDays === 0
                     ? "Days (Battery Full)"
                     : result.chargeTimeDays <= 1.0
@@ -354,35 +336,34 @@ export function SolarChargeTimeCalculator() {
                     : "Days (Weather Dependent)"}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Based on your selected local irradiance of {peakSunHours} peak sun hours per day.
               </p>
             </div>
 
             {/* Detailed Engineering Sub-Metrics */}
-            <div className="border-t border-slate-800 pt-3.5 space-y-2 text-xs">
-              <div className="flex justify-between text-slate-300">
-                <span className="text-slate-400">Effective Solar Output:</span>
-                <span className="font-mono font-bold text-amber-300">{result.effectiveSolarWatts} Watts DC</span>
+            <div className="border-t border-slate-200 pt-3.5 space-y-2 text-xs">
+              <div className="flex justify-between text-slate-700">
+                <span className="text-slate-600">Effective Solar Output:</span>
+                <span className="font-mono font-bold text-slate-900">{result.effectiveSolarWatts} Watts DC</span>
               </div>
-              <div className="flex justify-between text-slate-300">
-                <span className="text-slate-400">Bulk Charging Current:</span>
-                <span className="font-mono font-bold text-amber-300">{result.effectiveChargingAmps} Amps DC</span>
+              <div className="flex justify-between text-slate-700">
+                <span className="text-slate-600">Bulk Charging Current:</span>
+                <span className="font-mono font-bold text-slate-900">{result.effectiveChargingAmps} Amps DC</span>
               </div>
-              <div className="flex justify-between text-slate-300">
-                <span className="text-slate-400">Total Energy Needed:</span>
-                <span className="font-mono font-bold text-slate-100">{result.energyNeededWh} Wh</span>
+              <div className="flex justify-between text-slate-700">
+                <span className="text-slate-600">Total Energy Needed:</span>
+                <span className="font-mono font-bold text-slate-900">{result.energyNeededWh} Wh</span>
               </div>
-              <div className="flex justify-between text-slate-300">
-                <span className="text-slate-400">Net System Yield:</span>
-                <span className="font-mono font-semibold text-slate-100">{result.systemEfficiencyPercent}%</span>
+              <div className="flex justify-between text-slate-700">
+                <span className="text-slate-600">Net System Yield:</span>
+                <span className="font-mono font-semibold text-slate-900">{result.systemEfficiencyPercent}%</span>
               </div>
             </div>
 
             {/* Warning Callout if C-rate is exceeded */}
             {result.cRateWarning && (
-              <div className="rounded-lg bg-amber-950/80 border border-amber-600/70 p-3 text-xs text-amber-200 flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-start gap-2">
                 <p className="leading-snug">{result.cRateWarning}</p>
               </div>
             )}
@@ -390,13 +371,12 @@ export function SolarChargeTimeCalculator() {
 
           {/* Chemistry Notice Card */}
           {result.absorptionNote && (
-            <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs text-slate-700 flex items-start gap-2 shadow-2xs">
-              <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs text-slate-700 flex items-start gap-2">
               <div>
                 <span className="font-bold text-slate-900 block mb-0.5">
                   Charging Behavior Note:
                 </span>
-                <p className="text-[11px] text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   {result.absorptionNote}
                 </p>
               </div>
@@ -406,8 +386,8 @@ export function SolarChargeTimeCalculator() {
       </div>
 
       {/* Assumptions Footer Accordion / Note */}
-      <div className="mt-5 pt-3.5 border-t border-amber-200/60">
-        <div className="text-[11px] text-slate-500 space-y-1">
+      <div className="mt-5 pt-3.5 border-t border-slate-200">
+        <div className="text-xs text-slate-600 space-y-1">
           <div className="font-bold text-slate-700">Calculation Assumptions &amp; Scope:</div>
           <ul className="list-disc pl-4 space-y-0.5">
             {result.assumptions.map((item, idx) => (

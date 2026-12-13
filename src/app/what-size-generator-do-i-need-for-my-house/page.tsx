@@ -1,18 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Zap,
-  Plug,
-  AlertTriangle,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Sliders,
-  BatteryCharging,
-  Cpu,
-  Clock,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -160,7 +149,7 @@ export default function GeneratorSizingGuidePage() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -188,12 +177,11 @@ export default function GeneratorSizingGuidePage() {
             {/* Header Section */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 font-semibold">
+                <span className="text-xs font-medium text-slate-600">
                   Residential Backup Sizing Guide
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>8 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -204,7 +192,7 @@ export default function GeneratorSizingGuidePage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 What Size Generator Do I Need for My House? Sizing Guide
               </h1>
 
@@ -254,13 +242,13 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="quick-answer"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Typical Residential Generator Sizing Tiers
               </h2>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3">Tier</th>
@@ -298,7 +286,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="running-vs-starting-watts"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Running Watts vs. Starting Watts
               </h2>
@@ -308,7 +296,7 @@ export default function GeneratorSizingGuidePage() {
               </p>
 
               <div className="overflow-x-auto my-6">
-                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3">Load</th>
@@ -321,43 +309,43 @@ export default function GeneratorSizingGuidePage() {
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Refrigerator (Energy Star)</td>
                       <td className="p-3">150 to 200 W</td>
-                      <td className="p-3 text-amber-700 font-semibold">about 1,200 W</td>
-                      <td className="p-3 text-slate-500">Compressor motor</td>
+                      <td className="p-3 text-slate-700 font-semibold">about 1,200 W</td>
+                      <td className="p-3 text-slate-600">Compressor motor</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Sump pump, 1/2 HP, 120V</td>
                       <td className="p-3">800 to 1,000 W</td>
-                      <td className="p-3 text-amber-700 font-semibold">1,800 to 2,200 W</td>
-                      <td className="p-3 text-slate-500">Starts on float switch</td>
+                      <td className="p-3 text-slate-700 font-semibold">1,800 to 2,200 W</td>
+                      <td className="p-3 text-slate-600">Starts on float switch</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Gas furnace blower, 1/2 HP</td>
                       <td className="p-3">600 to 800 W</td>
-                      <td className="p-3 text-amber-700 font-semibold">1,600 to 2,000 W</td>
-                      <td className="p-3 text-slate-500">Often the largest surge in an essentials list</td>
+                      <td className="p-3 text-slate-700 font-semibold">1,600 to 2,000 W</td>
+                      <td className="p-3 text-slate-600">Often the largest surge in an essentials list</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Well pump, 1/2 HP, 240V</td>
                       <td className="p-3">1,000 to 1,200 W</td>
-                      <td className="p-3 text-amber-700 font-semibold">2,500 to 3,000 W</td>
-                      <td className="p-3 text-slate-500">Needs a 120V/240V generator</td>
+                      <td className="p-3 text-slate-700 font-semibold">2,500 to 3,000 W</td>
+                      <td className="p-3 text-slate-600">Needs a 120V/240V generator</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Central AC, 3-ton</td>
                       <td className="p-3">3,200 to 3,800 W</td>
-                      <td className="p-3 text-amber-700 font-semibold">7,500 to 9,500 W</td>
-                      <td className="p-3 text-slate-500">A soft starter can cut surge to roughly 5,500 to 7,000 W</td>
+                      <td className="p-3 text-slate-700 font-semibold">7,500 to 9,500 W</td>
+                      <td className="p-3 text-slate-600">A soft starter can cut surge to roughly 5,500 to 7,000 W</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Microwave oven</td>
                       <td className="p-3">1,200 to 1,500 W</td>
                       <td className="p-3">No surge</td>
-                      <td className="p-3 text-slate-500">Electronic load</td>
+                      <td className="p-3 text-slate-600">Electronic load</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Typical values only. Check each nameplate, and see the{" "}
                 <Link href="/generator-size-calculator" className="text-blue-600 hover:underline">
                   calculator&apos;s appliance library
@@ -373,7 +361,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="how-to-calculate-generator-size"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 How to Calculate Generator Size
               </h2>
@@ -402,7 +390,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="worked-example"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Example: Essential Loads in a Storm
               </h2>
@@ -415,10 +403,9 @@ export default function GeneratorSizingGuidePage() {
                 A portable generator rated for 5,500 to 6,500 continuous watts covers that load. Compare the running rating, not the peak rating, with the planning figure.
               </p>
 
-              <div className="my-6 p-5 sm:p-6 rounded-2xl bg-blue-50/80 border border-blue-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="my-6 p-5 sm:p-6 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                    <Sliders className="w-3 h-3 text-blue-700" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-slate-700">
                     <span>Interactive Load Model</span>
                   </span>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
@@ -427,7 +414,7 @@ export default function GeneratorSizingGuidePage() {
                 </div>
                 <Link
                   href="/generator-size-calculator"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white font-bold text-xs sm:text-sm hover:bg-blue-500 shadow-sm transition shrink-0 w-full sm:w-auto text-center"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-600 text-white font-bold text-xs sm:text-sm hover:bg-blue-700 shadow-sm transition shrink-0 w-full sm:w-auto text-center"
                 >
                   <span>Open This {winterPlanningKwDisplay} Storm Scenario in Generator Calculator</span>
                   <ArrowRight className="w-4 h-4" />
@@ -439,7 +426,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="square-footage"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 What Size Generator for a 1,500, 2,000, or 2,500 Sq Ft House?
               </h2>
@@ -449,7 +436,7 @@ export default function GeneratorSizingGuidePage() {
               </p>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3">Same 2,000 sq ft</th>
@@ -496,7 +483,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="portable-vs-standby"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Portable Generator vs. Whole-House Standby Generator
               </h2>
@@ -506,7 +493,7 @@ export default function GeneratorSizingGuidePage() {
               </p>
 
               <div className="overflow-x-auto my-4">
-                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
                   <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3">Feature</th>
@@ -560,15 +547,14 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 border-t border-slate-200 pt-8">
               <h2
                 id="sizing-mistakes"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Common Generator Sizing Mistakes
               </h2>
 
               <div className="space-y-3 my-4">
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     Overlooking 120V vs. 240V
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -576,9 +562,8 @@ export default function GeneratorSizingGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     Ignoring altitude
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -586,9 +571,8 @@ export default function GeneratorSizingGuidePage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     Using gasoline ratings on propane or natural gas
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -600,17 +584,17 @@ export default function GeneratorSizingGuidePage() {
 
             {/* Section: Calculator CTA */}
             <section className="border-t border-slate-200 pt-8">
-              <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-4">
+              <div className="bg-white border border-slate-200 border-l-4 border-l-blue-600 text-slate-900 rounded-lg p-6 sm:p-8 space-y-4">
                 <h2
                   id="calculator"
-                  className="text-2xl sm:text-3xl font-black tracking-tight text-white scroll-mt-24"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 scroll-mt-24"
                 >
                   Calculate Your Household Generator Size
                 </h2>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
                   Pick your appliances, edit the wattages, and get running load, peak demand, and planning capacity. For operating cost, use the{" "}
-                  <Link href="/generator-fuel-consumption-calculator" className="text-blue-300 font-semibold hover:underline">
+                  <Link href="/generator-fuel-consumption-calculator" className="text-blue-700 font-semibold hover:underline">
                     generator fuel consumption calculator
                   </Link>
                   .
@@ -619,14 +603,14 @@ export default function GeneratorSizingGuidePage() {
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
                     href="/generator-size-calculator"
-                    className="px-6 py-3 rounded-xl bg-blue-500 text-white font-bold text-sm hover:bg-blue-400 transition inline-flex items-center gap-2 shadow-md shadow-blue-500/20"
+                    className="px-6 py-3 rounded-lg bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition inline-flex items-center gap-2 shadow-sm"
                   >
                     <span>Open Generator Size Calculator</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/calculators"
-                    className="px-5 py-3 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm hover:bg-slate-700 transition"
+                    className="px-5 py-3 rounded-lg bg-white text-slate-800 border border-slate-300 font-bold text-sm hover:bg-slate-50 transition"
                   >
                     All Electrical Calculators
                   </Link>
@@ -638,7 +622,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-4 text-slate-700 leading-relaxed border-t border-slate-200 pt-8">
               <h2
                 id="safety"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Critical Generator Safety Rules
               </h2>
@@ -662,9 +646,8 @@ export default function GeneratorSizingGuidePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 sm:p-6 space-y-2 text-amber-900">
-                  <h3 className="font-bold text-amber-950 text-base flex items-center gap-2">
-                    <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
+                <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-5 sm:p-6 space-y-2 text-amber-900">
+                  <h3 className="font-bold text-amber-900 text-base flex items-center gap-2">
                     Carbon Monoxide (CDC and CPSC Guidance)
                   </h3>
                   <p className="text-xs sm:text-sm leading-relaxed">
@@ -677,9 +660,8 @@ export default function GeneratorSizingGuidePage() {
                   </ul>
                 </div>
 
-                <div className="bg-rose-50/80 border border-rose-200 rounded-2xl p-5 sm:p-6 space-y-2 text-rose-900">
-                  <h3 className="font-bold text-rose-950 text-base flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
+                <div className="bg-red-50/80 border border-red-200 rounded-lg p-5 sm:p-6 space-y-2 text-red-900">
+                  <h3 className="font-bold text-red-800 text-base flex items-center gap-2">
                     Backfeeding and Transfer Equipment (NEC Article 702)
                   </h3>
                   <p className="text-xs sm:text-sm leading-relaxed">
@@ -699,7 +681,7 @@ export default function GeneratorSizingGuidePage() {
             <section className="space-y-6 border-t border-slate-200 pt-8">
               <h2
                 id="faq"
-                className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24"
               >
                 Frequently Asked Questions
               </h2>
@@ -708,7 +690,7 @@ export default function GeneratorSizingGuidePage() {
                 {FAQ_DATA.map((faq, idx) => (
                   <details
                     key={idx}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 transition"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm sm:text-base">
                       <span>{faq.question}</span>
@@ -726,18 +708,15 @@ export default function GeneratorSizingGuidePage() {
 
             {/* Section: Related Tools & Internal Links */}
             <section className="space-y-4 border-t border-slate-200 pt-8">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Related Power &amp; Sizing Tools
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <Link
                   href="/what-size-generator-to-run-a-refrigerator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     What Size Generator to Run a Refrigerator?
                   </h3>
@@ -748,11 +727,8 @@ export default function GeneratorSizingGuidePage() {
 
                 <Link
                   href="/generator-fuel-consumption-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Plug className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Generator Fuel Consumption Calculator
                   </h3>
@@ -763,11 +739,8 @@ export default function GeneratorSizingGuidePage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Cpu className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Watts to Amps Calculator
                   </h3>
@@ -778,11 +751,8 @@ export default function GeneratorSizingGuidePage() {
 
                 <Link
                   href="/ups-battery-backup-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <BatteryCharging className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     UPS Runtime Calculator
                   </h3>
@@ -794,7 +764,7 @@ export default function GeneratorSizingGuidePage() {
             </section>
 
             {/* Section: Sources & References */}
-            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-500">
+            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-600">
               <h2 className="font-bold text-slate-700 text-sm">
                 Sources &amp; References
               </h2>
@@ -820,7 +790,7 @@ export default function GeneratorSizingGuidePage() {
                   <span className="italic">Generac, Kohler, Cummins, and Honda Power Equipment sizing and operator manuals</span>, for motor starting surge, load band, and altitude derating.
                 </li>
               </ul>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 These are planning estimates. Have a licensed electrician confirm any installation.
               </p>
             </footer>

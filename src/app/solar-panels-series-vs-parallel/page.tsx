@@ -2,27 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Sun,
-  Zap,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Clock,
-  HelpCircle,
   Calculator,
-  Flame,
-  Thermometer,
-  Sliders,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Activity,
-  AlertTriangle,
-  GitBranch,
-  Split,
-  Maximize2,
   Download,
-  FileText,
 } from "lucide-react";
 import {
   generateArticleSchema,
@@ -177,7 +158,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -202,12 +183,11 @@ export default function SolarPanelsSeriesVsParallelPage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 font-semibold">
+                <span className="px-2.5 text-slate-600 font-semibold">
                   Solar PV Circuit Design &amp; Wiring Guide
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>12 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -218,7 +198,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 Solar Panels in Series vs Parallel: Wiring, Voltage &amp; Current Explained
               </h1>
 
@@ -249,15 +229,14 @@ export default function SolarPanelsSeriesVsParallelPage() {
             {/* SECTION 1: Quick Summary */}
             <section id="quick-summary" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Quick Summary: Series vs. Parallel at a Glance
                   </h2>
                 </div>
 
                 {/* AEO Direct-Answer Block 1 */}
-                <div className="p-6 rounded-2xl bg-amber-50/80 border border-amber-200/90 space-y-3">
-                  <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
-                    <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 space-y-3">
+                  <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <span>Do solar panels produce more voltage in series or parallel?</span>
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
@@ -279,7 +258,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 {/* Master Comparison Table */}
-                <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
                       <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
@@ -294,18 +273,18 @@ export default function SolarPanelsSeriesVsParallelPage() {
                         <td className="p-3 sm:p-4 font-semibold text-slate-900">Array Operating Voltage</td>
                         <td className="p-3 sm:p-4 text-blue-700 font-semibold">Adds Together (V<sub>1</sub> + V<sub>2</sub>)</td>
                         <td className="p-3 sm:p-4">Stays Same (Equal to 1 Module)</td>
-                        <td className="p-3 sm:p-4 text-indigo-700 font-semibold">Intermediate (Series Strings Add)</td>
+                        <td className="p-3 sm:p-4 text-blue-700 font-semibold">Intermediate (Series Strings Add)</td>
                       </tr>
                       <tr>
                         <td className="p-3 sm:p-4 font-semibold text-slate-900">Array Operating Current</td>
                         <td className="p-3 sm:p-4">Stays Same (Equal to 1 Module)</td>
-                        <td className="p-3 sm:p-4 text-amber-700 font-semibold">Adds Together (I<sub>1</sub> + I<sub>2</sub>)</td>
-                        <td className="p-3 sm:p-4 text-indigo-700 font-semibold">Intermediate (Parallel Branches Add)</td>
+                        <td className="p-3 sm:p-4 text-slate-900 font-semibold">Adds Together (I<sub>1</sub> + I<sub>2</sub>)</td>
+                        <td className="p-3 sm:p-4 text-blue-700 font-semibold">Intermediate (Parallel Branches Add)</td>
                       </tr>
                       <tr>
                         <td className="p-3 sm:p-4 font-semibold text-slate-900">Cable Size &amp; Voltage Drop</td>
                         <td className="p-3 sm:p-4 text-emerald-700 font-medium">Thin wire / Minimal voltage drop</td>
-                        <td className="p-3 sm:p-4 text-rose-700 font-medium">Thick wire / High voltage drop risk</td>
+                        <td className="p-3 sm:p-4 text-red-800 font-medium">Thick wire / High voltage drop risk</td>
                         <td className="p-3 sm:p-4">Balanced conductor requirements</td>
                       </tr>
                       <tr>
@@ -334,7 +313,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 2: Understanding Ratings */}
               <section id="panel-ratings" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Understanding Solar Panel Ratings (Voc, Vmp, Isc, Imp)
                   </h2>
                 </div>
@@ -347,10 +326,10 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Voltage Specifications</span>
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800">Volts (V)</span>
+                      <span className="text-xs font-bold text-blue-700">Voltage Specifications</span>
+                      <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-50 text-slate-900">Volts (V)</span>
                     </div>
                     <h3 className="text-lg font-bold text-slate-900">Voc vs. Vmp</h3>
                     <ul className="text-xs sm:text-sm text-slate-600 space-y-2">
@@ -363,10 +342,10 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </ul>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">Current Specifications</span>
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">Amperes (A)</span>
+                      <span className="text-xs font-bold text-slate-900">Current Specifications</span>
+                      <span className="text-xs font-mono font-semibold text-slate-600">Amperes (A)</span>
                     </div>
                     <h3 className="text-lg font-bold text-slate-900">Isc vs. Imp</h3>
                     <ul className="text-xs sm:text-sm text-slate-600 space-y-2">
@@ -380,9 +359,8 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-slate-100 border border-slate-200 space-y-2">
+                <div className="p-5 rounded-lg bg-slate-100 border border-slate-200 space-y-2">
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Info className="w-4 h-4 text-blue-600" />
                     <span>The Nominal &quot;12V&quot; or &quot;24V&quot; Panel Fallacy</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -409,7 +387,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 3: Series Behavior */}
               <section id="series-behavior" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Solar Panels in Series: How Voltage and Current Behave
                   </h2>
                 </div>
@@ -420,20 +398,20 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                 {/* Circuit Law Equations */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-center space-y-1">
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Series Voltage Law</div>
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-center space-y-1">
+                    <div className="text-xs font-bold text-slate-600">Series Voltage Law</div>
                     <code className="text-sm sm:text-base font-mono font-bold text-blue-700">
                       V_array = V_1 + V_2 + ... + V_n
                     </code>
-                    <p className="text-[11px] text-slate-500">Total voltage equals the sum of individual module voltages</p>
+                    <p className="text-xs text-slate-600">Total voltage equals the sum of individual module voltages</p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-center space-y-1">
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Series Current Law</div>
-                    <code className="text-sm sm:text-base font-mono font-bold text-amber-700">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-center space-y-1">
+                    <div className="text-xs font-bold text-slate-600">Series Current Law</div>
+                    <code className="text-sm sm:text-base font-mono font-bold text-slate-900">
                       I_array = I_1 = I_2 = ... = I_n
                     </code>
-                    <p className="text-[11px] text-slate-500">Array current is limited to the current of a single panel</p>
+                    <p className="text-xs text-slate-600">Array current is limited to the current of a single panel</p>
                   </div>
                 </div>
 
@@ -475,7 +453,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 4: Series Diagram (2S) */}
               <section id="series-diagram" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Series Solar Panel Wiring Diagram (2S Configuration)
                   </h2>
                 </div>
@@ -488,13 +466,12 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 {/* DIAGRAM 1: 2S Series Technical Schematic (Accessible Clean SVG) */}
-                <figure className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-4 shadow-xs">
-                  <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-2">
-                    <span className="font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <GitBranch className="w-4 h-4 text-blue-600" />
+                <figure className="bg-white rounded-lg border border-slate-200 p-5 sm:p-8 space-y-4 shadow-sm">
+                  <div className="flex items-center justify-between text-xs text-slate-600 border-b border-slate-100 pb-2">
+                    <span className="font-bold text-slate-700 flex items-center gap-1.5">
                       <span>Diagram 1: Two Solar Panels in Series (2S)</span>
                     </span>
-                    <span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
                       Illustrative Benchmark Values
                     </span>
                   </div>
@@ -593,7 +570,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </svg>
                   </div>
 
-                  <figcaption className="text-xs text-slate-500 text-center leading-relaxed">
+                  <figcaption className="text-xs text-slate-600 text-center leading-relaxed">
                     Figure 2: In a 2S series connection, panel voltages combine (20.4V + 20.4V = 40.8V V<sub>mp</sub>) while operating current remains steady at 9.80A, requiring only two home-run conductors to the MPPT controller.
                   </figcaption>
                 </figure>
@@ -613,7 +590,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 5: Parallel Behavior */}
               <section id="parallel-behavior" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Solar Panels in Parallel: How Voltage and Current Behave
                   </h2>
                 </div>
@@ -624,20 +601,20 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                 {/* Circuit Law Equations */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-center space-y-1">
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parallel Voltage Law</div>
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-center space-y-1">
+                    <div className="text-xs font-bold text-slate-600">Parallel Voltage Law</div>
                     <code className="text-sm sm:text-base font-mono font-bold text-blue-700">
                       V_array = V_1 = V_2 = ... = V_n
                     </code>
-                    <p className="text-[11px] text-slate-500">Array operating voltage equals single module voltage</p>
+                    <p className="text-xs text-slate-600">Array operating voltage equals single module voltage</p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 text-center space-y-1">
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parallel Current Law</div>
-                    <code className="text-sm sm:text-base font-mono font-bold text-amber-700">
+                  <div className="p-4 rounded-lg bg-white border border-slate-200 text-center space-y-1">
+                    <div className="text-xs font-bold text-slate-600">Parallel Current Law</div>
+                    <code className="text-sm sm:text-base font-mono font-bold text-slate-900">
                       I_array = I_1 + I_2 + ... + I_n
                     </code>
-                    <p className="text-[11px] text-slate-500">Array current equals the sum of branch currents</p>
+                    <p className="text-xs text-slate-600">Array current equals the sum of branch currents</p>
                   </div>
                 </div>
 
@@ -670,7 +647,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 6: Parallel Diagram (2P) */}
               <section id="parallel-diagram" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Parallel Solar Panel Wiring Diagram (2P Configuration)
                   </h2>
                 </div>
@@ -680,13 +657,12 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 {/* DIAGRAM 2: 2P Parallel Technical Schematic (Accessible Clean SVG) */}
-                <figure className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-4 shadow-xs">
-                  <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-2">
-                    <span className="font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Split className="w-4 h-4 text-amber-600" />
+                <figure className="bg-white rounded-lg border border-slate-200 p-5 sm:p-8 space-y-4 shadow-sm">
+                  <div className="flex items-center justify-between text-xs text-slate-600 border-b border-slate-100 pb-2">
+                    <span className="font-bold text-slate-700 flex items-center gap-1.5">
                       <span>Diagram 2: Two Solar Panels in Parallel (2P)</span>
                     </span>
-                    <span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
                       Illustrative Benchmark Values
                     </span>
                   </div>
@@ -792,7 +768,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </svg>
                   </div>
 
-                  <figcaption className="text-xs text-slate-500 text-center leading-relaxed">
+                  <figcaption className="text-xs text-slate-600 text-center leading-relaxed">
                     Figure 3: In a 2P parallel configuration, operating voltage remains equal to a single panel (20.4V V<sub>mp</sub>) while operating current doubles to 19.60A Imp, requiring heavier gauge copper wire to control resistive losses.
                   </figcaption>
                 </figure>
@@ -801,7 +777,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 7: Series-Parallel Wiring */}
               <section id="series-parallel" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Series-Parallel Wiring (2S2P): Combining Both Methods
                   </h2>
                 </div>
@@ -830,19 +806,18 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 8: Series-Parallel Diagram (2S2P) */}
               <section id="series-parallel-diagram" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Series-Parallel Wiring Diagram (2S2P Configuration)
                   </h2>
                 </div>
 
                 {/* DIAGRAM 3: 2S2P Technical Schematic */}
-                <figure className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-4 shadow-xs">
-                  <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-2">
-                    <span className="font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-indigo-600" />
+                <figure className="bg-white rounded-lg border border-slate-200 p-5 sm:p-8 space-y-4 shadow-sm">
+                  <div className="flex items-center justify-between text-xs text-slate-600 border-b border-slate-100 pb-2">
+                    <span className="font-bold text-slate-700 flex items-center gap-1.5">
                       <span>Diagram 3: Four Solar Panels in Series-Parallel (2S2P)</span>
                     </span>
-                    <span className="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
+                    <span className="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-medium">
                       Illustrative Benchmark Values
                     </span>
                   </div>
@@ -930,26 +905,25 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </svg>
                   </div>
 
-                  <figcaption className="text-xs text-slate-500 text-center leading-relaxed">
+                  <figcaption className="text-xs text-slate-600 text-center leading-relaxed">
                     Figure 4: A 2S2P arrangement combines two series strings in parallel. Total wattage quadruples (800W), operating voltage doubles to 40.8V V<sub>mp</sub>, and operating current doubles to 19.60A I<sub>mp</sub>.
                   </figcaption>
                 </figure>
 
                 {/* Downloadable Printable PDF Quick-Reference Callout */}
-                <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white border border-slate-700 shadow-sm space-y-4">
+                <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wider">
-                        <FileText className="w-4 h-4" />
+                      <div className="flex items-center gap-2 text-xs font-bold text-blue-700">
                         <span>Free Printable Engineering Reference</span>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                         Download Free Printable Solar Wiring Diagram (PDF)
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
                         Save our high-resolution 2-page US Letter reference sheet. Features clear vector schematics for 2S, 2P, and 2S2P, copper conductor voltage drop tables, off-grid system topology, and NEC safety commissioning checklists.
                       </p>
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400 font-mono pt-1">
+                      <div className="flex items-center gap-3 text-xs text-slate-600 font-mono pt-1">
                         <span>Format: Vector PDF</span>
                         <span>•</span>
                         <span>Pages: 2</span>
@@ -961,7 +935,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                       <a
                         href="/downloads/solar-panel-wiring-diagrams-quick-reference.pdf"
                         download="solar-panel-wiring-diagrams-quick-reference.pdf"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition shadow-sm"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-sm"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download PDF</span>
@@ -974,7 +948,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 9: Controller Compatibility */}
               <section id="controller-compatibility" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Charge Controller Compatibility: MPPT vs. PWM
                   </h2>
                 </div>
@@ -984,9 +958,8 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 {/* AEO Direct-Answer Block 3: Cold-Temperature Voltage Rise */}
-                <div className="p-6 rounded-2xl bg-blue-50/80 border border-blue-200/90 space-y-3">
-                  <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
-                    <Thermometer className="w-4 h-4 text-blue-600 shrink-0" />
+                <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <span>Why does solar panel voltage increase in cold weather?</span>
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
@@ -1005,7 +978,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   National Electrical Code (NEC Article 690.7) mandates that maximum PV system voltage must be calculated based on the lowest expected ambient temperature at the installation site. The mathematical formula is:
                 </p>
 
-                <div className="p-4 rounded-xl bg-slate-900 text-white font-mono text-center text-xs sm:text-sm">
+                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 font-mono text-center text-xs sm:text-sm">
                   V_oc_cold = V_oc_STC × [ 1 + ( (α_Voc ÷ 100) × (T_min - 25°C) ) ]
                 </div>
 
@@ -1017,7 +990,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
                     <h4 className="font-bold text-slate-900 text-sm">MPPT Controllers (Maximum Power Point Tracking)</h4>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       MPPT controllers utilize an internal high-frequency DC-DC buck converter. They operate most efficiently when incoming array voltage is significantly higher than battery voltage (e.g., 40V to 80V PV input charging a 12V or 24V battery).
@@ -1027,7 +1000,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
                     <h4 className="font-bold text-slate-900 text-sm">PWM Controllers (Pulse Width Modulation)</h4>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       PWM controllers act as an electronic switch directly between the panel and the battery bank, pulling operating voltage down near battery voltage (e.g., pulling a 20.4V V<sub>mp</sub> panel down to 12.8V).
@@ -1052,7 +1025,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 10: Partial Shading & Bypass Diodes */}
               <section id="partial-shading" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Partial Shading, Bypass Diodes, and Array Performance
                   </h2>
                 </div>
@@ -1073,8 +1046,8 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2">
-                    <h4 className="font-bold text-amber-950 text-sm">Shading in Series Strings</h4>
+                  <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                    <h4 className="font-bold text-slate-900 text-sm">Shading in Series Strings</h4>
                     <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                       If bypass diodes activate, string voltage drops by roughly one-third per diode group while unshaded panels continue generating power.
                     </p>
@@ -1083,8 +1056,8 @@ export default function SolarPanelsSeriesVsParallelPage() {
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-2">
-                    <h4 className="font-bold text-emerald-950 text-sm">Shading in Parallel Branches</h4>
+                  <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                    <h4 className="font-bold text-slate-900 text-sm">Shading in Parallel Branches</h4>
                     <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                       In a parallel circuit, each panel operates as an independent branch. If one module is partially shaded, adjacent unshaded modules continue producing full current into the combiner.
                     </p>
@@ -1108,14 +1081,13 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 11: Overcurrent Protection & Safety */}
               <section id="overcurrent-safety" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Overcurrent Protection, Fusing, and Electrical Safety
                   </h2>
                 </div>
 
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3">
-                  <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-sm text-rose-900 leading-relaxed">
+                <div className="p-4 rounded-lg bg-red-50 border border-red-200 flex items-start gap-3">
+                  <div className="text-xs sm:text-sm text-red-800 leading-relaxed">
                     <strong>Electrical Life Safety Disclaimer:</strong> Photovoltaic circuits generate continuous direct current (DC) power whenever exposed to light. DC arcs do not self-extinguish at zero-crossings like alternating current (AC). Always use properly rated DC overcurrent protection, DC disconnect switches, and consult a licensed electrician or engineer in accordance with local building codes.
                   </div>
                 </div>
@@ -1144,7 +1116,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 12: Step-by-Step Calculation Examples */}
               <section id="calculation-examples" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Step-by-Step Calculation Examples (2S, 2P, and 2S2P)
                   </h2>
                 </div>
@@ -1153,17 +1125,17 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   To ground these electrical principles in practical numbers, review the following worked examples based on a standard <strong>illustrative 200W benchmark module</strong>:
                 </p>
 
-                <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono space-y-1">
-                  <div className="text-slate-500 font-bold uppercase tracking-wider text-[11px]">Illustrative Benchmark Module Ratings (STC)</div>
+                <div className="p-4 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono space-y-1">
+                  <div className="text-slate-600 font-bold text-xs">Illustrative Benchmark Module Ratings (STC)</div>
                   <div>Pmp = 200W | Vmp = 20.4V | Imp = 9.80A | Voc = 24.3V | Isc = 10.20A</div>
                 </div>
 
                 <div className="space-y-4">
                   {/* Worked Example 1: 2S */}
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
                     <h3 className="text-base font-bold text-slate-900 flex items-center justify-between">
                       <span>Example 1: Two Modules in Series (2S)</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">400W Array</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-50 text-blue-700 font-semibold">400W Array</span>
                     </h3>
                     <ul className="text-xs sm:text-sm text-slate-700 space-y-1 font-mono">
                       <li>• Array Vmp = 20.4V + 20.4V = <strong>40.8V</strong></li>
@@ -1175,10 +1147,10 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   </div>
 
                   {/* Worked Example 2: 2P */}
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
                     <h3 className="text-base font-bold text-slate-900 flex items-center justify-between">
                       <span>Example 2: Two Modules in Parallel (2P)</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">400W Array</span>
+                      <span className="text-xs text-slate-600 font-semibold">400W Array</span>
                     </h3>
                     <ul className="text-xs sm:text-sm text-slate-700 space-y-1 font-mono">
                       <li>• Array Vmp = <strong>20.4V</strong> (constant)</li>
@@ -1190,10 +1162,10 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   </div>
 
                   {/* Worked Example 3: 2S2P */}
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
                     <h3 className="text-base font-bold text-slate-900 flex items-center justify-between">
                       <span>Example 3: Four Modules in Series-Parallel (2S2P)</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">800W Array</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-50 text-blue-700 font-semibold">800W Array</span>
                     </h3>
                     <ul className="text-xs sm:text-sm text-slate-700 space-y-1 font-mono">
                       <li>• Array Vmp = 2 × 20.4V = <strong>40.8V</strong></li>
@@ -1209,15 +1181,14 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 13: Decision Guide */}
               <section id="decision-guide" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Decision Guide: Which Wiring Method Should You Choose?
                   </h2>
                 </div>
 
                 {/* AEO Direct-Answer Block 2 */}
-                <div className="p-6 rounded-2xl bg-indigo-50/80 border border-indigo-200/90 space-y-3">
-                  <div className="flex items-center gap-2 text-indigo-900 font-bold text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+                <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <span>Should I wire my solar panels in series or parallel?</span>
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
@@ -1229,24 +1200,24 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-                    <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">Scenario A</span>
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+                    <span className="text-xs font-bold text-blue-600">Scenario A</span>
                     <h3 className="font-bold text-slate-900 text-sm">Off-Grid Cabins &amp; Homes</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Choose <strong>Series or Series-Parallel</strong> paired with a high-voltage MPPT controller. Long wire runs from ground mounts or roof arrays demand high voltage to keep resistive line losses below 2% without needing massive copper feeders.
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-                    <span className="text-xs font-bold text-amber-600 uppercase tracking-wider">Scenario B</span>
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+                    <span className="text-xs font-bold text-slate-900">Scenario B</span>
                     <h3 className="font-bold text-slate-900 text-sm">RVs &amp; Camper Vans</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Choose <strong>Parallel or 2S2P</strong> because rooftop vents and racks cause localized shading throughout the day. Short wire runs under 15 feet allow higher amperage with standard 8 or 10 AWG cable.
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-                    <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Scenario C</span>
+                  <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+                    <span className="text-xs font-bold text-emerald-700">Scenario C</span>
                     <h3 className="font-bold text-slate-900 text-sm">Portable &amp; Camping Kits</h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Choose <strong>Series</strong> if using a portable power station (solar generator) with an internal MPPT controller that accepts up to 50V or 150V, or <strong>Parallel</strong> if connecting to a basic 12V PWM battery maintainer.
@@ -1264,9 +1235,8 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   </Link>.
                 </p>
 
-                <div className="p-5 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <FileText className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <div className="text-sm font-bold text-slate-900">
                         Need an offline job-site reference sheet?
@@ -1276,7 +1246,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                         <a
                           href="/downloads/solar-panel-wiring-diagrams-quick-reference.pdf"
                           download="solar-panel-wiring-diagrams-quick-reference.pdf"
-                          className="text-sky-700 hover:text-sky-900 font-bold underline underline-offset-2"
+                          className="text-blue-700 hover:text-blue-800 font-bold underline underline-offset-2"
                         >
                           Solar Wiring Diagrams Quick Reference Sheet (2-Page PDF, 289 KB)
                         </a>{" "}
@@ -1287,7 +1257,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   <a
                     href="/downloads/solar-panel-wiring-diagrams-quick-reference.pdf"
                     download="solar-panel-wiring-diagrams-quick-reference.pdf"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shrink-0 transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shrink-0 transition"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF</span>
@@ -1298,7 +1268,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 14: Related Calculators */}
               <section id="related-calculators" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Related Power &amp; Energy Calculators
                   </h2>
                 </div>
@@ -1306,10 +1276,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Link
                     href="/solar-charge-controller-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
                     <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                      <Zap className="w-4 h-4" />
                       <span>Solar Charge Controller Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1319,10 +1288,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/watts-to-amps-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
                     <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                      <Cpu className="w-4 h-4" />
                       <span>Watts to Amps Electrical Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1332,10 +1300,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/amps-to-watts-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
                     <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                      <Zap className="w-4 h-4" />
                       <span>Amps to Watts Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1345,10 +1312,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/solar-panel-tilt-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
-                    <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                      <Sun className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                       <span>Solar Panel Tilt Angle Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1358,10 +1324,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/solar-system-size-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
                     <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                      <Sun className="w-4 h-4" />
                       <span>Solar System Size Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1371,10 +1336,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/how-much-energy-does-a-solar-panel-produce"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
-                    <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                      <Sun className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                       <span>How Much Energy Does a Solar Panel Produce?</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1384,10 +1348,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/battery-capacity-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
-                    <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm">
-                      <Calculator className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                       <span>Battery Capacity &amp; Sizing Calculator</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1396,10 +1359,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   </Link>
                   <Link
                     href="/solar-charge-controller-calculator"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
                     <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-                      <Sun className="w-4 h-4" />
                       <span>How to Size a Solar Charge Controller</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1409,10 +1371,9 @@ export default function SolarPanelsSeriesVsParallelPage() {
 
                   <Link
                     href="/how-long-does-it-take-to-charge-a-battery-with-solar-panels"
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                    className="p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
                   >
-                    <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                      <Sun className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                       <span>Solar Battery Charging Time Guide</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1425,7 +1386,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
               {/* SECTION 15: FAQ Accordion */}
               <section id="faq" className="space-y-6 scroll-mt-24">
                 <div className="border-b border-slate-200 pb-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Frequently Asked Questions
                   </h2>
                 </div>
@@ -1434,7 +1395,7 @@ export default function SolarPanelsSeriesVsParallelPage() {
                   {FAQ_DATA.map((faq, index) => (
                     <details
                       key={index}
-                      className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition"
+                      className="group bg-white rounded-lg border border-slate-200 p-5 open:shadow-xs transition"
                     >
                       <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm sm:text-base">
                         <span>{faq.question}</span>

@@ -1,21 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Zap,
-  Plug,
-  AlertTriangle,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Sliders,
-  BatteryCharging,
-  Cpu,
-  CheckCircle2,
-  Clock,
-  HelpCircle,
-  Calculator,
-} from "lucide-react";
+import { Plug, ArrowRight, Calculator } from "lucide-react";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -178,7 +164,7 @@ export default function RefrigeratorGeneratorSizingPage() {
         {/* Breadcrumb Context */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6"
         >
           <Link href="/" className="hover:text-blue-600 transition">
             Home
@@ -206,12 +192,11 @@ export default function RefrigeratorGeneratorSizingPage() {
             {/* Article Header */}
             <header className="space-y-4 border-b border-slate-200 pb-8">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold uppercase tracking-wider">
+                <span className="text-xs font-medium text-slate-600">
                   Outage Planning
                 </span>
                 <span className="text-slate-400">•</span>
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <span>10 min read</span>
                 </span>
                 <span className="text-slate-400">•</span>
@@ -222,7 +207,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 What Size Generator Do I Need to Run a Refrigerator?
               </h1>
 
@@ -273,14 +258,13 @@ export default function RefrigeratorGeneratorSizingPage() {
               </p>
 
               {/* Sizing Brackets Summary Callout */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 space-y-4 shadow-sm">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
-                  <Zap className="w-5 h-5 text-blue-600" />
                   <h3>Practical Generator Sizing Brackets for Refrigeration</h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block text-sm">
                       1,500 to 2,000 Watts
                     </span>
@@ -292,7 +276,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block text-sm">
                       2,000 to 2,500 Watts
                     </span>
@@ -304,7 +288,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block text-sm">
                       2,500 to 3,500 Watts
                     </span>
@@ -316,7 +300,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
+                  <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1">
                     <span className="font-bold text-slate-900 block text-sm">
                       3,500 to 5,000 Watts
                     </span>
@@ -376,8 +360,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 Over a full 24-hour period, a modern 25 cubic foot refrigerator consumes roughly 1.0 to 1.8 kilowatt-hours (kWh) of total electrical energy.
               </p>
 
-              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-950 flex items-start gap-3">
-                <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-start gap-3">
                 <div className="space-y-2">
                   <p>
                     <strong>Why internet wattage charts vary:</strong> Online guides often multiply nameplate full-load amperes by 120 volts. A 6.5-amp label indicates the maximum current drawn if the compressor, defrost heater, fans, and ice maker all run simultaneously.
@@ -416,7 +399,7 @@ export default function RefrigeratorGeneratorSizingPage() {
               </p>
 
               {/* Sizing Comparison Table */}
-              <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-xs">
+              <div className="overflow-x-auto border border-slate-200 rounded-lg bg-white shadow-sm">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
                     <tr>
@@ -460,10 +443,10 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-slate-500 italic">
+              <p className="text-xs text-slate-600 italic">
                 Note: Wattages in this table are illustrative planning benchmarks based on typical residential measurements.
               </p>
-              <p className="text-xs text-slate-500 italic">
+              <p className="text-xs text-slate-600 italic">
                 Actual running and surge demands depend on specific model engineering, compressor head pressure, and appliance age. Always verify your manufacturer label.
               </p>
 
@@ -503,43 +486,41 @@ export default function RefrigeratorGeneratorSizingPage() {
               </p>
 
               {/* Conditional Scenario Breakdown */}
-              <div className="border border-slate-200 rounded-2xl p-5 bg-white space-y-4">
+              <div className="border border-slate-200 rounded-lg p-5 bg-white space-y-4">
                 <h3 className="text-base font-bold text-slate-900">
                   When a 2,000W Generator Works vs. When It Overloads
                 </h3>
 
                 <div className="space-y-3 text-xs sm:text-sm">
-                  <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-                    <div className="flex items-center gap-2 font-bold text-emerald-900">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="flex items-center gap-2 font-bold text-emerald-700">
                       <span>Scenario 1: Refrigerator + Communication &amp; Lighting (Successful)</span>
                     </div>
-                    <p className="text-emerald-800">
+                    <p className="text-emerald-700">
                       Refrigerator (160W run / 1,200W start) + router (25W) + 5 LED bulbs (45W) + phone chargers (30W) totals <strong>260W continuous load</strong>.
                     </p>
-                    <p className="text-emerald-800">
+                    <p className="text-emerald-700">
                       When the compressor starts, peak demand reaches 260W + 1,040W surge = <strong>1,300W peak</strong>. This fits safely within standard 1,600W continuous / 2,000W surge ratings.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
-                    <div className="flex items-center gap-2 font-bold text-rose-900">
-                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 space-y-1">
+                    <div className="flex items-center gap-2 font-bold text-red-900">
                       <span>Scenario 2: Refrigerator + Kitchen Microwave (Overload Trip)</span>
                     </div>
-                    <p className="text-rose-800">
+                    <p className="text-red-800">
                       Plugging a 1,000-watt microwave into the same generator pulls roughly 1,400 to 1,500 continuous electrical watts during cooking.
                     </p>
-                    <p className="text-rose-800">
+                    <p className="text-red-800">
                       If the refrigerator starts while cooking, demand spikes to 1,500W + 1,040W surge = <strong>2,540W</strong>. The generator breaker trips immediately, shutting down both appliances.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   A 2,000-watt generator easily handles dedicated refrigeration and personal electronics during an outage.
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Step up to a 3,500-watt generator if you need to run high-draw heating appliances like microwaves or coffee makers simultaneously.
                 </p>
               </div>
@@ -565,13 +546,13 @@ export default function RefrigeratorGeneratorSizingPage() {
                 </li>
                 <li>
                   <strong>Account for One Motor Starting Surge:</strong> Under normal operation, two independent thermostats cycle asynchronously. They will rarely start at the exact same fraction of a second. Therefore, you size for the continuous load of both units plus the starting surge delta of the single largest motor:
-                  <div className="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-400 p-3 rounded-xl my-2 inline-block">
+                  <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 text-slate-900 p-3 rounded-lg my-2 inline-block">
                     Peak Demand = (160W + 100W) + (1,200W - 160W) = 260W + 1,040W = 1,300 Watts
                   </div>
                 </li>
                 <li>
                   <strong>Apply Practical Planning Headroom:</strong> Step 3 establishes a baseline surge demand of 1,300 watts. In Step 4, applying CalcMyPower 25% planning headroom factor yields:
-                  <div className="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-400 p-3 rounded-xl my-2 inline-block">
+                  <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 text-slate-900 p-3 rounded-lg my-2 inline-block">
                     CalcMyPower Planning Capacity = Baseline Surge Demand × 1.25 = 1,300W × 1.25 = 1,625 Watts
                   </div>
                 </li>
@@ -648,9 +629,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                 </li>
               </ul>
 
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 space-y-1">
-                <span className="font-bold flex items-center gap-1.5 text-amber-900">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                <span className="font-bold flex items-center gap-1.5 text-slate-900">
                   Calculating Watts from Volts and Amps (P = V × I)
                 </span>
                 <p>
@@ -660,7 +640,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                   Because inductive motor power factor ranges from 0.85 to 0.95, real active watts are lower. To convert nameplate current accurately, use our{" "}
                   <Link
                     href="/watts-to-amps-calculator"
-                    className="font-bold text-blue-700 underline hover:text-blue-900"
+                    className="font-bold text-blue-700 underline hover:text-slate-700"
                   >
                     Watts to Amps Electrical Calculator
                   </Link>
@@ -695,7 +675,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 To avoid underpowering your cooling appliances or overspending on excess generator capacity, CalcMyPower utilizes a transparent, four-step load calculation model. This framework clearly separates continuous running power from momentary motor surge and continuous planning headroom:
               </p>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5">
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 space-y-5">
                 <div className="flex items-start gap-3">
                   <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     1
@@ -765,10 +745,10 @@ export default function RefrigeratorGeneratorSizingPage() {
                         CalcMyPower Planning Capacity = Baseline Surge Demand × 1.25
                       </code>
                     </p>
-                    <p className="text-xs text-slate-500 pt-1">
+                    <p className="text-xs text-slate-600 pt-1">
                       <strong>Planning distinction:</strong> Planning capacity is an overall sizing target rather than the starting rating of a single appliance. It ensures the generator operates at 75% to 80% load rather than running at its limit.
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       This headroom maintains clean voltage regulation, prevents breaker trips, conserves fuel, and prolongs generator engine life.
                     </p>
                   </div>
@@ -787,7 +767,7 @@ export default function RefrigeratorGeneratorSizingPage() {
               </p>
 
               {/* Step by step worked calculation */}
-              <div className="border border-slate-200 rounded-2xl bg-white p-6 space-y-5 shadow-xs">
+              <div className="border border-slate-200 rounded-lg bg-white p-6 space-y-5 shadow-sm">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 className="font-bold text-slate-900 text-base">
                     Scenario: Emergency Food Preservation &amp; Communication
@@ -799,7 +779,7 @@ export default function RefrigeratorGeneratorSizingPage() {
 
                 <div className="space-y-3 text-xs sm:text-sm text-slate-700">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
                       <strong>Connected Equipment:</strong>
                       <ul className="mt-1 space-y-1 text-xs text-slate-600">
                         <li>• French-Door Refrigerator (Energy Star)</li>
@@ -809,7 +789,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                       </ul>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
                       <strong>Appliance Wattage Breakdown:</strong>
                       <ul className="mt-1 space-y-1 text-xs text-slate-600">
                         <li>• Refrigerator: 160W running / 1,200W starting</li>
@@ -821,8 +801,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-slate-900 block text-xs uppercase text-slate-500">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                      <span className="font-bold text-slate-900 block text-xs text-slate-600">
                         Step 1: Continuous Running Load
                       </span>
                       <p className="font-mono text-sm text-blue-700 font-semibold mt-0.5">
@@ -833,8 +813,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-slate-900 block text-xs uppercase text-slate-500">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                      <span className="font-bold text-slate-900 block text-xs text-slate-600">
                         Step 2: Largest Starting Surge Delta
                       </span>
                       <p className="font-mono text-sm text-blue-700 font-semibold mt-0.5">
@@ -845,8 +825,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-slate-900 block text-xs uppercase text-slate-500">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                      <span className="font-bold text-slate-900 block text-xs text-slate-600">
                         Step 3: Momentary Peak Starting Demand (Baseline Surge Demand)
                       </span>
                       <p className="font-mono text-sm text-blue-700 font-semibold mt-0.5">
@@ -857,8 +837,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                      <span className="font-bold text-slate-900 block text-xs uppercase text-slate-500">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                      <span className="font-bold text-slate-900 block text-xs text-slate-600">
                         Step 4: CalcMyPower Planning Capacity (1.25×)
                       </span>
                       <p className="font-mono text-sm text-blue-700 font-semibold mt-0.5">
@@ -870,7 +850,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 text-xs sm:text-sm">
+                  <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm">
                     <strong>Recommended Generator Match:</strong> A standard <strong>2,000 to 2,200-watt portable inverter generator</strong> (rated for 1,600 to 1,800 running watts and 2,000 to 2,200 surge watts) provides complete coverage with 400+ watts of spare headroom. It runs quietly, conserves gasoline, and protects sensitive laptop and router electronics.
                   </div>
                 </div>
@@ -888,9 +868,8 @@ export default function RefrigeratorGeneratorSizingPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-2">
                   <h3 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <Zap className="w-4 h-4 text-amber-500" />
                     <span>Adding a Countertop Microwave (+1,200W)</span>
                   </h3>
                   <p className="text-slate-600">
@@ -901,9 +880,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-2">
                   <h3 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <Plug className="w-4 h-4 text-blue-600" />
                     <span>Adding a 1/2 HP Sump Pump (+2,100W Surge)</span>
                   </h3>
                   <p className="text-slate-600">
@@ -914,9 +892,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-2">
                   <h3 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <Sliders className="w-4 h-4 text-indigo-600" />
                     <span>Adding a Gas Furnace Blower (+1,800W Surge)</span>
                   </h3>
                   <p className="text-slate-600">
@@ -927,9 +904,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-2">
                   <h3 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                    <BatteryCharging className="w-4 h-4 text-emerald-600" />
                     <span>Adding an Upright Deep Freezer (+750W Surge)</span>
                   </h3>
                   <p className="text-slate-600">
@@ -945,7 +921,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 To evaluate your home complete emergency load, including water pumps, heating blowers, and air conditioners, read our comprehensive{" "}
                 <Link
                   href="/what-size-generator-do-i-need-for-my-house"
-                  className="font-bold text-blue-600 underline hover:text-blue-800"
+                  className="font-bold text-blue-600 underline hover:text-slate-700"
                 >
                   House Generator Sizing Guide
                 </Link>
@@ -960,8 +936,8 @@ export default function RefrigeratorGeneratorSizingPage() {
               </h2>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-rose-700">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-red-700">
                     1. Sizing Only for Running Watts
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600">
@@ -972,8 +948,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-rose-700">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-red-700">
                     2. Adding All Motor Starting Watts Together
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600">
@@ -984,8 +960,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-rose-700">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-red-700">
                     3. Using a Light Indoor Extension Cord
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600">
@@ -993,8 +969,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-rose-700">
+                <div className="p-4 rounded-lg border border-slate-200 bg-white space-y-1">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base text-red-700">
                     4. Confusing Peak Surge Rating with Continuous Output
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600">
@@ -1007,10 +983,9 @@ export default function RefrigeratorGeneratorSizingPage() {
             {/* Section 11: Calculator Bridge */}
             <section
               id="calculator-bridge"
-              className="bg-blue-50/70 border border-blue-200 rounded-2xl p-6 sm:p-8 space-y-5 scroll-mt-24 shadow-xs"
+              className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5 scroll-mt-24 shadow-sm"
             >
               <div className="flex items-center gap-2.5">
-                <Calculator className="w-6 h-6 text-blue-600" />
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                   Calculate Your Custom Refrigerator Outage Load
                 </h2>
@@ -1023,7 +998,7 @@ export default function RefrigeratorGeneratorSizingPage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <Link
                   href="/generator-size-calculator"
-                  className="py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm"
+                  className="py-3 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm"
                 >
                   <span>Calculate Refrigerator Outage in Generator Calculator</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1031,13 +1006,13 @@ export default function RefrigeratorGeneratorSizingPage() {
 
                 <Link
                   href="/generator-size-calculator"
-                  className="py-3 px-5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center transition"
+                  className="py-3 px-5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center transition"
                 >
                   <span>Build Load List From Scratch</span>
                 </Link>
               </div>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Pre-loads the exact worked example (160W/1,200W refrigerator, Wi-Fi router, 4 rooms of LED lighting, and personal electronics) into our interactive sizing workspace.
               </p>
             </section>
@@ -1052,9 +1027,8 @@ export default function RefrigeratorGeneratorSizingPage() {
                 Operating a generator during a power outage introduces serious electrical and respiratory hazards if proper safety procedures are ignored.
               </p>
 
-              <div className="border border-red-200 bg-red-50/70 rounded-2xl p-5 sm:p-6 space-y-3">
+              <div className="border border-red-200 bg-red-50/70 rounded-lg p-5 sm:p-6 space-y-3">
                 <div className="flex items-center gap-2 text-red-900 font-bold text-base">
-                  <ShieldAlert className="w-5 h-5 text-red-600 shrink-0" />
                   <h3>Carbon Monoxide Warning (CPSC &amp; CDC Guidelines)</h3>
                 </div>
                 <p className="text-xs sm:text-sm text-red-900 leading-relaxed">
@@ -1100,11 +1074,11 @@ export default function RefrigeratorGeneratorSizingPage() {
                 </li>
               </ul>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
                 <span className="font-bold text-slate-900 block">
                   Illustrative Sizing Examples
                 </span>
-                <p className="text-xs text-slate-500 italic">
+                <p className="text-xs text-slate-600 italic">
                   Illustrative examples; always verify the cord rating, connected load, length, outdoor rating, and manufacturer instructions.
                 </p>
                 <p>
@@ -1126,9 +1100,8 @@ export default function RefrigeratorGeneratorSizingPage() {
             </section>
 
             {/* Section 13: FAQ */}
-            <section id="generator-fuel-calculator" className="mb-12 border-t border-slate-200 pt-8"><h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight scroll-mt-24 mb-4">Calculate Your Generator Operating Costs</h2><p className="text-slate-600 mb-8">After determining your size requirements, you can calculate your ongoing operating costs using our <Link href="/generator-fuel-consumption-calculator" className="text-indigo-600 hover:underline">Generator Fuel Consumption Calculator</Link>.</p></section><section id="faq" className="space-y-4 scroll-mt-24 border-t border-slate-200 pt-8">
+            <section id="generator-fuel-calculator" className="mb-12 border-t border-slate-200 pt-8"><h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight scroll-mt-24 mb-4">Calculate Your Generator Operating Costs</h2><p className="text-slate-600 mb-8">After determining your size requirements, you can calculate your ongoing operating costs using our <Link href="/generator-fuel-consumption-calculator" className="text-slate-700 hover:underline">Generator Fuel Consumption Calculator</Link>.</p></section><section id="faq" className="space-y-4 scroll-mt-24 border-t border-slate-200 pt-8">
               <div className="flex items-center gap-2">
-                <HelpCircle className="w-6 h-6 text-blue-600" />
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
@@ -1138,7 +1111,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 {FAQ_DATA.map((faq, index) => (
                   <details
                     key={index}
-                    className="group bg-white rounded-2xl border border-slate-200 p-5 open:shadow-xs transition"
+                    className="group bg-white rounded-lg border border-slate-200 p-5 transition"
                   >
                     <summary className="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm sm:text-base">
                       <span>{faq.question}</span>
@@ -1159,18 +1132,15 @@ export default function RefrigeratorGeneratorSizingPage() {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Related Power, Generator &amp; Sizing Tools
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Explore companion calculators and residential outage guides on CalcMyPower:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <Link
                   href="/generator-size-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Plug className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Generator Size Calculator
                   </h3>
@@ -1181,11 +1151,8 @@ export default function RefrigeratorGeneratorSizingPage() {
 
                 <Link
                   href="/what-size-generator-do-i-need-for-my-house"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Zap className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     What Size Generator Do I Need for My House?
                   </h3>
@@ -1196,11 +1163,8 @@ export default function RefrigeratorGeneratorSizingPage() {
 
                 <Link
                   href="/watts-to-amps-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Cpu className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     Watts to Amps Calculator
                   </h3>
@@ -1211,11 +1175,8 @@ export default function RefrigeratorGeneratorSizingPage() {
 
                 <Link
                   href="/ups-battery-backup-calculator"
-                  className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition space-y-2"
+                  className="group p-5 rounded-lg bg-white border border-slate-200 hover:border-blue-500 transition space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                    <BatteryCharging className="w-4 h-4" />
-                  </div>
                   <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition">
                     UPS &amp; Battery Backup Runtime Calculator
                   </h3>
@@ -1227,7 +1188,7 @@ export default function RefrigeratorGeneratorSizingPage() {
             </section>
 
             {/* Section 15: Authoritative Sources & References */}
-            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-500">
+            <footer className="border-t border-slate-200 pt-8 space-y-3 text-xs text-slate-600">
               <h2 className="font-bold text-slate-700 text-sm">
                 Authoritative Sources &amp; References
               </h2>
@@ -1250,7 +1211,7 @@ export default function RefrigeratorGeneratorSizingPage() {
                 </li>
               </ul>
             </footer>
-          <p className="mt-8 text-slate-600">For more information about ongoing fuel costs and calculations, check out our guide on <Link href="/generator-fuel-consumption-calculator" className="text-indigo-600 hover:underline">How Much Gas Does a Generator Use Per Hour?</Link></p>
+          <p className="mt-8 text-slate-600">For more information about ongoing fuel costs and calculations, check out our guide on <Link href="/generator-fuel-consumption-calculator" className="text-slate-700 hover:underline">How Much Gas Does a Generator Use Per Hour?</Link></p>
 </article>
 
           {/* Desktop Sticky Sidebar (4 cols on lg) */}
