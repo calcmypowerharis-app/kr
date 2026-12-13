@@ -371,7 +371,11 @@ export default function GeneratorSizingGuidePage() {
               </p>
 
               <p>
-                Then multiply by 1.25. Manufacturers recommend loading a generator to about 70 to 80 percent of its continuous rating, for engine life, altitude loss, and voltage stability. This is an equipment guideline, not an NEC rule. If several large motors can start together, get an engineering load calculation.
+                Then multiply by 1.25. Manufacturers recommend loading a generator to about 70 to 80 percent of its continuous rating, for engine life, altitude loss, and voltage stability.
+              </p>
+
+              <p>
+                This is an equipment guideline, not an NEC rule. If several large motors can start together, get an engineering load calculation.
               </p>
 
               <p>
