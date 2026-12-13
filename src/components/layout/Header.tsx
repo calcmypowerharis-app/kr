@@ -34,7 +34,20 @@ export const Header: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <Link href="/" className={`flex items-baseline gap-2 shrink-0 rounded ${focus}`}>
+        <Link href="/" className={`flex items-center gap-2.5 shrink-0 rounded ${focus}`}>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            className="shrink-0"
+          >
+            <rect width="64" height="64" rx="13" fill="#0f172a" />
+            <path d="M8 44A24 24 0 0 1 56 44" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+            <path d="M32 44L43.2 32.5" stroke="#60a5fa" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="32" cy="44" r="5" fill="#60a5fa" />
+          </svg>
           <span className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
             CalcMyPower
           </span>
