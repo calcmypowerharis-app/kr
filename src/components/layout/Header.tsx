@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Zap, Menu, X, ArrowRight, Calculator, BookOpen, ChevronRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -26,64 +26,48 @@ export const Header: React.FC = () => {
     };
   }, [mobileMenuOpen]);
 
+  const focus =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+  const navLink = `inline-flex min-h-8 items-center whitespace-nowrap rounded text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 ${focus}`;
+  const drawerLink = `flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 ${focus}`;
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:bg-blue-700 transition shrink-0">
-            <Zap className="w-5 h-5 fill-current" />
-          </div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-black tracking-tight text-slate-900 group-hover:text-blue-600 transition whitespace-nowrap">
-              CalcMyPower
-            </span>
-            <span className="hidden sm:inline-block text-[11px] font-semibold text-slate-600 uppercase tracking-wider whitespace-nowrap">
-              Power Calculators
-            </span>
-          </div>
+        <Link href="/" className={`flex items-baseline gap-2 shrink-0 rounded ${focus}`}>
+          <span className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
+            CalcMyPower
+          </span>
+          <span className="hidden sm:inline-block text-sm text-slate-600 whitespace-nowrap">
+            Power calculators
+          </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
-          <Link
-            href="/generator-size-calculator"
-            className="hover:text-blue-600 transition whitespace-nowrap"
-          >
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-5 text-sm font-medium">
+          <Link href="/generator-size-calculator" className={navLink}>
             Generator Sizing
           </Link>
-          <Link
-            href="/watts-to-amps-calculator"
-            className="hover:text-blue-600 transition whitespace-nowrap"
-          >
+          <Link href="/watts-to-amps-calculator" className={navLink}>
             Watts to Amps
           </Link>
-          <Link
-            href="/ups-battery-backup-calculator"
-            className="hover:text-blue-600 transition whitespace-nowrap hidden lg:block"
-          >
+          <Link href="/ups-battery-backup-calculator" className={`${navLink} hidden lg:inline-flex`}>
             UPS Runtime
           </Link>
-          <Link
-            href="/calculators#sizing-guides"
-            className="hover:text-blue-600 transition text-slate-700 font-medium whitespace-nowrap"
-          >
+          <Link href="/calculators#sizing-guides" className={navLink}>
             Sizing Guides
           </Link>
           <Link
             href="/calculators"
-            className="inline-flex items-center gap-1.5 text-white bg-blue-600 hover:bg-blue-700 font-semibold transition px-4 py-2 rounded-xl shadow-xs shadow-blue-500/20 whitespace-nowrap text-xs sm:text-sm"
+            className={`inline-flex min-h-9 items-center rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700 whitespace-nowrap ${focus}`}
           >
-            <span>All Calculators</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            All Calculators
           </Link>
         </nav>
 
-        {/* Mobile Header Action & Menu Button */}
         <div className="flex md:hidden items-center gap-2">
           <Link
             href="/calculators"
-            className="text-xs font-semibold px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg whitespace-nowrap hover:bg-blue-100 transition"
+            className={`inline-flex min-h-9 items-center rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-900 whitespace-nowrap hover:bg-slate-100 ${focus}`}
           >
             Calculators
           </Link>
@@ -92,84 +76,48 @@ export const Header: React.FC = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 ${focus}`}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Slide-Down Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block px-3 py-1">
-              Core Calculators
+            <span className="block px-3 py-1 text-sm font-semibold text-slate-600">
+              Core calculators
             </span>
-            <Link
-              href="/generator-size-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>Generator Size Calculator</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/generator-size-calculator" className={drawerLink}>
+              Generator Size Calculator
             </Link>
-            <Link
-              href="/battery-capacity-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>Battery Capacity Calculator</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/battery-capacity-calculator" className={drawerLink}>
+              Battery Capacity Calculator
             </Link>
-            <Link
-              href="/watts-to-amps-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>Watts to Amps Calculator</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/watts-to-amps-calculator" className={drawerLink}>
+              Watts to Amps Calculator
             </Link>
-            <Link
-              href="/electricity-use-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>Electricity Usage Calculator</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/electricity-use-calculator" className={drawerLink}>
+              Electricity Usage Calculator
             </Link>
-            <Link
-              href="/ups-battery-backup-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>UPS Battery Backup Runtime</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/ups-battery-backup-calculator" className={drawerLink}>
+              UPS Battery Backup Runtime
             </Link>
-            <Link
-              href="/voltage-drop-calculator"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <span>Voltage Drop Calculator</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/voltage-drop-calculator" className={drawerLink}>
+              Voltage Drop Calculator
             </Link>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block px-3 py-1">
-              Resources &amp; Directory
+          <div className="pt-2 border-t border-slate-200 space-y-1">
+            <span className="block px-3 py-1 text-sm font-semibold text-slate-600">
+              Guides and directory
             </span>
-            <Link
-              href="/calculators#sizing-guides"
-              className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition text-xs sm:text-sm font-semibold text-slate-800"
-            >
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-indigo-600" />
-                <span>Sizing Guides Directory</span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+            <Link href="/calculators#sizing-guides" className={drawerLink}>
+              Sizing Guides
             </Link>
-            <Link
-              href="/calculators"
-              className="flex items-center justify-center gap-2 p-3 mt-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>Browse All Calculators Directory</span>
+            <Link href="/calculators" className={drawerLink}>
+              All Calculators
             </Link>
           </div>
         </div>

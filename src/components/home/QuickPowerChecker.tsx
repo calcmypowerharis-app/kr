@@ -2,7 +2,6 @@
 
 import React, { useState, useId } from "react";
 import Link from "next/link";
-import { Zap, BatteryCharging, ShieldAlert, ArrowRight } from "lucide-react";
 import {
   continuousLoadMinimumBreakerAmps,
   nextStandardBreakerAmps,
@@ -115,94 +114,84 @@ export function QuickPowerChecker() {
   const surgeDelta = appliance.surgeWatts - appliance.runningWatts;
   const recommendedGenWatts = Math.round(appliance.surgeWatts * 1.25);
 
-  const convVoltsId = useId();
   const convWattsId = useId();
   const convAmpsId = useId();
-  const batteryVoltageId = useId();
   const batteryAhId = useId();
   const loadWattsId = useId();
   const applianceSelectId = useId();
 
-  return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-100/60 overflow-hidden">
-      {/* Widget Header & Tabs */}
-      <div className="bg-slate-900 p-4 sm:p-5 text-white">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-              <Zap className="w-4 h-4 fill-current" />
-            </div>
-            <span className="text-sm font-bold tracking-tight">
-              Quick Bench Check
-            </span>
-          </div>
-          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800">
-            Instant Utility
-          </span>
-        </div>
+  const focus =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+  const inputCls = `w-full min-h-10 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-mono font-semibold text-slate-900 tabular-nums ${focus}`;
+  const labelCls = "block text-sm font-semibold text-slate-700 mb-1.5";
+  const linkCls = `inline-flex min-h-6 items-center text-sm font-semibold text-slate-900 underline underline-offset-4 hover:text-blue-700 ${focus}`;
+  const optionCls = (on: boolean) =>
+    `min-h-10 py-2 px-2 rounded-lg text-sm font-semibold border text-center ${focus} ${
+      on
+        ? "bg-slate-900 border-slate-900 text-white"
+        : "bg-white border-slate-300 text-slate-700 hover:border-slate-500"
+    }`;
+  const tabCls = (on: boolean) =>
+    `min-h-11 py-2 px-2 text-sm font-semibold text-center border-b-2 ${focus} focus-visible:ring-inset focus-visible:ring-offset-0 ${
+      on
+        ? "border-blue-600 text-slate-900"
+        : "border-transparent text-slate-600 hover:text-slate-900"
+    }`;
 
-        {/* Tab Switcher */}
-        <div className="grid grid-cols-3 gap-1 bg-slate-800/90 p-1 rounded-xl text-xs font-semibold">
+  return (
+    <div className="bg-white rounded-lg border border-slate-300 overflow-hidden">
+      <div className="border-b border-slate-200 bg-slate-50 px-4 pt-4 sm:px-5">
+        <h2 className="mb-2 text-base font-semibold text-slate-900">
+          Quick power checker
+        </h2>
+        <div role="tablist" aria-label="Quick power checks" className="grid grid-cols-3 gap-1">
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "converter"}
             onClick={() => setActiveTab("converter")}
-            className={`py-2 px-2.5 rounded-lg text-center transition ${
-              activeTab === "converter"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-300 hover:text-white hover:bg-slate-700/60"
-            }`}
+            className={tabCls(activeTab === "converter")}
           >
-            Watts ↔ Amps
+            Watts to Amps
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "runtime"}
             onClick={() => setActiveTab("runtime")}
-            className={`py-2 px-2.5 rounded-lg text-center transition ${
-              activeTab === "runtime"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-300 hover:text-white hover:bg-slate-700/60"
-            }`}
+            className={tabCls(activeTab === "runtime")}
           >
             Battery Hours
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "surge"}
             onClick={() => setActiveTab("surge")}
-            className={`py-2 px-2.5 rounded-lg text-center transition ${
-              activeTab === "surge"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-300 hover:text-white hover:bg-slate-700/60"
-            }`}
+            className={tabCls(activeTab === "surge")}
           >
             Motor Surge
           </button>
         </div>
       </div>
 
-      {/* Tab Content */}
-      <div className="p-5 sm:p-6 space-y-5">
-        {/* TAB 1: Watts <-> Amps */}
+      <div role="tabpanel" className="p-4 sm:p-5 space-y-5">
         {activeTab === "converter" && (
           <div className="space-y-4">
             <div>
-              <label htmlFor={convVoltsId} className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Circuit Voltage
-              </label>
+              <span className={labelCls}>Circuit voltage</span>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { label: "12V DC", val: 12 },
-                  { label: "120V AC (1Φ)", val: 120 },
-                  { label: "240V AC (1Φ)", val: 240 },
+                  { label: "120V AC", val: 120 },
+                  { label: "240V AC", val: 240 },
                 ].map((v) => (
                   <button
                     key={v.val}
                     type="button"
+                    aria-pressed={convVolts === v.val}
                     onClick={() => handleVoltsChange(v.val)}
-                    className={`py-2 px-2 rounded-lg text-xs font-bold border transition text-center ${
-                      convVolts === v.val
-                        ? "bg-blue-50 border-blue-500 text-blue-700 shadow-xs"
-                        : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
-                    }`}
+                    className={optionCls(convVolts === v.val)}
                   >
                     {v.label}
                   </button>
@@ -212,8 +201,8 @@ export function QuickPowerChecker() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor={convWattsId} className="block text-xs font-semibold text-slate-600 mb-1">
-                  Power (Watts)
+                <label htmlFor={convWattsId} className={labelCls}>
+                  Power (watts)
                 </label>
                 <input
                   id={convWattsId}
@@ -222,13 +211,13 @@ export function QuickPowerChecker() {
                   step="50"
                   value={convWatts}
                   onChange={(e) => handleWattsChange(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono font-bold text-slate-900 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100 tabular-nums"
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label htmlFor={convAmpsId} className="block text-xs font-semibold text-slate-600 mb-1">
-                  Current (Amps)
+                <label htmlFor={convAmpsId} className={labelCls}>
+                  Current (amps)
                 </label>
                 <input
                   id={convAmpsId}
@@ -237,15 +226,14 @@ export function QuickPowerChecker() {
                   step="0.5"
                   value={convAmps}
                   onChange={(e) => handleAmpsChange(Math.max(0, Number(e.target.value)))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono font-bold text-slate-900 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100 tabular-nums"
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            {/* Quick Result Line */}
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-3">
-              <span className="text-slate-600 font-medium">Continuous load (125%):</span>
-              <span className="font-mono font-bold text-slate-900 tabular-nums text-right">
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm flex items-center justify-between gap-3">
+              <span className="text-slate-700">Continuous load (125%):</span>
+              <span className="font-mono font-semibold text-slate-900 tabular-nums text-right">
                 {convAmps > 0
                   ? `${minBreakerAmps.toFixed(1)}A min${
                       convVolts !== 12 && standardBreakerAmps !== null
@@ -256,46 +244,33 @@ export function QuickPowerChecker() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
-              <Link
-                href="/watts-to-amps-calculator"
-                className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 transition"
-              >
-                <span>Full Watts to Amps Tool</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <Link href="/watts-to-amps-calculator" className={linkCls}>
+                Full Watts to Amps calculator
               </Link>
-              <Link
-                href="/amps-to-watts-calculator"
-                className="text-xs font-bold text-slate-500 hover:text-slate-800 transition"
-              >
-                Amps to Watts →
+              <Link href="/amps-to-watts-calculator" className={linkCls}>
+                Amps to Watts calculator
               </Link>
             </div>
           </div>
         )}
 
-        {/* TAB 2: Battery Hours */}
         {activeTab === "runtime" && (
           <div className="space-y-4">
             <div>
-              <label htmlFor={batteryVoltageId} className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Bank Nominal Voltage
-              </label>
+              <span className={labelCls}>Bank nominal voltage</span>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { label: "12V Bank", val: 12 },
-                  { label: "24V Bank", val: 24 },
-                  { label: "48V Bank", val: 48 },
+                  { label: "12V bank", val: 12 },
+                  { label: "24V bank", val: 24 },
+                  { label: "48V bank", val: 48 },
                 ].map((v) => (
                   <button
                     key={v.val}
                     type="button"
+                    aria-pressed={batteryVoltage === v.val}
                     onClick={() => setBatteryVoltage(v.val)}
-                    className={`py-2 px-2 rounded-lg text-xs font-bold border transition text-center ${
-                      batteryVoltage === v.val
-                        ? "bg-blue-50 border-blue-500 text-blue-700 shadow-xs"
-                        : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
-                    }`}
+                    className={optionCls(batteryVoltage === v.val)}
                   >
                     {v.label}
                   </button>
@@ -305,8 +280,8 @@ export function QuickPowerChecker() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor={batteryAhId} className="block text-xs font-semibold text-slate-600 mb-1">
-                  Battery Rating (Ah)
+                <label htmlFor={batteryAhId} className={labelCls}>
+                  Battery rating (Ah)
                 </label>
                 <input
                   id={batteryAhId}
@@ -315,13 +290,13 @@ export function QuickPowerChecker() {
                   step="10"
                   value={batteryAh}
                   onChange={(e) => setBatteryAh(Math.max(1, Number(e.target.value)))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono font-bold text-slate-900 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100 tabular-nums"
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label htmlFor={loadWattsId} className="block text-xs font-semibold text-slate-600 mb-1">
-                  Continuous Load (Watts)
+                <label htmlFor={loadWattsId} className={labelCls}>
+                  Continuous load (watts)
                 </label>
                 <input
                   id={loadWattsId}
@@ -330,62 +305,56 @@ export function QuickPowerChecker() {
                   step="25"
                   value={loadWatts}
                   onChange={(e) => setLoadWatts(Math.max(1, Number(e.target.value)))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono font-bold text-slate-900 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100 tabular-nums"
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            {/* Chemistry Comparison Output Cards */}
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
-                <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div className="text-xs font-semibold text-slate-700">
                   LiFePO4 (90% DoD)
                 </div>
-                <div className="text-xl font-mono font-black text-emerald-950 mt-1 tabular-nums">
+                <div className="text-xl font-mono font-semibold text-slate-900 mt-1 tabular-nums">
                   ~{lifepo4Hours} hrs
                 </div>
-                <div className="text-[10px] text-emerald-700 mt-0.5">
-                  {(batteryVoltage * batteryAh * 0.9).toFixed(0)} Usable Wh
+                <div className="text-xs text-slate-600 mt-0.5">
+                  {(batteryVoltage * batteryAh * 0.9).toFixed(0)} usable Wh
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                <div className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                  AGM / Lead (50% DoD)
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                <div className="text-xs font-semibold text-slate-700">
+                  AGM / lead-acid (50% DoD)
                 </div>
-                <div className="text-xl font-mono font-black text-slate-900 mt-1 tabular-nums">
+                <div className="text-xl font-mono font-semibold text-slate-900 mt-1 tabular-nums">
                   ~{agmHours} hrs
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">
-                  {(batteryVoltage * batteryAh * 0.5).toFixed(0)} Usable Wh
+                <div className="text-xs text-slate-600 mt-0.5">
+                  {(batteryVoltage * batteryAh * 0.5).toFixed(0)} usable Wh
                 </div>
               </div>
             </div>
 
-            <div className="pt-1">
-              <Link
-                href="/ups-battery-backup-calculator"
-                className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 transition"
-              >
-                <span>Open Full Battery &amp; UPS Runtime Calculator</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+            <div>
+              <Link href="/ups-battery-backup-calculator" className={linkCls}>
+                Full battery and UPS runtime calculator
               </Link>
             </div>
           </div>
         )}
 
-        {/* TAB 3: Appliance Surge */}
         {activeTab === "surge" && (
           <div className="space-y-4">
             <div>
-              <label htmlFor={applianceSelectId} className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Select Common Motorized Appliance
+              <label htmlFor={applianceSelectId} className={labelCls}>
+                Motorized appliance
               </label>
               <select
                 id={applianceSelectId}
                 value={selectedApplianceIndex}
                 onChange={(e) => setSelectedApplianceIndex(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 bg-white focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className={`${inputCls} font-sans font-medium`}
               >
                 {COMMON_APPLIANCES.map((item, idx) => (
                   <option key={item.name} value={idx}>
@@ -395,50 +364,37 @@ export function QuickPowerChecker() {
               </select>
             </div>
 
-            {/* Electrical Ratings Grid */}
             <div className="grid grid-cols-2 gap-2 text-center">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                  Running Demand
-                </div>
-                <div className="text-lg font-mono font-black text-slate-900 mt-0.5 tabular-nums">
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div className="text-xs font-semibold text-slate-700">Running demand</div>
+                <div className="text-lg font-mono font-semibold text-slate-900 mt-0.5 tabular-nums">
                   {appliance.runningWatts.toLocaleString()} W
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-                <div className="text-[10px] font-bold text-amber-800 uppercase tracking-wider">
-                  Peak Starting Surge
-                </div>
-                <div className="text-lg font-mono font-black text-amber-950 mt-0.5 tabular-nums">
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div className="text-xs font-semibold text-slate-700">Peak starting surge</div>
+                <div className="text-lg font-mono font-semibold text-slate-900 mt-0.5 tabular-nums">
                   {appliance.surgeWatts.toLocaleString()} W
                 </div>
               </div>
             </div>
 
-            {/* Trade Insight Note */}
-            <div className="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 text-xs text-slate-700 flex items-start gap-2">
-              <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-semibold text-slate-900">Surge Delta (+{surgeDelta}W): </span>
-                <span>{appliance.notes}</span>
-              </div>
-            </div>
+            <p className="text-sm text-slate-700">
+              <span className="font-semibold text-slate-900">Surge delta (+{surgeDelta}W): </span>
+              <span>{appliance.notes}</span>
+            </p>
 
-            <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs flex items-center justify-between">
-              <span className="font-medium text-blue-900">Recommended Generator Sizing:</span>
-              <span className="font-mono font-bold text-blue-950 text-sm tabular-nums">
-                {recommendedGenWatts.toLocaleString()} Watts (with 125% margin)
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm flex items-center justify-between gap-3">
+              <span className="text-slate-700">Recommended generator size:</span>
+              <span className="font-mono font-semibold text-slate-900 tabular-nums text-right">
+                {recommendedGenWatts.toLocaleString()} W (125% margin)
               </span>
             </div>
 
-            <div className="pt-1">
-              <Link
-                href="/generator-size-calculator"
-                className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 transition"
-              >
-                <span>Add to Generator Load Inventory</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+            <div>
+              <Link href="/generator-size-calculator" className={linkCls}>
+                Add to the generator load inventory
               </Link>
             </div>
           </div>
