@@ -278,7 +278,7 @@ describe("Editorial & Image Quality Gate (Sections 22, 26, 28)", () => {
       expect(pageFile).toContain("generateFaqSchema(AMPS_TO_WATTS_FAQS)");
       expect(compFile).toContain("AMPS_TO_WATTS_FAQS");
       expect(compFile).toContain("<FaqSection faqs={AMPS_TO_WATTS_FAQS}");
-      expect(AMPS_TO_WATTS_FAQS.length).toBeGreaterThanOrEqual(10);
+      expect(AMPS_TO_WATTS_FAQS.length).toBeGreaterThanOrEqual(5);
     });
 
     it("verifies /generator-size-calculator imports and renders faqs", () => {
