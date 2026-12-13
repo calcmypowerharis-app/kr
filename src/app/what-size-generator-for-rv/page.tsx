@@ -73,11 +73,13 @@ const RV_TOC_ITEMS: TocItem[] = [
   { id: "faq", label: "Frequently Asked Questions" },
 ];
 
+const [EX_BASIC, EX_MICROWAVE, EX_DUAL_AC] = RV_GENERATOR_WORKED_EXAMPLES;
+const fmtW = (w: number) => Math.round(w).toLocaleString("en-US");
+
 const FAQ_DATA = [
   {
     question: "What size generator do I need for a 30-amp RV?",
-    answer:
-      "A 30-amp RV service caps at 3,600 W (30 A x 120 V). To start one 13,500 BTU rooftop AC with a 45A converter and absorption fridge running, a 3,500 to 4,500 W inverter generator covers the startup surge. Adding a soft starter can let a smaller unit handle the compressor startup.",
+    answer: `A 30-amp RV service caps at 3,600 W (30 A x 120 V). One 13,500 BTU AC, a 45A converter, and an absorption fridge total ${fmtW(EX_BASIC.runningWatts)} W running and ${fmtW(EX_BASIC.startingWatts)} W peak, or ${fmtW(EX_BASIC.planningWatts)} W with our 25% margin. A 3,500 to 4,500 W inverter generator covers the ${fmtW(EX_BASIC.startingWatts)} W peak without a microwave; choose a 5,000 to 5,500 W unit for the full 25% headroom.`,
   },
   {
     question: "What size generator do I need for my camper without AC?",
@@ -91,8 +93,7 @@ const FAQ_DATA = [
   },
   {
     question: "What size generator do I need for a 50-amp RV with two ACs?",
-    answer:
-      "Running a 15,000 BTU and 13,500 BTU rooftop AC together with a converter and fridge totals 4,250 running watts and 6,250 peak starting watts, or 7,813 W with a 25% planning margin. That typically calls for an 8,000 to 9,500 W dual-leg generator or parallel inverter setup.",
+    answer: `Running a 15,000 BTU and 13,500 BTU rooftop AC together with a converter and fridge totals ${fmtW(EX_DUAL_AC.runningWatts)} running watts and ${fmtW(EX_DUAL_AC.startingWatts)} peak starting watts, or ${fmtW(EX_DUAL_AC.planningWatts)} W with a 25% planning margin. That calls for a 7,500 to 9,500 W dual-leg generator or parallel inverter setup.`,
   },
   {
     question: "Can I use a household cheater plug to connect my RV to a generator?",
@@ -233,11 +234,11 @@ export default function RvGeneratorSizingPage() {
               </h2>
 
               <p className="text-lg font-medium text-slate-900 leading-relaxed">
-                For a 30-amp RV with one 13,500 BTU rooftop AC, most owners need a <strong>3,500 to 4,500 W inverter generator</strong>. Without AC, a <strong>2,000 to 2,200 W</strong> unit handles lights, fridge, and battery charging.
+                For a 30-amp RV with one 13,500 BTU AC, converter, and fridge ({fmtW(EX_BASIC.startingWatts)} W peak, {fmtW(EX_BASIC.planningWatts)} W with 25% margin), a <strong>3,500 to 4,500 W inverter</strong> covers startup if no microwave runs, while <strong>5,000 to 5,500 W</strong> keeps the full 25% headroom. Without AC, <strong>2,000 to 2,200 W</strong> handles lights, fridge, and charging.
               </p>
 
               <p>
-                A 50-amp rig running two rooftop air conditioners at once typically needs an <strong>8,000 to 9,500 W</strong> generator. To model your exact rig, open the{" "}
+                A 50-amp rig running two rooftop air conditioners together ({fmtW(EX_DUAL_AC.planningWatts)} W planning) typically needs a <strong>7,500 to 9,500 W</strong> generator. To model your exact rig, open the{" "}
                 <Link
                   href="/generator-size-calculator"
                   className="text-blue-600 font-semibold hover:underline"
@@ -297,7 +298,7 @@ export default function RvGeneratorSizingPage() {
               </div>
 
               <p>
-                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
+                Electric water heaters (1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching a 1,500 W electric water heater and 350 W absorption refrigerator to propane frees up 1,850 W of shore capacity.
               </p>
 
               <p>
@@ -305,7 +306,7 @@ export default function RvGeneratorSizingPage() {
               </p>
 
               <p>
-                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
+                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC while the microwave runs prevents nuisance breaker trips on both the generator and the RV main panel.
               </p>
             </section>
 
@@ -401,36 +402,36 @@ export default function RvGeneratorSizingPage() {
                   <tbody className="divide-y divide-slate-200 bg-white">
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">{exBasic.label}</td>
-                      <td className="p-3 font-mono">{exBasic.runningWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono">{exBasic.startingWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">{exBasic.planningWatts.toLocaleString("en-US")} W</td>
+                      <td className="p-3 font-mono">{fmtW(exBasic.runningWatts)} W</td>
+                      <td className="p-3 font-mono">{fmtW(exBasic.startingWatts)} W</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">{fmtW(exBasic.planningWatts)} W</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">{exMicrowave.label}</td>
-                      <td className="p-3 font-mono">{exMicrowave.runningWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono">{exMicrowave.startingWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">{exMicrowave.planningWatts.toLocaleString("en-US")} W</td>
+                      <td className="p-3 font-mono">{fmtW(exMicrowave.runningWatts)} W</td>
+                      <td className="p-3 font-mono">{fmtW(exMicrowave.startingWatts)} W</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">{fmtW(exMicrowave.planningWatts)} W</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">{exDualAc.label}</td>
-                      <td className="p-3 font-mono">{exDualAc.runningWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono">{exDualAc.startingWatts.toLocaleString("en-US")} W</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">{exDualAc.planningWatts.toLocaleString("en-US")} W</td>
+                      <td className="p-3 font-mono">{fmtW(exDualAc.runningWatts)} W</td>
+                      <td className="p-3 font-mono">{fmtW(exDualAc.startingWatts)} W</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">{fmtW(exDualAc.planningWatts)} W</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               <p>
-                Notice how the second example reaches 3,650 W running (with a 1,700 W AC startup delta, 5,350 W peak, and 6,688 W planning capacity), which exceeds a 30-amp 3,600 W shore cord. Turning off the AC or switching the fridge to propane keeps a 30-amp rig inside its limit.
+                Notice how the second example reaches {fmtW(exMicrowave.runningWatts)} W running ({fmtW(exMicrowave.startingWatts)} W peak, and {fmtW(exMicrowave.planningWatts)} W planning), which exceeds a 30-amp 3,600 W shore cord. Turning off the AC or switching the fridge to propane keeps a 30-amp rig inside its limit.
               </p>
 
               <p>
-                In the first scenario, one 13,500 BTU AC, a 45A converter, and an electric absorption fridge total {exBasic.runningWatts.toLocaleString("en-US")} W running and {exBasic.startingWatts.toLocaleString("en-US")} W peak starting, giving a {exBasic.planningWatts.toLocaleString("en-US")} W planning target. Switching the absorption fridge to propane drops running demand by 350 W immediately.
+                In the first scenario, one 13,500 BTU AC, a 45A converter, and an electric absorption fridge total {fmtW(exBasic.runningWatts)} W running and {fmtW(exBasic.startingWatts)} W peak starting, giving a {fmtW(exBasic.planningWatts)} W planning target. Switching the absorption fridge to propane drops running demand by 350 W immediately.
               </p>
 
               <p>
-                For a 50-amp motorhome running both a 15,000 BTU and a 13,500 BTU rooftop AC simultaneously with the converter and fridge, running load climbs to {exDualAc.runningWatts.toLocaleString("en-US")} W and peak starting demand reaches {exDualAc.startingWatts.toLocaleString("en-US")} W, which puts the 25% planning capacity at {exDualAc.planningWatts.toLocaleString("en-US")} W.
+                For a 50-amp motorhome running both a 15,000 BTU and a 13,500 BTU rooftop AC simultaneously with the converter and fridge, running load climbs to {fmtW(exDualAc.runningWatts)} W and peak starting demand reaches {fmtW(exDualAc.startingWatts)} W, which puts the 25% planning capacity at {fmtW(exDualAc.planningWatts)} W.
               </p>
             </section>
 
