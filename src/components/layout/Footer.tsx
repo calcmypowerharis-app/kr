@@ -106,6 +106,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/embed" className={lnk}>
+                  Embed Calculator
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className={lnk}>
                   Privacy Policy
                 </Link>
