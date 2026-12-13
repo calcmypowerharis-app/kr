@@ -195,7 +195,7 @@ describe("Sitewide Editorial & Calculator Date Consistency Quality Gate", () => 
       const entryBySlug = getCalculatorBySlug("watts-to-amps-calculator");
       expect(entryBySlug).toBeDefined();
       expect(entryBySlug?.path).toBe("/watts-to-amps-calculator");
-      expect(entryBySlug?.lastModified).toBe("2026-10-22");
+      expect(entryBySlug?.lastModified).toBe("2026-12-13");
 
       const entryByPath = getCalculatorBySlug("/watts-to-amps-calculator");
       expect(entryByPath).toBeDefined();
@@ -256,7 +256,7 @@ describe("Sitewide Editorial & Calculator Date Consistency Quality Gate", () => 
       // 1. Valid slug resolves to formatted date
       const validEntry = getCalculatorBySlug("generator-size-calculator");
       expect(validEntry).toBeDefined();
-      expect(formatEditorialDate(validEntry!.lastModified)).toBe("October 22, 2026");
+      expect(formatEditorialDate(validEntry!.lastModified)).toBe("December 13, 2026");
 
       // 2. Unknown slug returns undefined without throwing
       const unknownEntry = getCalculatorBySlug("unknown-tool");

@@ -142,7 +142,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["rv-power", "home-energy"],
     primaryKeyword: "generator size calculator",
     formula: "W_planning = (W_running + ΔW_max) × 1.25",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/ups-battery-backup-calculator',
       '/watts-to-amps-calculator'
@@ -164,7 +164,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["electricity", "solar"],
     primaryKeyword: "uninterruptible power supply hours",
     formula: "T = (V × Ah × DoD × η) ÷ P",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/battery-capacity-calculator',
       '/watts-to-amps-calculator',
@@ -218,7 +218,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["generators", "ups-battery", "solar"],
     primaryKeyword: "watts to amps calculator",
     formula: "I = P ÷ (V × PF) | 3Φ: I = P ÷ (√3 × V × PF)",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/amps-to-watts-calculator',
       '/three-phase-power-calculator',
@@ -249,7 +249,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["generators", "ups-battery", "solar"],
     primaryKeyword: "amps to watts",
     formula: "P = I × V × PF | 3Φ: P = √3 × V × I × PF",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/watts-to-amps-calculator',
       '/three-phase-power-calculator',
@@ -336,7 +336,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["ups-battery", "rv-power"],
     primaryKeyword: "solar charge controller calculator",
     formula: "I_nom = P_arr ÷ V_bat | I_plan = I_nom × 1.20 | Voc_cold = Voc_STC × [1 + α × (T_min - 25°C)]",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/inverter-size-calculator',
       '/solar-battery-calculator',
@@ -447,7 +447,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
     secondaryClusters: ["home-energy", "solar", "ups-battery"],
     primaryKeyword: "electricity usage calculator",
     formula: "Daily Wh = W × Hours × Qty | Daily kWh = Wh ÷ 1,000 | Monthly kWh = (Daily kWh) × Days",
-    lastModified: '2026-10-22',
+    lastModified: '2026-12-13',
     relatedCalculatorPaths: [
       '/electricity-cost-calculator',
       '/watts-to-amps-calculator',
@@ -550,7 +550,7 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     primaryKeyword: "what size generator do i need for my house",
     readingTime: "11 min read",
     datePublished: "2026-09-27",
-    lastModified: "2026-09-28",
+    lastModified: "2026-12-13",
     heroImage: "/images/articles/standby-generator-home-installation.webp",
     relatedCalculatorPaths: [
       '/generator-size-calculator',
@@ -871,7 +871,7 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "About Us: Mission & Engineering Standards",
     metaDescription:
       "Learn about CalcMyPower's mission, engineering calculation methodology, transparent formula baselines, and authoritative US standards (NEC, IEEE, NREL, DOE).",
-    lastModified: "2026-10-14",
+    lastModified: "2026-12-13",
   },
   {
     path: "/contact",
@@ -879,7 +879,7 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "Contact Us: Support & Editorial Inquiries",
     metaDescription:
       "Contact the CalcMyPower engineering and publishing team for technical feedback, formula suggestions, errata corrections, or editorial inquiries.",
-    lastModified: "2026-10-14",
+    lastModified: "2026-12-13",
   },
 ];
 
