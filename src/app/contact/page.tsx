@@ -42,7 +42,7 @@ export default function ContactPage() {
             Contact CalcMyPower
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-            Get in touch with our engineering team for technical formula feedback, calculation suggestions, editorial errata, or partnership inquiries.
+            Get in touch with CalcMyPower for formula feedback, calculation suggestions, corrections, or partnership inquiries.
           </p>
         </header>
 
@@ -53,14 +53,17 @@ export default function ContactPage() {
             <h2>Direct Email Channel</h2>
           </div>
           <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-            For all editorial, calculation, and technical support inquiries, please contact our publishing desk directly at:
+            For all editorial, calculation, and technical support inquiries, please email:
           </p>
-          <div className="inline-block p-4 rounded-xl bg-white border border-blue-200 text-base sm:text-lg font-mono font-bold text-blue-700 shadow-2xs">
+          <a
+            href="mailto:contact@calcmypower.com"
+            className="inline-block p-4 rounded-xl bg-white border border-blue-200 text-base sm:text-lg font-mono font-bold text-blue-700 shadow-2xs hover:bg-blue-50 transition"
+          >
             contact@calcmypower.com
-          </div>
+          </a>
           <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
             <Clock className="w-4 h-4 text-slate-400" />
-            <span>Average response window: 24 to 48 business hours.</span>
+            <span>We aim to reply within a few business days.</span>
           </div>
         </div>
 
@@ -83,7 +86,7 @@ export default function ContactPage() {
                 <span>Technical Errata</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Found a typo, outdated NEC code edition, or numerical discrepancy in a formula? We investigate all verified corrections within 24 hours.
+                Found a typo, outdated NEC code edition, or numerical discrepancy in a formula? We review reported corrections and update the page when confirmed.
               </p>
             </div>
 
@@ -93,7 +96,7 @@ export default function ContactPage() {
                 <span>Tool Suggestions</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Need a specific electrical conversion, battery chemistry preset, or generator sizing scenario? Tell us what tools would save you time on jobsites.
+                Need a specific electrical conversion, battery chemistry preset, or generator sizing scenario? Tell us which tools would save you time.
               </p>
             </div>
 
@@ -103,7 +106,7 @@ export default function ContactPage() {
                 <span>Editorial &amp; Rights</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                For educational citations, syndication, privacy requests, or media inquiries, our publishing editorial desk responds promptly.
+                For educational citations, syndication, privacy requests, or media inquiries, email us with the details.
               </p>
             </div>
           </div>
@@ -115,7 +118,7 @@ export default function ContactPage() {
             Electrical Consultation Note:
           </p>
           <p className="leading-relaxed">
-            While our engineers are happy to explain mathematical formulas and code references, we cannot provide certified electrical engineering reviews, stamped drawings, or legal site-specific installation advice for individual properties. Please consult a local licensed electrical contractor for physical wiring work.
+            We can explain our formulas and code references, but we cannot provide certified electrical engineering reviews, stamped drawings, or legal site-specific installation advice for individual properties. Please consult a local licensed electrical contractor for physical wiring work.
           </p>
         </div>
       </div>

@@ -48,7 +48,7 @@ export default function AboutPage() {
             About CalcMyPower
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-            High-utility, technically rigorous US electrical, solar, battery backup, and generator sizing calculators built for homeowners, off-grid builders, and field technicians.
+            US electrical, solar, battery backup, and generator sizing calculators for homeowners, off-grid builders, and installers.
           </p>
         </header>
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
             <h2>Our Publishing Mission</h2>
           </div>
           <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-            Electrical sizing tools on the modern web are too often buried under generic AI filler or obscured behind black-box marketing forms. CalcMyPower was established to provide transparent, mathematically verified engineering calculators that publish their formulas, assumptions, and physical constraints openly.
+            Electrical sizing tools on the modern web are too often buried under generic AI filler or obscured behind black-box marketing forms. CalcMyPower publishes calculators that show their formulas, assumptions, and limits openly. The formulas are published and covered by automated tests.
           </p>
           <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
             Our interactive tools execute client-side in your web browser. You receive immediate answers, interactive sliders, worked examples, and actionable electrical guidelines without paywalls or equipment harvesting.
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <span>Engineering Methodologies and Standards</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Every calculator formula and editorial guideline is grounded in authoritative US technical bodies:
+              Our calculators and guides draw on these US technical sources:
             </p>
           </div>
 
@@ -85,17 +85,17 @@ export default function AboutPage() {
                 <span>National Electrical Code (NEC / NFPA 70)</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                All circuit breaker sizing models incorporate the mandatory 125% continuous-load safety factor (Articles 210.19, 215.2, and 690.8). Sizing guides reference conductor ampacity tables and 3% voltage drop recommendations.
+                Breaker and conductor sizing applies the 125% continuous-load rule found in 210.19(A)(1), 215.2(A)(1), 210.20(A), and 690.8. Guides also reference conductor ampacity tables and the 3% voltage drop recommendation.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
               <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-600" />
-                <span>IEEE Battery Standards (485 &amp; 1013)</span>
+                <span>IEEE Battery Sizing References</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Battery storage calculations follow IEEE Std 485 and Std 1013 sizing principles, incorporating chemistry-specific Depth of Discharge (DoD) limits and Peukert discharge rate warnings for lead-acid and lithium cells.
+                Battery guides reference IEEE Std 485 and Std 1013 as background on sizing. The calculators themselves use chemistry-specific depth of discharge limits and Peukert discharge rate warnings for lead-acid and lithium cells.
               </p>
             </div>
 
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 <span>NREL PVWatts &amp; Solar Models</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Solar array sizing formulas utilize solar irradiance data and derate methodologies modeled on National Renewable Energy Laboratory (NREL) PVWatts benchmarks and Sandia National Laboratories research.
+                Solar sizing uses peak sun hour data and system loss assumptions that reference the National Renewable Energy Laboratory (NREL) PVWatts model.
               </p>
             </div>
 
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 <span>U.S. DOE &amp; EIA Energy Benchmarks</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Appliance energy estimates and utility cost calculators draw on baseline electrical consumption studies from the U.S. Department of Energy and average state electric tariffs from the Energy Information Administration.
+                Appliance energy estimates and cost calculators reference U.S. Department of Energy guidance and average state electricity prices from the Energy Information Administration.
               </p>
             </div>
           </div>
@@ -125,21 +125,38 @@ export default function AboutPage() {
         <section className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Shield className="w-5 h-5 text-slate-700" />
-            <span>Our Core Publishing Principles</span>
+            <span>Core Publishing Principles</span>
           </h2>
 
           <div className="space-y-3 text-slate-700 text-sm leading-relaxed">
             <p>
-              <strong>1. Calculator-First Utility:</strong> Interactive tools are our primary product. Sizing guides and technical articles exist to explain mathematical methodologies and practical safety rules, not to inflate word counts.
+              <strong>1. Calculator-First Utility:</strong> Interactive tools are the main product. Guides exist to explain the methods and safety rules behind them.
             </p>
             <p>
-              <strong>2. Transparent Baseline Assumptions:</strong> We never hide derating factors. When we assume 85% inverter conversion efficiency, a 0.80 power factor, or a 90% LiFePO4 depth of discharge, the assumption is explicitly labeled and configurable.
+              <strong>2. Transparent Baseline Assumptions:</strong> Derating factors are shown, not hidden. Assumptions such as inverter efficiency, power factor, or depth of discharge are labeled on the page.
             </p>
             <p>
-              <strong>3. Independent Engineering Integrity:</strong> We do not accept sponsored calculator modifications or alter sizing outputs to favor particular manufacturers or hardware brands.
+              <strong>3. Independent Outputs:</strong> We do not accept sponsored changes to calculators or alter sizing results to favor a manufacturer or brand.
             </p>
             <p>
-              <strong>4. Safety and Preliminary Planning Disclaimers:</strong> Sizing calculations are theoretical planning tools. Because physical wiring involves fire and life-safety hazards, we always urge users to verify designs with a licensed electrician or professional engineer.
+              <strong>4. Safety and Preliminary Planning Disclaimers:</strong> Results are estimates for planning. Wiring involves fire and life-safety hazards, so have a licensed electrician or professional engineer verify any design.
+            </p>
+          </div>
+        </section>
+
+        {/* Editorial and corrections policy */}
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-900">Editorial and Corrections Policy</h2>
+          <div className="space-y-3 text-slate-700 text-sm leading-relaxed">
+            <p>
+              Each calculator formula is covered by unit tests that check results against reference cases, and each page cites the sources behind its assumptions.
+            </p>
+            <p>
+              To report an error, email{" "}
+              <a href="mailto:contact@calcmypower.com" className="font-semibold text-blue-700 hover:underline">
+                contact@calcmypower.com
+              </a>{" "}
+              with the page and the figure in question. Pages show a last updated date when their content changes.
             </p>
           </div>
         </section>
@@ -147,16 +164,16 @@ export default function AboutPage() {
         {/* Contact CTA */}
         <div className="p-6 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="font-bold text-slate-900 text-base">Have Feedback or a Calculation Correction?</h3>
+            <h3 className="font-bold text-slate-900 text-base">Have Feedback or a Correction?</h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              We welcome peer review from master electricians, electrical engineers, and solar installers.
+              Corrections from electricians, engineers, and installers are welcome.
             </p>
           </div>
           <Link
             href="/contact"
             className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition self-start sm:self-auto shrink-0"
           >
-            <span>Contact Engineering Team</span>
+            <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

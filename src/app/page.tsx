@@ -920,7 +920,7 @@ export default function Home() {
                     </span>
                     <span className="text-slate-400">•</span>
                     <span className="font-mono text-[11px] text-slate-500">
-                      IEEE Std 485 Sizing
+                      Battery bank sizing
                     </span>
                   </div>
                   <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition leading-snug">

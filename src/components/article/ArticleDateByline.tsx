@@ -63,7 +63,7 @@ export function ArticleDateByline({
       {codeStandard && (
         <>
           <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
-            <span>Reviewed against</span>
+            <span>References</span>
             <Link
               href="/about#methodology"
               className="font-mono text-slate-800 hover:text-blue-600 transition underline decoration-slate-300 hover:decoration-blue-500 underline-offset-2"
