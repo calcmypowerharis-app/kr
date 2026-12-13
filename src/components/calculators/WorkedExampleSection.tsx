@@ -1,5 +1,4 @@
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
 
 export interface WorkedStep {
   stepNumber: number;
@@ -22,17 +21,12 @@ export const WorkedExampleSection: React.FC<WorkedExampleSectionProps> = ({
   conclusion,
 }) => {
   return (
-    <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-      <div className="flex items-center gap-2.5 mb-4">
-        <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-          <CheckCircle2 className="w-5 h-5" />
-        </div>
-        <h2 className="text-xl md:text-2xl font-bold text-slate-900">{title}</h2>
-      </div>
+    <section className="bg-white rounded-lg border border-slate-200 p-5 md:p-6">
+      <h2 className="text-xl font-semibold text-slate-900 mb-4">{title}</h2>
 
       {/* Scenario Overview */}
-      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-sm text-slate-700 leading-relaxed">
-        <span className="font-bold text-slate-900">Example Scenario: </span>
+      <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 mb-5 text-base text-slate-700 leading-relaxed">
+        <span className="font-semibold text-slate-900">Example Scenario: </span>
         {scenario}
       </div>
 
@@ -41,25 +35,25 @@ export const WorkedExampleSection: React.FC<WorkedExampleSectionProps> = ({
         {steps.map((s) => (
           <div
             key={s.stepNumber}
-            className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 bg-white"
+            className="flex items-start gap-3.5 p-4 rounded-lg border border-slate-200 bg-white"
           >
-            <div className="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-7 h-7 rounded-full bg-slate-900 text-white font-semibold text-sm flex items-center justify-center shrink-0 mt-0.5">
               {s.stepNumber}
             </div>
             <div className="space-y-1.5 flex-1">
-              <div className="font-semibold text-slate-900 text-sm">{s.title}</div>
-              <div className="font-mono text-xs md:text-sm bg-slate-900 text-emerald-400 py-1.5 px-3 rounded-lg inline-block font-medium">
+              <div className="font-semibold text-slate-900 text-base">{s.title}</div>
+              <div className="font-mono text-sm bg-slate-50 text-slate-900 border border-slate-200 py-1.5 px-3 rounded inline-block font-medium">
                 {s.calculation}
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">{s.explanation}</p>
+              <p className="text-sm text-slate-700 leading-relaxed">{s.explanation}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Conclusion box */}
-      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs md:text-sm text-emerald-950 font-medium leading-relaxed">
-        <span className="font-bold">Result: </span>
+      <div className="p-4 bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 rounded-lg text-base text-slate-900 leading-relaxed">
+        <span className="font-semibold">Result: </span>
         {conclusion}
       </div>
     </section>

@@ -48,16 +48,16 @@ export const InputField: React.FC<InputFieldProps> = ({
           htmlFor={id}
           className="block text-sm font-semibold text-slate-800"
         >
-          {label} {required && <span className="text-red-500">*</span>}
+          {label} {required && <span className="text-red-700">*</span>}
         </label>
         {unit && (
-          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
             {unit}
           </span>
         )}
       </div>
 
-      <div className="relative rounded-lg shadow-sm">
+      <div className="relative">
         <input
           type="number"
           id={id}
@@ -70,22 +70,22 @@ export const InputField: React.FC<InputFieldProps> = ({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : helpText ? `${id}-help` : undefined}
-          className={`block w-full rounded-lg border py-2.5 px-3.5 text-slate-900 text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-1 transition duration-150 ${
+          className={`block w-full rounded-lg border py-2.5 px-3.5 text-slate-900 text-base font-medium placeholder:text-slate-500 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition duration-150 ${
             error
-              ? "border-red-300 focus:border-red-500 focus:ring-red-200 bg-red-50/20"
-              : "border-slate-300 focus:border-blue-600 focus:ring-blue-100 bg-white"
+              ? "border-red-600 focus-visible:ring-red-600 bg-red-50"
+              : "border-slate-400 focus:border-blue-600 bg-white"
           }`}
         />
       </div>
 
       {helpText && !error && (
-        <p id={`${id}-help`} className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+        <p id={`${id}-help`} className="mt-1.5 text-xs text-slate-600 leading-relaxed">
           {helpText}
         </p>
       )}
 
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-600 font-medium">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-700 font-medium">
           {error}
         </p>
       )}

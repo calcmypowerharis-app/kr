@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Zap, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { formatEditorialDate, getCalculatorBySlug } from "@/lib/seo/registry";
 import { RecommendedHardwareBox } from "@/components/monetization/RecommendedHardwareBox";
 import { FieldNotesCallout } from "@/components/calculators/FieldNotesCallout";
@@ -42,9 +42,9 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
       <header className="space-y-3">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500"
+          className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600"
         >
-          <Link href="/" className="hover:text-blue-600 transition">
+          <Link href="/" className="hover:text-blue-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition">
             Home
           </Link>
           <span aria-hidden="true">/</span>
@@ -55,7 +55,7 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
           <span className="text-slate-800 font-semibold truncate">{title}</span>
         </nav>
 
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
           {title}
         </h1>
 
@@ -64,24 +64,21 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
         </p>
 
         {displayDate && (
-          <p className="text-xs text-slate-500 pt-0.5">Updated {displayDate}</p>
+          <p className="text-xs text-slate-600 pt-0.5">Updated {displayDate}</p>
         )}
       </header>
 
       {/* Main Interactive Calculation Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Inputs & Controls (7 cols on lg) */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+        <div className="lg:col-span-7 bg-white rounded-lg border border-slate-200 p-5 md:p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Zap className="w-5 h-5 text-blue-600" />
-              <span>Input Parameters</span>
-            </div>
+            <h2 className="text-lg font-semibold text-slate-900">Input Parameters</h2>
             {onReset && (
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 min-h-6 py-1 text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
+                className="inline-flex items-center gap-1.5 min-h-6 py-1 px-1 text-sm font-medium text-slate-700 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded transition"
                 title="Reset to default values"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -96,10 +93,10 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
           <div className="lg:hidden pt-3 border-t border-slate-100">
             <a
               href="#calculator-result"
-              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-xs transition"
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold min-h-[44px] py-2.5 px-4 rounded-lg text-sm flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 transition"
             >
               <span>View Calculated Result &amp; Matched Gear</span>
-              <span className="text-amber-400 font-bold">&darr;</span>
+              <span aria-hidden="true">&darr;</span>
             </a>
           </div>
         </div>

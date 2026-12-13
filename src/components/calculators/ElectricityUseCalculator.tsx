@@ -231,9 +231,8 @@ export const ElectricityUseCalculator: React.FC = () => {
   const inputSection = (
     <div className="space-y-6">
       {/* Contextual Continuation & Sibling Tool Navigation */}
-      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/90 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
-          <Zap className="w-4 h-4 text-amber-500 shrink-0" />
           <span>Looking for utility bill rates or manual formulas?</span>
         </div>
         <div className="flex items-center gap-2 shrink-0 font-medium">
@@ -255,9 +254,9 @@ export const ElectricityUseCalculator: React.FC = () => {
 
       {/* 1. Starter Scenarios / Presets */}
       <div className="space-y-2">
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+        <label className="text-xs font-semibold text-slate-500 flex items-center justify-between">
           <span>Starter Scenarios</span>
-          <span className="text-[11px] text-slate-400 font-normal">Select to load sample devices</span>
+          <span className="text-xs text-slate-400 font-normal">Select to load sample devices</span>
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {CALCULATOR_PRESETS.map((preset) => {
@@ -267,14 +266,14 @@ export const ElectricityUseCalculator: React.FC = () => {
                 key={preset.id}
                 type="button"
                 onClick={() => handleApplyPreset(preset.id)}
-                className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-150 text-left border ${
+                className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-150 text-left border ${
                   isActive
                     ? "bg-blue-600 border-blue-600 text-white shadow-xs ring-2 ring-blue-600/20 scale-[1.01]"
                     : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-blue-400 hover:shadow-xs"
                 }`}
               >
                 <div className="font-bold truncate">{preset.name}</div>
-                <div className={`text-[10px] truncate mt-0.5 ${isActive ? "text-blue-100" : "text-slate-500"}`}>
+                <div className={`text-xs truncate mt-0.5 ${isActive ? "text-blue-100" : "text-slate-500"}`}>
                   {preset.appliances.length} {preset.appliances.length === 1 ? "item" : "items"}
                 </div>
               </button>
@@ -284,10 +283,9 @@ export const ElectricityUseCalculator: React.FC = () => {
       </div>
 
       {/* 2. Global Calculation Settings (Days & Optional Rate) */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+      <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-4">
         <div className="flex items-center justify-between text-xs font-bold text-slate-800 border-b border-slate-200 pb-2">
           <span className="flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-blue-600" />
             <span>Period and Rate</span>
           </span>
           <span className="text-slate-400 font-normal">Applicable to all rows</span>
@@ -330,7 +328,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                   aria-label="Enable utility electricity cost calculations"
                   className="rounded text-blue-600 focus:ring-blue-500 w-3.5 h-3.5"
                 />
-                <span className="text-[11px] text-slate-500">Enable Cost</span>
+                <span className="text-xs text-slate-500">Enable Cost</span>
               </label>
             </div>
             <div className="relative">
@@ -355,7 +353,7 @@ export const ElectricityUseCalculator: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[11px] text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-500 leading-relaxed">
           The $0.16/kWh starting rate is an example. Replace it with the rate on your bill.
         </p>
       </div>
@@ -364,7 +362,6 @@ export const ElectricityUseCalculator: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-blue-600" />
             <span>Appliance Inventory ({appliances.length})</span>
           </div>
 
@@ -389,8 +386,7 @@ export const ElectricityUseCalculator: React.FC = () => {
         </div>
 
         {appliances.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 space-y-3">
-            <Zap className="w-8 h-8 text-slate-400 mx-auto" />
+          <div className="p-8 text-center rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 space-y-3">
             <div className="text-sm font-semibold text-slate-700">No appliances in inventory</div>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
               Add custom devices or choose a starter scenario above to calculate your total electrical energy consumption.
@@ -421,7 +417,7 @@ export const ElectricityUseCalculator: React.FC = () => {
               return (
                 <div
                   key={app.id}
-                  className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3 transition hover:border-slate-300"
+                  className="p-4 rounded-lg bg-white border border-slate-200 shadow-xs space-y-3 transition hover:border-slate-300"
                 >
                   {/* Top Bar: Name & Remove */}
                   <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
@@ -443,7 +439,7 @@ export const ElectricityUseCalculator: React.FC = () => {
 
                     <div className="flex items-center gap-2 shrink-0">
                       {breakdownItem && (
-                        <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-semibold">
+                        <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-semibold">
                           {breakdownItem.dailyKwh} kWh/d • {breakdownItem.monthlyKwh} kWh/mo
                         </span>
                       )}
@@ -477,7 +473,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           onChange={(e) => handleUpdateAppliance(app.id, "watts", e.target.value)}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono font-semibold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                         />
-                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-[11px] pointer-events-none">
+                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-xs pointer-events-none">
                           W
                         </span>
                       </div>
@@ -500,7 +496,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           onChange={(e) => handleUpdateAppliance(app.id, "hoursPerDay", e.target.value)}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono font-semibold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                         />
-                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-[11px] pointer-events-none">
+                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-xs pointer-events-none">
                           h/d
                         </span>
                       </div>
@@ -521,7 +517,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           onChange={(e) => handleUpdateAppliance(app.id, "daysPerMonth", e.target.value)}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono font-semibold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                         />
-                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-[11px] pointer-events-none">
+                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-xs pointer-events-none">
                           days
                         </span>
                       </div>
@@ -542,7 +538,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           onChange={(e) => handleUpdateAppliance(app.id, "quantity", e.target.value)}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono font-semibold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                         />
-                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-[11px] pointer-events-none">
+                        <span className="absolute right-2.5 top-1.5 text-slate-400 text-xs pointer-events-none">
                           qty
                         </span>
                       </div>
@@ -554,7 +550,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => toggleDutyCycle(app.id)}
-                      className="min-h-6 py-1 text-[11px] text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
+                      className="min-h-6 py-1 text-xs text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
                     >
                       <span>{showDuty ? "Hide Duty Cycle Option" : "+ Add Compressor / Cycling Duty Cycle"}</span>
                     </button>
@@ -579,7 +575,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                           onChange={(e) => handleUpdateAppliance(app.id, "dutyCycle", e.target.value)}
                           className="w-full accent-blue-600 cursor-pointer"
                         />
-                        <p className="text-[10px] text-slate-500 leading-tight">
+                        <p className="text-xs text-slate-500 leading-tight">
                           For cycling appliances like refrigerators and air conditioners. Effective average power:{" "}
                           <strong>{Math.round((app.watts * (app.dutyCycle ?? 1.0)) * 10) / 10}W</strong>.
                         </p>
@@ -597,7 +593,7 @@ export const ElectricityUseCalculator: React.FC = () => {
           <button
             type="button"
             onClick={handleAddCustomAppliance}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Custom Appliance</span>
@@ -623,55 +619,54 @@ export const ElectricityUseCalculator: React.FC = () => {
   const resultSection = (
     <div className="space-y-6">
       {/* Primary Result Headline Card */}
-      <div className="p-6 md:p-7 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl space-y-6">
-        <div className="flex items-center justify-between border-b border-blue-800/60 pb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
+      <div className="p-6 md:p-7 rounded-lg bg-white text-slate-900 border border-slate-200 border-l-4 border-l-blue-600  space-y-6">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
             <span>Electricity Consumption Result</span>
           </span>
-          <span className="text-xs text-slate-400 font-mono">
+          <span className="text-xs text-slate-600 font-mono">
             {calculation.planningDays}-Day Period
           </span>
         </div>
 
         {/* Main Monthly Metric */}
         <div className="space-y-1">
-          <div className="text-xs text-blue-200 font-medium">Estimated Monthly Electricity Use</div>
+          <div className="text-xs text-slate-700 font-medium">Estimated Monthly Electricity Use</div>
           <div className="flex items-baseline gap-2">
-            <span className="text-4xl sm:text-5xl font-black text-white tracking-tight font-mono">
+            <span className="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight font-mono">
               {calculation.totalMonthlyKwh.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}
             </span>
-            <span className="text-xl sm:text-2xl font-bold text-amber-400 font-sans">kWh / mo</span>
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 font-sans">kWh / mo</span>
           </div>
         </div>
 
         {/* Secondary Metrics Grid */}
-        <div className="grid grid-cols-2 gap-3 pt-1 border-t border-blue-900/80">
+        <div className="grid grid-cols-2 gap-3 pt-1 border-t border-slate-200">
           {/* Daily kWh */}
-          <div className="p-3 rounded-xl bg-blue-900/40 border border-blue-700/40 space-y-0.5">
-            <div className="text-[11px] text-blue-300">Daily Average</div>
-            <div className="text-xl font-bold text-white font-mono">
-              {calculation.totalDailyKwh} <span className="text-xs font-normal text-blue-300 font-sans">kWh/d</span>
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+            <div className="text-xs text-slate-700">Daily Average</div>
+            <div className="text-xl font-bold text-slate-900 font-mono">
+              {calculation.totalDailyKwh} <span className="text-xs font-normal text-slate-700 font-sans">kWh/d</span>
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-xs text-slate-600 font-mono">
               ({calculation.totalDailyWh.toLocaleString()} Wh/d)
             </div>
           </div>
 
           {/* Optional Cost */}
-          <div className="p-3 rounded-xl bg-blue-900/40 border border-blue-700/40 space-y-0.5">
-            <div className="text-[11px] text-blue-300">Estimated Cost</div>
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+            <div className="text-xs text-slate-700">Estimated Cost</div>
             {calculation.totalEstimatedMonthlyCost !== undefined ? (
               <>
-                <div className="text-xl font-bold text-emerald-400 font-mono">
+                <div className="text-xl font-bold text-slate-900 font-mono">
                   ${calculation.totalEstimatedMonthlyCost.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-slate-400 font-sans">
+                <div className="text-xs text-slate-600 font-sans">
                   per month @ ${Number(electricityRate).toFixed(3)}/kWh
                 </div>
               </>
             ) : (
-              <div className="text-xs text-slate-400 italic pt-1">
+              <div className="text-xs text-slate-600 italic pt-1">
                 Enter rate above for cost
               </div>
             )}
@@ -680,14 +675,13 @@ export const ElectricityUseCalculator: React.FC = () => {
 
         {/* Highest Consumer Callout */}
         {calculation.highestConsumer && calculation.totalMonthlyKwh > 0 && (
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-1">
-            <div className="text-[11px] text-amber-300 font-semibold flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" />
+          <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs space-y-1">
+            <div className="text-xs text-slate-900 font-semibold flex items-center gap-1">
               <span>Highest Consumer</span>
             </div>
-            <div className="text-slate-200">
+            <div className="text-slate-700">
               <strong>{calculation.highestConsumer.name}</strong> accounts for{" "}
-              <span className="font-mono font-bold text-amber-300">
+              <span className="font-mono font-bold text-slate-900">
                 {calculation.highestConsumer.percentOfTotal}%
               </span>{" "}
               of total monthly energy ({calculation.highestConsumer.monthlyKwh} kWh).
@@ -700,11 +694,11 @@ export const ElectricityUseCalculator: React.FC = () => {
           type="button"
           onClick={handleCopySummary}
           disabled={calculation.totalMonthlyKwh === 0}
-          className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
+          className="w-full py-2.5 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-50 disabled:hover:bg-blue-700 text-white text-sm font-semibold min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 transition flex items-center justify-center gap-1.5"
         >
           {copied ? (
             <>
-              <Check className="w-4 h-4 text-emerald-300" />
+              <Check className="w-4 h-4" />
               <span>Summary Copied to Clipboard</span>
             </>
           ) : (
@@ -725,9 +719,9 @@ export const ElectricityUseCalculator: React.FC = () => {
 
       {/* Energy Consumption Breakdown Card */}
       {calculation.breakdown.length > 0 && calculation.totalMonthlyKwh > 0 && (
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+        <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <span className="text-xs font-bold text-slate-700">
               Energy Distribution
             </span>
             <span className="text-xs text-slate-500 font-mono">
@@ -736,7 +730,7 @@ export const ElectricityUseCalculator: React.FC = () => {
           </div>
 
           {/* Visual Proportion Bar */}
-          <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex shadow-inner">
+          <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex ">
             {calculation.breakdown.map((item, i) => {
               const colors = [
                 "bg-blue-600",
@@ -784,12 +778,12 @@ export const ElectricityUseCalculator: React.FC = () => {
                       {item.name}
                     </span>
                     {item.quantity > 1 && (
-                      <span className="text-[10px] text-slate-400">(&times;{item.quantity})</span>
+                      <span className="text-xs text-slate-400">(&times;{item.quantity})</span>
                     )}
                   </div>
                   <div className="text-right shrink-0 font-mono">
                     <span className="font-bold text-slate-900">{item.monthlyKwh} kWh</span>
-                    <span className="text-[10px] text-slate-400 ml-1.5">({item.percentOfTotal}%)</span>
+                    <span className="text-xs text-slate-400 ml-1.5">({item.percentOfTotal}%)</span>
                   </div>
                 </div>
               );
@@ -813,8 +807,8 @@ export const ElectricityUseCalculator: React.FC = () => {
       resultSection={resultSection}
     >
       {/* Visual Asset */}
-      <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs max-w-4xl mx-auto space-y-2 p-2">
-        <div className="relative aspect-16/9 w-full rounded-xl overflow-hidden">
+      <div className="rounded-lg overflow-hidden border border-slate-200 bg-white shadow-xs max-w-4xl mx-auto space-y-2 p-2">
+        <div className="relative aspect-16/9 w-full rounded-lg overflow-hidden">
           <Image
             src="/images/calculators/electricity-use-calculator.webp"
             alt="Photorealistic residential scene with kitchen appliances and a wall-mounted electronic home energy consumption monitor"

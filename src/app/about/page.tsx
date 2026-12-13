@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Award, CheckCircle, Shield, Cpu, Zap, ArrowRight, FileCode } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/seo/registry";
@@ -35,7 +34,7 @@ export default function AboutPage() {
         <header className="space-y-3 border-b border-slate-200 pb-6">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs font-medium text-slate-500"
+            className="flex items-center gap-2 text-xs font-medium text-slate-600"
           >
             <Link href="/" className="hover:text-blue-600 transition">
               Home
@@ -44,7 +43,7 @@ export default function AboutPage() {
             <span className="text-slate-800 font-semibold">About</span>
           </nav>
 
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
             About CalcMyPower
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
@@ -53,9 +52,8 @@ export default function AboutPage() {
         </header>
 
         {/* Mission Card */}
-        <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/80 via-white to-slate-50 p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2 text-blue-900 font-bold text-lg">
-            <Zap className="w-5 h-5 text-blue-600" />
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-4">
+          <div className="flex items-center gap-2 text-slate-900 font-semibold text-lg">
             <h2>Our Publishing Mission</h2>
           </div>
           <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
@@ -69,19 +67,17 @@ export default function AboutPage() {
         {/* Methodology Standards Grid */}
         <section className="space-y-6">
           <div className="border-b border-slate-200 pb-3">
-            <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Award className="w-6 h-6 text-indigo-600" />
+            <h2 className="text-2xl font-bold text-slate-900">
               <span>Engineering Methodologies and Standards</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Our calculators and guides draw on these US technical sources:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-              <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+              <div className="font-semibold text-slate-900 text-sm">
                 <span>National Electrical Code (NEC / NFPA 70)</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -89,9 +85,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-              <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+              <div className="font-semibold text-slate-900 text-sm">
                 <span>IEEE Battery Sizing References</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -99,9 +94,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-              <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+              <div className="font-semibold text-slate-900 text-sm">
                 <span>NREL PVWatts &amp; Solar Models</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -109,9 +103,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-              <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2">
+              <div className="font-semibold text-slate-900 text-sm">
                 <span>U.S. DOE &amp; EIA Energy Benchmarks</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -123,8 +116,7 @@ export default function AboutPage() {
 
         {/* Core Principles */}
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-slate-700" />
+          <h2 className="text-xl font-bold text-slate-900">
             <span>Core Publishing Principles</span>
           </h2>
 
@@ -162,7 +154,7 @@ export default function AboutPage() {
         </section>
 
         {/* Contact CTA */}
-        <div className="p-6 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-6 rounded-lg bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="font-bold text-slate-900 text-base">Have Feedback or a Correction?</h3>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -171,10 +163,9 @@ export default function AboutPage() {
           </div>
           <Link
             href="/contact"
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition self-start sm:self-auto shrink-0"
+            className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 transition self-start sm:self-auto shrink-0"
           >
             <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

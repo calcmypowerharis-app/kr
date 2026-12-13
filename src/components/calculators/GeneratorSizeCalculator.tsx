@@ -331,8 +331,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
   const inputSectionContent = (
     <div className="space-y-8">
       {/* Model Limitation Notice */}
-      <div className="rounded-xl border border-amber-300 bg-amber-50/80 p-4 text-xs md:text-sm text-amber-900 flex items-start gap-3 shadow-xs">
-        <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+      <div className="rounded-lg border border-amber-300 bg-amber-50/80 p-4 text-xs md:text-sm text-amber-900 flex items-start gap-3 shadow-xs">
         <div className="space-y-1">
           <p className="font-bold text-amber-950">Model limit</p>
           <p className="leading-relaxed">
@@ -345,7 +344,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <p className="text-xs font-bold text-slate-500 ">
               Quick Scenario Presets
             </p>
             <p className="text-xs text-slate-600 mt-0.5">
@@ -370,7 +369,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                 key={p.id}
                 type="button"
                 onClick={() => handleApplyPreset(p.id)}
-                className={`text-left p-3 rounded-xl border transition flex flex-col justify-between ${
+                className={`text-left p-3 rounded-lg border transition flex flex-col justify-between ${
                   isActive
                     ? "border-blue-600 bg-blue-50/90 text-blue-950 ring-2 ring-blue-600/25 shadow-sm scale-[1.01]"
                     : "border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-white text-slate-800 hover:shadow-xs"
@@ -380,12 +379,12 @@ export const GeneratorSizeCalculator: React.FC = () => {
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-xs">{p.name}</span>
                     {isActive && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-blue-600 text-white rounded-full">
+                      <span className="text-xs font-bold px-1.5 py-0.5 bg-blue-700 text-white rounded">
                         Active
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-xs text-slate-500 leading-snug">
                     {p.description}
                   </p>
                 </div>
@@ -395,7 +394,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </div>
 
         {activePresetId === "essential_outage" && (
-          <div className="text-[11px] text-blue-800 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 flex items-center gap-2">
+          <div className="text-xs text-blue-800 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <span>
               <strong>Example scenario:</strong> common essential circuits. Edit quantities or add loads below.
@@ -404,7 +403,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         )}
 
         {activePresetId === "winter-essentials" && (
-          <div className="text-[11px] text-blue-950 bg-blue-50/90 border border-blue-200 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="text-xs text-blue-950 bg-blue-50/90 border border-blue-200 rounded-lg px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
               <span>
@@ -422,7 +421,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         )}
 
         {activePresetId === "refrigerator-outage" && (
-          <div className="text-[11px] text-blue-950 bg-blue-50/90 border border-blue-200 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="text-xs text-blue-950 bg-blue-50/90 border border-blue-200 rounded-lg px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0" />
               <span>
@@ -452,8 +451,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         </div>
 
         {selectedAppliances.length === 0 ? (
-          <div className="text-center py-8 border-2 border-dashed border-slate-200 rounded-xl space-y-2">
-            <Zap className="w-8 h-8 text-slate-400 mx-auto" />
+          <div className="text-center py-8 border-2 border-dashed border-slate-200 rounded-lg space-y-2">
             <p className="text-sm font-semibold text-slate-700">No appliances selected</p>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
               Add appliances from the library below or choose a preset.
@@ -471,7 +469,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                 return (
                   <div
                     key={item.id}
-                    className={`p-3.5 rounded-xl border space-y-3 ${
+                    className={`p-3.5 rounded-lg border space-y-3 ${
                       isDriver
                         ? "border-amber-300 bg-amber-50/40"
                         : "border-slate-200 bg-white"
@@ -482,18 +480,17 @@ export const GeneratorSizeCalculator: React.FC = () => {
                         <div className="font-semibold text-xs text-slate-900 flex items-center gap-1.5 flex-wrap">
                           <span>{item.name}</span>
                           {item.isCustom && (
-                            <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">
+                            <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">
                               Custom
                             </span>
                           )}
                           {isDriver && (
-                            <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full font-bold inline-flex items-center gap-0.5">
-                              <Flame className="w-2.5 h-2.5 text-amber-600" />
+                            <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full font-bold inline-flex items-center gap-0.5">
                               Surge Driver
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                        <div className="flex items-center gap-2 text-xs text-slate-500">
                           <span className="capitalize">{item.category.replace("_", " ")}</span>
                           <span>•</span>
                           <span>
@@ -518,7 +515,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                     <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-100">
                       {/* Quantity */}
                       <div>
-                        <span className="block text-[10px] font-semibold text-slate-500 uppercase mb-1">
+                        <span className="block text-xs font-semibold text-slate-500 mb-1">
                           Qty
                         </span>
                         <div className="flex items-center justify-between border border-slate-300 rounded-lg px-1.5 py-1 bg-white">
@@ -548,7 +545,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                       <div>
                         <label
                           htmlFor={`mobile-running-watts-${item.id}`}
-                          className="block text-[10px] font-semibold text-slate-500 uppercase mb-1"
+                          className="block text-xs font-semibold text-slate-500 mb-1"
                         >
                           Running (W)
                         </label>
@@ -570,7 +567,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                       <div>
                         <label
                           htmlFor={`mobile-starting-watts-${item.id}`}
-                          className="block text-[10px] font-semibold text-slate-500 uppercase mb-1"
+                          className="block text-xs font-semibold text-slate-500 mb-1"
                         >
                           Starting (W)
                         </label>
@@ -589,7 +586,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs text-slate-600 pt-1 border-t border-slate-100">
                       <span>Running Subtotal ({item.quantity}×):</span>
                       <span className="font-bold text-slate-900">
                         {subtotalRun.toLocaleString()} W
@@ -604,7 +601,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
+                  <tr className="border-b border-slate-200 text-slate-500 font-semibold text-xs ">
                     <th className="py-2.5 px-2">Appliance</th>
                     <th className="py-2.5 px-2 text-center w-20">Qty</th>
                     <th className="py-2.5 px-2 text-right w-24">Running (W)</th>
@@ -629,21 +626,20 @@ export const GeneratorSizeCalculator: React.FC = () => {
                           <div className="font-semibold text-slate-900 flex items-center gap-1.5 flex-wrap">
                             <span>{item.name}</span>
                             {item.isCustom && (
-                              <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">
+                              <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full font-medium">
                                 Custom
                               </span>
                             )}
                             {isDriver && (
                               <span
-                                className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full font-bold inline-flex items-center gap-0.5"
+                                className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full font-bold inline-flex items-center gap-0.5"
                                 title="Largest additional startup surge driver"
                               >
-                                <Flame className="w-2.5 h-2.5 text-amber-600" />
                                 Surge Driver
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-slate-500 capitalize">
+                          <span className="text-xs text-slate-500 capitalize">
                             {item.category.replace("_", " ")}
                           </span>
                         </td>
@@ -759,7 +755,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search fridge, pump, saw..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
             />
           </div>
         </div>
@@ -801,13 +797,13 @@ export const GeneratorSizeCalculator: React.FC = () => {
             return (
               <div
                 key={def.id}
-                className="p-2.5 border border-slate-200 rounded-xl hover:border-blue-400 bg-slate-50/50 hover:bg-white transition flex flex-col justify-between"
+                className="p-2.5 border border-slate-200 rounded-lg hover:border-blue-400 bg-slate-50/50 hover:bg-white transition flex flex-col justify-between"
               >
                 <div className="mb-1.5">
                   <p className="font-bold text-xs text-slate-900 leading-snug">
                     {def.name}
                   </p>
-                  <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-600">
+                  <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-600">
                     <span>{def.defaultRunningWatts}W run</span>
                     {delta > 0 ? (
                       <span className="text-amber-700 font-semibold">
@@ -857,7 +853,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="e.g. Dehumidifier, Welder"
-                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
               />
             </div>
 
@@ -873,7 +869,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                 value={customRunning}
                 onChange={(e) => setCustomRunning(e.target.value)}
                 placeholder="e.g. 700"
-                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
               />
             </div>
 
@@ -890,7 +886,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                 value={customNoSurge ? customRunning : customStarting}
                 onChange={(e) => setCustomStarting(e.target.value)}
                 placeholder="e.g. 1500"
-                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden disabled:bg-slate-100 disabled:text-slate-400"
+                className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden disabled:bg-slate-100 disabled:text-slate-400"
               />
             </div>
           </div>
@@ -910,7 +906,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
 
             <button
               type="submit"
-              className="px-3.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition inline-flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Custom Load</span>
@@ -926,58 +922,57 @@ export const GeneratorSizeCalculator: React.FC = () => {
       </div>
 
       {/* Informational Methodology Breakdown Card */}
-      <div className="bg-slate-900 text-white rounded-2xl p-5 shadow-sm space-y-4">
+      <div className="bg-slate-50 text-slate-900 border border-slate-200 rounded-lg p-5 shadow-sm space-y-4">
         <div className="flex items-center gap-2">
-          <Info className="w-4 h-4 text-blue-400" />
           <h2 className="text-sm md:text-base font-bold">
             How the Result Is Built
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80 space-y-0.5">
-            <span className="text-slate-400 text-[10px] block">Step 1: Running Load</span>
-            <p className="text-base font-black text-white">
+          <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-0.5">
+            <span className="text-slate-600 text-xs block">Step 1: Running Load</span>
+            <p className="text-base font-bold text-slate-900">
               {calculation.totalRunningWatts.toLocaleString()} W
             </p>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-600">
               Sum of running watts.
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80 space-y-0.5">
-            <span className="text-slate-400 text-[10px] block">Step 2: Largest Surge</span>
-            <p className="text-base font-black text-amber-400">
+          <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-0.5">
+            <span className="text-slate-600 text-xs block">Step 2: Largest Surge</span>
+            <p className="text-base font-bold text-slate-900">
               +{calculation.largestAdditionalStartingWatts.toLocaleString()} W
             </p>
-            <p className="text-[10px] text-slate-400 leading-snug">
+            <p className="text-xs text-slate-600 leading-snug">
               {calculation.surgeDriverName
                 ? `Driver: ${calculation.surgeDriverName}`
                 : "No motor surge"}
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80 space-y-0.5">
-            <span className="text-slate-400 text-[10px] block">Step 3: Peak Demand</span>
-            <p className="text-base font-black text-white">
+          <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-0.5">
+            <span className="text-slate-600 text-xs block">Step 3: Peak Demand</span>
+            <p className="text-base font-bold text-slate-900">
               {calculation.peakStartingDemand.toLocaleString()} W
             </p>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-600">
               Running + single largest surge.
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-500/50 bg-blue-950/20 space-y-0.5">
-            <span className="text-blue-300 text-[10px] block">
+          <div className="bg-white p-3 rounded-lg border border-blue-600  space-y-0.5">
+            <span className="text-slate-700 text-xs block">
               Step 4: Planning (+25%)
             </span>
-            <p className="text-base font-black text-blue-400">
+            <p className="text-base font-bold text-slate-900">
               {calculation.planningCapacityWatts.toLocaleString(undefined, {
                 maximumFractionDigits: 1,
               })}{" "}
               W
             </p>
-            <p className="text-[10px] text-blue-200">
+            <p className="text-xs text-slate-700">
               Peak demand × 1.25.
             </p>
           </div>
@@ -991,25 +986,24 @@ export const GeneratorSizeCalculator: React.FC = () => {
   const resultSectionContent = (
     <div className="space-y-6">
       {/* Primary Capacity Card */}
-      <div className="bg-gradient-to-br from-blue-600 to-sky-700 text-white rounded-2xl p-6 shadow-lg space-y-4">
+      <div className="bg-white text-slate-900 border border-slate-200 border-l-4 border-l-blue-600 rounded-lg p-6  space-y-4">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-500/40 text-blue-100 border border-blue-400/40">
-            <Zap className="w-3.5 h-3.5 text-blue-200" />
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700">
             <span>Recommended Capacity</span>
           </span>
-          <span className="text-xs text-blue-200">1.25× Planning Margin</span>
+          <span className="text-xs text-slate-700">1.25× Planning Margin</span>
         </div>
 
         <div>
-          <p className="text-3xl sm:text-4xl font-black tracking-tight">
+          <p className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
             {Math.round(calculation.planningCapacityWatts).toLocaleString()} Watts
           </p>
-          <p className="text-sm font-medium text-blue-100 mt-1">
+          <p className="text-sm font-medium text-slate-700 mt-1">
             ({calculation.planningKw.toFixed(2)} kW Planning Capacity)
           </p>
         </div>
 
-        <div className="text-xs text-blue-100/90 leading-relaxed pt-2 border-t border-blue-500/40">
+        <div className="text-xs text-slate-700/90 leading-relaxed pt-2 border-t border-slate-200">
           Covers a <strong>{calculation.totalRunningWatts.toLocaleString()}W</strong> running load plus a{" "}
           <strong>{calculation.largestAdditionalStartingWatts.toLocaleString()}W</strong> motor surge, with 25% headroom.
         </div>
@@ -1022,43 +1016,43 @@ export const GeneratorSizeCalculator: React.FC = () => {
       </div>
 
       {/* Secondary Electrical Metrics Grid */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+      <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm space-y-4">
+        <h3 className="text-xs font-bold text-slate-500 ">
           Electrical Sizing Metrics
         </h3>
 
         <div className="grid grid-cols-2 gap-3 text-xs">
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <span className="text-slate-500 block text-[11px]">Total Running Load</span>
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span className="text-slate-500 block text-xs">Total Running Load</span>
             <p className="text-base font-bold text-slate-900 mt-0.5">
               {calculation.totalRunningWatts.toLocaleString()} W
             </p>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-xs text-slate-500 block">
               {(calculation.totalRunningWatts / 1000).toFixed(2)} kW continuous
             </span>
           </div>
 
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <span className="text-slate-500 block text-[11px]">Peak Starting Demand</span>
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span className="text-slate-500 block text-xs">Peak Starting Demand</span>
             <p className="text-base font-bold text-slate-900 mt-0.5">
               {calculation.peakStartingDemand.toLocaleString()} W
             </p>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-xs text-slate-500 block">
               {(calculation.peakStartingDemand / 1000).toFixed(2)} kW momentary
             </span>
           </div>
 
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 col-span-2">
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 col-span-2">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-slate-500 text-[11px]">Apparent Power (kVA)</span>
-              <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-semibold">
+              <span className="text-slate-500 text-xs">Apparent Power (kVA)</span>
+              <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-semibold">
                 PF = {calculation.powerFactorUsed.toFixed(2)} (Assumption)
               </span>
             </div>
             <p className="text-base font-bold text-slate-900">
               {calculation.planningKva.toFixed(2)} kVA
             </p>
-            <div className="flex items-center justify-between text-[10px] text-slate-500 mt-1 pt-1 border-t border-slate-200">
+            <div className="flex items-center justify-between text-xs text-slate-500 mt-1 pt-1 border-t border-slate-200">
               <span>Running: {calculation.runningKva.toFixed(2)} kVA</span>
               <span>Peak: {calculation.peakKva.toFixed(2)} kVA</span>
             </div>
@@ -1067,15 +1061,14 @@ export const GeneratorSizeCalculator: React.FC = () => {
       </div>
 
       {/* Contractor & Electrician Clipboard Export Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+      <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-blue-600 shrink-0" />
             <h3 className="font-bold text-slate-900 text-sm">
               Contractor &amp; Electrician Summary
             </h3>
           </div>
-          <span className="text-[10px] text-slate-400 font-medium">1-Click Export</span>
+          <span className="text-xs text-slate-400 font-medium">1-Click Export</span>
         </div>
 
         <p className="text-xs text-slate-600 leading-relaxed">
@@ -1085,7 +1078,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
         <button
           type="button"
           onClick={handleCopySummary}
-          className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition duration-150 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+          className={`w-full py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition duration-150 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
             copyState === "copied"
               ? "bg-emerald-600 text-white"
               : copyState === "error"
@@ -1112,13 +1105,13 @@ export const GeneratorSizeCalculator: React.FC = () => {
           )}
         </button>
 
-        <p className="text-[11px] text-slate-400 leading-normal text-center">
+        <p className="text-xs text-slate-400 leading-normal text-center">
           Includes running load, surge driver, and safety notes.
         </p>
       </div>
 
       {/* Generator Specification Matching Guide */}
-      <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 text-xs text-emerald-950 space-y-3">
+      <div className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-5 text-xs text-emerald-950 space-y-3">
         <div className="flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
           <h4 className="font-bold text-emerald-900 text-sm">
@@ -1159,9 +1152,8 @@ export const GeneratorSizeCalculator: React.FC = () => {
           <ScenarioUrlSync onScenarioLoad={handleScenarioLoad} />
         </Suspense>
         {/* Contextual Guide Link / Banner */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 rounded-lg bg-blue-50/70 border border-blue-200/80 text-xs sm:text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Info className="w-4 h-4 text-blue-600 shrink-0" />
             <p>
               Deciding between portable and standby? Read the{" "}
               <Link
@@ -1264,10 +1256,9 @@ export const GeneratorSizeCalculator: React.FC = () => {
         />
 
         {/* Safety Section */}
-        <section className="bg-rose-50/70 border border-rose-200 rounded-2xl p-6 md:p-8 space-y-4">
+        <section className="bg-rose-50/70 border border-rose-200 rounded-lg p-6 md:p-8 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-rose-100 text-rose-700 rounded-lg">
-              <ShieldAlert className="w-6 h-6" />
             </div>
             <h2 className="text-xl md:text-2xl font-bold text-rose-950">
               Generator Safety Basics
@@ -1275,7 +1266,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-rose-900">
-            <div className="bg-white/80 p-5 rounded-xl border border-rose-200/80 space-y-2">
+            <div className="bg-white/80 p-5 rounded-lg border border-rose-200/80 space-y-2">
               <h3 className="font-bold text-rose-950 text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600" />
                 Carbon monoxide (CDC and CPSC)
@@ -1285,7 +1276,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-white/80 p-5 rounded-xl border border-rose-200/80 space-y-2">
+            <div className="bg-white/80 p-5 rounded-lg border border-rose-200/80 space-y-2">
               <h3 className="font-bold text-rose-950 text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600" />
                 Backfeeding and transfer equipment

@@ -243,7 +243,6 @@ export const SolarPanelTiltCalculator: React.FC = () => {
                 htmlFor="latitude-input"
                 className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
               >
-                <MapPin className="w-4 h-4 text-blue-600" />
                 <span>Geographic Latitude (Degrees)</span>
               </label>
               <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
@@ -297,7 +296,6 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               htmlFor="mounting-type-select"
               className="text-sm font-bold text-slate-800 flex items-center gap-1.5"
             >
-              <Home className="w-4 h-4 text-blue-600" />
               <span>Mounting Arrangement</span>
             </label>
             <SelectField
@@ -316,10 +314,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
           {/* Input 3: Roof Pitch (Conditional on Sloped Roof) */}
           {mountingType === "roof" && (
-            <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-4">
+            <div className="p-4 rounded-lg bg-blue-50/50 border border-blue-100 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                  <Sliders className="w-4 h-4 text-blue-600" />
                   <span>Existing Roof Pitch &amp; Slope</span>
                 </span>
                 <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-xs">
@@ -379,20 +376,19 @@ export const SolarPanelTiltCalculator: React.FC = () => {
           {/* Input 4: Optimization Target */}
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-blue-600" />
               <span>Production Optimization Target</span>
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setOptimizationTarget("year_round")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   optimizationTarget === "year_round"
                     ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <div className="text-xs font-bold text-blue-700">
                   Year-Round Max
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
@@ -403,13 +399,13 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOptimizationTarget("winter")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   optimizationTarget === "winter"
                     ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <div className="text-xs font-bold text-blue-700">
                   Winter Bias
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
@@ -420,13 +416,13 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOptimizationTarget("summer")}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`p-3 rounded-lg border text-left transition ${
                   optimizationTarget === "summer"
                     ? "bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950"
                     : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"
                 }`}
               >
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <div className="text-xs font-bold text-blue-700">
                   Summer Bias
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
@@ -488,10 +484,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
           />
 
           {/* Compass Orientation Card */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Compass className="w-5 h-5 text-blue-600" />
                 <span className="font-bold text-slate-900 text-sm">
                   Recommended Compass Orientation
                 </span>
@@ -501,7 +496,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               </span>
             </div>
 
-            <div className="text-2xl font-black text-slate-900">
+            <div className="text-2xl font-bold text-slate-900">
               {result.azimuthDirection} ({result.azimuthDeg}° Azimuth)
             </div>
 
@@ -512,10 +507,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
           {/* Roof vs Target Difference (When Roof Mount is Active) */}
           {mountingType === "roof" && result.angleDifferenceDeg !== undefined && (
-            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 shadow-sm space-y-3">
+            <div className="p-5 rounded-lg bg-amber-50/60 border border-amber-200 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Home className="w-5 h-5 text-amber-700" />
                   <span className="font-bold text-amber-950 text-sm">
                     Roof vs. Target Angle Difference
                   </span>
@@ -527,7 +521,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-2 py-1 text-center not-prose">
                 <div className="p-2 rounded-lg bg-white border border-amber-200">
-                  <span className="text-[11px] font-medium text-slate-500 block">
+                  <span className="text-xs font-medium text-slate-500 block">
                     Target Tilt
                   </span>
                   <span className="text-base font-bold text-slate-900">
@@ -535,7 +529,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
                   </span>
                 </div>
                 <div className="p-2 rounded-lg bg-white border border-amber-200">
-                  <span className="text-[11px] font-medium text-slate-500 block">
+                  <span className="text-xs font-medium text-slate-500 block">
                     Roof Slope
                   </span>
                   <span className="text-base font-bold text-slate-900">
@@ -543,7 +537,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
                   </span>
                 </div>
                 <div className="p-2 rounded-lg bg-white border border-amber-200">
-                  <span className="text-[11px] font-medium text-slate-500 block">
+                  <span className="text-xs font-medium text-slate-500 block">
                     Difference
                   </span>
                   <span className="text-base font-bold text-amber-700">
@@ -560,9 +554,8 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
           {/* Low-Tilt Drainage Advisory */}
           {result.isLowTilt && (
-            <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
+            <div className="p-4 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
               <div className="flex items-center gap-1.5 font-bold">
-                <Info className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>Low-Tilt Drainage Notice</span>
               </div>
               <p className="text-slate-700 leading-relaxed">
@@ -573,9 +566,8 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
           {/* Snow Advisory */}
           {result.snowNote && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                <Sun className="w-4 h-4 text-amber-500 shrink-0" />
                 <span>Winter Snow Shedding Guidance</span>
               </div>
               <p className="text-slate-600 leading-relaxed">
@@ -586,7 +578,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
           {/* RV Advisory */}
           {result.rvNote && (
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+            <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
               <div className="flex items-center gap-1.5 font-bold">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>RV Travel Safety Guidance</span>
@@ -602,18 +594,18 @@ export const SolarPanelTiltCalculator: React.FC = () => {
       {/* Visual Tilt & Roof Angle Diagram */}
       <section
         id="tilt-visualizer"
-        className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4"
+        className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-4"
       >
         <div className="border-b border-slate-100 pb-3">
           <h2 className="text-xl md:text-2xl font-bold text-slate-900">
             Geometric Tilt Angle Visualizer
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Cross-sectional diagram showing horizontal ground baseline (0°), existing roof plane, and solar panel tilt angle.
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 bg-slate-950 text-white rounded-xl p-6 overflow-hidden">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 bg-slate-950 text-white rounded-lg p-6 overflow-hidden">
           {/* SVG Visualizer */}
           <div className="w-full md:w-2/3 max-w-[480px] aspect-[16/10] relative flex items-center justify-center">
             <svg
@@ -773,7 +765,6 @@ export const SolarPanelTiltCalculator: React.FC = () => {
 
             <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
               <div className="flex items-center gap-2 text-emerald-400 font-bold">
-                <Compass className="w-3.5 h-3.5" />
                 <span>Orientation: {result.azimuthDirection}</span>
               </div>
               <p className="text-slate-400">
@@ -787,20 +778,20 @@ export const SolarPanelTiltCalculator: React.FC = () => {
       {/* Seasonal Reference Table (Requirement 3-E) */}
       <section
         id="seasonal-reference"
-        className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4"
+        className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-4"
       >
         <div className="border-b border-slate-100 pb-3">
           <h2 className="text-xl md:text-2xl font-bold text-slate-900">
             Seasonal Solar Tilt Planning Reference Table
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Illustrative planning estimates showing how solar panel tilt adjustments track seasonal changes in sun elevation across the calendar year.
           </p>
         </div>
 
         {/* Mobile View: Clean Card Layout (<sm) */}
         <div className="sm:hidden space-y-3">
-          <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+          <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 text-sm">Winter Production Bias</span>
               <span className="text-sm font-bold text-blue-900 px-2 py-0.5 rounded bg-blue-100">
@@ -813,7 +804,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+          <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 text-sm">Spring / Fall (Equinox)</span>
               <span className="text-sm font-bold text-slate-900 px-2 py-0.5 rounded bg-slate-200">
@@ -826,7 +817,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+          <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 text-sm">Summer Production Bias</span>
               <span className="text-sm font-bold text-amber-900 px-2 py-0.5 rounded bg-amber-100">
@@ -839,10 +830,10 @@ export const SolarPanelTiltCalculator: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3.5 bg-blue-50/60 rounded-xl border border-blue-200 space-y-1.5">
+          <div className="p-3.5 bg-blue-50/60 rounded-lg border border-blue-200 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-blue-950 text-sm">Fixed Year-Round Optimum</span>
-              <span className="text-sm font-black text-blue-950 px-2 py-0.5 rounded bg-blue-200">
+              <span className="text-sm font-bold text-blue-950 px-2 py-0.5 rounded bg-blue-200">
                 {result.seasonal.yearRoundTilt.toFixed(1)}°
               </span>
             </div>
@@ -920,7 +911,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
                     ? "(Latitude × 0.76) + 3.1°"
                     : "Latitude Rule of Thumb"}
                 </td>
-                <td className="py-3 px-4 font-black text-blue-950">
+                <td className="py-3 px-4 font-bold text-blue-950">
                   {result.seasonal.yearRoundTilt.toFixed(1)}°
                 </td>
                 <td className="py-3 px-4 text-xs leading-relaxed">
@@ -937,26 +928,26 @@ export const SolarPanelTiltCalculator: React.FC = () => {
       {/* Methodology Tiers Diagram (Requirement 9-1) */}
       <section
         id="methodology-tiers"
-        className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6"
+        className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-6"
       >
         <div className="border-b border-slate-100 pb-3">
           <h2 className="text-xl md:text-2xl font-bold text-slate-900">
             Engineering Methodology Tiers
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             How CalcMyPower separates exact geometric mathematics from heuristic planning estimates and site-specific PV energy modeling.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 not-prose">
           {/* Tier A */}
-          <div className="p-5 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3 flex flex-col justify-between">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
+                <span className="text-xs font-bold text-blue-800">
                   Tier A
                 </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-200 text-blue-900">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
                   Exact Geometry
                 </span>
               </div>
@@ -966,24 +957,24 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               <p className="text-xs text-slate-600 leading-relaxed">
                 Trigonometric conversions grounded in Euclidean geometry:
               </p>
-              <div className="p-2.5 rounded-lg bg-white border border-blue-200 font-mono text-xs text-blue-950 space-y-1">
+              <div className="p-2.5 rounded-lg bg-white border border-slate-200 font-mono text-xs text-blue-950 space-y-1">
                 <div>θ_roof = atan(pitch / 12) × (180 / π)</div>
                 <div>Δθ = Target Tilt - Roof Angle</div>
               </div>
             </div>
-            <div className="text-[11px] text-slate-500 pt-2 border-t border-blue-200/60">
+            <div className="text-xs text-slate-500 pt-2 border-t border-slate-200">
               Exact mathematical relationship. Explicitly not structural engineering or wind-load analysis.
             </div>
           </div>
 
           {/* Tier B */}
-          <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3 flex flex-col justify-between">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                <span className="text-xs font-bold text-amber-800">
                   Tier B
                 </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200 text-amber-900">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
                   Documented Rules
                 </span>
               </div>
@@ -993,25 +984,25 @@ export const SolarPanelTiltCalculator: React.FC = () => {
               <p className="text-xs text-slate-600 leading-relaxed">
                 Industry rules of thumb and empirical formulas for initial system sizing:
               </p>
-              <div className="p-2.5 rounded-lg bg-white border border-amber-200 font-mono text-xs text-amber-950 space-y-1">
+              <div className="p-2.5 rounded-lg bg-white border border-slate-200 font-mono text-xs text-amber-950 space-y-1">
                 <div>Baseline: Tilt ≈ Latitude</div>
                 <div>Seasonal: Latitude ± 15°</div>
                 <div>Landau: (Lat × 0.76) + 3.1° (25°-50°)</div>
               </div>
             </div>
-            <div className="text-[11px] text-slate-500 pt-2 border-t border-amber-200/60">
+            <div className="text-xs text-slate-500 pt-2 border-t border-slate-200">
               Heuristic estimates for planning. Not presented as universal physical laws or NREL formulas.
             </div>
           </div>
 
           {/* Tier C */}
-          <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-lg border border-slate-200 bg-slate-50 space-y-3 flex flex-col justify-between">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                <span className="text-xs font-bold text-emerald-800">
                   Tier C
                 </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
                   Location Modeling
                 </span>
               </div>
@@ -1028,7 +1019,7 @@ export const SolarPanelTiltCalculator: React.FC = () => {
                 <li>Local horizon &amp; tree shading</li>
               </ul>
             </div>
-            <div className="pt-2 border-t border-emerald-200/60">
+            <div className="pt-2 border-t border-slate-200">
               <a
                 href="https://pvwatts.nrel.gov/"
                 target="_blank"
@@ -1046,22 +1037,21 @@ export const SolarPanelTiltCalculator: React.FC = () => {
       {/* Calculator Architecture Diagram (Requirement 9-2) */}
       <section
         id="calculator-architecture"
-        className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6"
+        className="bg-white rounded-lg border border-slate-200 p-6 md:p-8 shadow-sm space-y-6"
       >
         <div className="border-b border-slate-100 pb-3">
           <h2 className="text-xl md:text-2xl font-bold text-slate-900">
             Calculator System Architecture
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Transparent data flow from user inputs through the pure calculation engine to verified outputs.
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Transparent data flow from user inputs through the calculation steps to the results.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs not-prose">
           {/* Step 1: Inputs */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-blue-600" />
               <span>1. User Inputs</span>
             </div>
             <ul className="space-y-1.5 text-slate-600">
@@ -1073,10 +1063,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
           </div>
 
           {/* Step 2: Pure Engine */}
-          <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="font-bold text-blue-950 text-sm flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-blue-600" />
-              <span>2. Pure Math Engine</span>
+              <span>2. Calculation Steps</span>
             </div>
             <ul className="space-y-1.5 text-blue-900">
               <li>• Input validation &amp; hemisphere detection</li>
@@ -1087,10 +1076,9 @@ export const SolarPanelTiltCalculator: React.FC = () => {
           </div>
 
           {/* Step 3: Outputs */}
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
             <div className="font-bold text-emerald-950 text-sm flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-emerald-600" />
-              <span>3. Verified Outputs</span>
+              <span>3. Outputs</span>
             </div>
             <ul className="space-y-1.5 text-emerald-900">
               <li>• Recommended Tilt Angle Estimate</li>
