@@ -366,18 +366,6 @@ export default function RvGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
-
-              <p>
-                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
-              </p>
-
-              <p>
-                Your 45-amp DC converter also changes load over the day. When recharging a deeply discharged house battery bank, it draws near 600 W continuously, then tapers down once batteries reach absorption voltage.
-              </p>
-
-              <p>
-                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
-              </p>
             </section>
 
             {/* Worked Examples */}
@@ -518,18 +506,6 @@ export default function RvGeneratorSizingPage() {
                   </tbody>
                 </table>
               </div>
-
-              <p>
-                Electric water heaters (about 1,500 W) and portable space heaters (1,500 W) can quickly push a 30-amp RV past its 3,600 W limit if run alongside an air conditioner. Switching your water heater and absorption refrigerator to propane frees up roughly 1,850 W of shore capacity.
-              </p>
-
-              <p>
-                Your 45-amp DC converter also changes load over the day. When recharging a deeply discharged house battery bank, it draws near 600 W continuously, then tapers down once batteries reach absorption voltage.
-              </p>
-
-              <p>
-                On a 30-amp rig, avoid running two heating appliances at once. Turning off the rooftop AC for three minutes while using the microwave prevents nuisance breaker trips on both the generator and the RV main panel.
-              </p>
             </section>
 
             {/* Safety */}

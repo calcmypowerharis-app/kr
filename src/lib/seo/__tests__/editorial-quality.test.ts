@@ -487,6 +487,30 @@ describe("Editorial & Image Quality Gate (Sections 22, 26, 28)", () => {
         }
       }
     });
+
+    it("guarantees zero duplicate paragraphs inside #article-content on any guide", () => {
+      for (const article of articles) {
+        const bodyMatch = article.content.match(/<article[\s\S]*?<\/article>/);
+        const scope = bodyMatch ? bodyMatch[0] : article.content;
+        const pMatches = Array.from(
+          scope.matchAll(/<p(?:\s+[^>]*)?>([\s\S]*?)<\/p>/g)
+        );
+        const seen = new Set<string>();
+        for (const match of pMatches) {
+          const normalized = match[1]
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+          if (normalized.split(" ").length < 6) continue;
+          expect(
+            seen.has(normalized),
+            `Duplicate paragraph detected in ${article.route}: "${normalized.slice(0, 70)}..."`
+          ).toBe(false);
+          seen.add(normalized);
+        }
+      }
+    });
   });
 });
 
