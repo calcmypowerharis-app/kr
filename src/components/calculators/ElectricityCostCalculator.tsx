@@ -92,7 +92,7 @@ export const ElectricityCostCalculator: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
+            className="min-h-6 py-1 text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
           >
             Reset Defaults
           </button>

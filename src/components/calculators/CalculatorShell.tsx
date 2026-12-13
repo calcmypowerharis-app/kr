@@ -81,7 +81,7 @@ export const CalculatorShell: React.FC<CalculatorShellProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
+                className="inline-flex items-center gap-1.5 min-h-6 py-1 text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
                 title="Reset to default values"
               >
                 <RotateCcw className="w-3.5 h-3.5" />

@@ -419,7 +419,7 @@ export const VoltageDropCalculator: React.FC = () => {
                     key={t}
                     type="button"
                     onClick={() => setTargetThresholdPercent(t)}
-                    className={`px-2 py-0.5 text-xs font-semibold rounded ${
+                    className={`px-2.5 py-1 min-h-6 text-xs font-semibold rounded ${
                       targetThresholdPercent === t
                         ? "bg-slate-800 text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"

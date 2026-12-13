@@ -525,7 +525,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleUpdateQuantity(item.id, -1)}
-                            className="w-5 h-5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs"
+                            className="w-7 h-7 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm"
                             aria-label={`Decrease quantity of ${item.name}`}
                           >
                             -
@@ -536,7 +536,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleUpdateQuantity(item.id, 1)}
-                            className="w-5 h-5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs"
+                            className="w-7 h-7 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm"
                             aria-label={`Increase quantity of ${item.name}`}
                           >
                             +
@@ -654,7 +654,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleUpdateQuantity(item.id, -1)}
-                              className="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition text-xs"
+                              className="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition text-sm"
                               title={`Decrease quantity of ${item.name}`}
                               aria-label={`Decrease quantity of ${item.name}`}
                             >
@@ -666,7 +666,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleUpdateQuantity(item.id, 1)}
-                              className="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition text-xs"
+                              className="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition text-sm"
                               title={`Increase quantity of ${item.name}`}
                               aria-label={`Increase quantity of ${item.name}`}
                             >

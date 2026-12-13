@@ -555,7 +555,7 @@ export const ElectricityUseCalculator: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => toggleDutyCycle(app.id)}
-                      className="text-[11px] text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
+                      className="min-h-6 py-1 text-[11px] text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
                     >
                       <span>{showDuty ? "Hide Duty Cycle Option" : "+ Add Compressor / Cycling Duty Cycle"}</span>
                     </button>
@@ -608,7 +608,7 @@ export const ElectricityUseCalculator: React.FC = () => {
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-xs text-slate-500 hover:text-red-600 font-semibold transition"
+              className="min-h-6 py-1 text-xs text-slate-500 hover:text-red-600 font-semibold transition"
             >
               Clear All Rows
             </button>
