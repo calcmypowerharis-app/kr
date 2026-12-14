@@ -19,6 +19,7 @@ import { DisclaimerSection } from "@/components/calculators/DisclaimerSection";
 import { FaqSection } from "@/components/calculators/FaqSection";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
 import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
+import { asWatts } from "@/lib/monetization/product-picks";
 
 interface PresetAppliance {
   label: string;
@@ -277,6 +278,10 @@ export const UpsCalculator: React.FC = () => {
               <ResultHardwareMatchBar
                 calculatorSlug="ups-battery-backup-calculator"
                 calculatedValue={loadWatts}
+                productRequirement={{
+                  kind: "ups",
+                  loadWatts: asWatts(loadWatts),
+                }}
               />
             }
           />

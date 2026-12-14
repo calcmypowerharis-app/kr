@@ -860,6 +860,11 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   <ResultHardwareMatchBar
                     calculatorSlug="battery-capacity-calculator"
                     calculatedValue={evalResults.isValid ? evalResults.bankCapacityAh : 0}
+                    productRequirement={{
+                      kind: "battery",
+                      requiredAh: evalResults.isValid ? evalResults.bankCapacityAh : 0,
+                      bankVoltage: evalResults.bankVoltage,
+                    }}
                   />
                 }
               />
@@ -928,6 +933,11 @@ export const BatteryCapacityCalculator: React.FC = () => {
                   <ResultHardwareMatchBar
                     calculatorSlug="battery-capacity-calculator"
                     calculatedValue={sizeResults.isValid ? sizeResults.requiredBankAh : 0}
+                    productRequirement={{
+                      kind: "battery",
+                      requiredAh: sizeResults.isValid ? sizeResults.requiredBankAh : 0,
+                      bankVoltage: sizeVoltage,
+                    }}
                   />
                 }
               />

@@ -646,6 +646,13 @@ export const SolarChargeControllerCalculator: React.FC = () => {
                 calculatorSlug="solar-charge-controller-calculator"
                 calculatedValue={result.isValid ? result.recommendedControllerRatingAmps : 0}
                 controllerType={controllerType}
+                productRequirement={{
+                  kind: "mppt",
+                  requiredAmps: result.isValid ? result.recommendedControllerRatingAmps : 0,
+                  batteryVoltage: systemVoltage,
+                  coldVocVolts: result.isVoltageCheckEnabled ? result.coldVocVolts : undefined,
+                  controllerType,
+                }}
               />
             }
           />

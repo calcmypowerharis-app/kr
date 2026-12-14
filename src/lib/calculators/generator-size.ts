@@ -70,6 +70,8 @@ export interface GeneratorSizeOutputs {
   peakKva: number;
   /** Power factor used for apparent power conversions (annotated as assumption) */
   powerFactorUsed: number;
+  /** True when any selected appliance requires 240V or total load requires 120V/240V split-phase */
+  needs240V: boolean;
   /** Non-silent validation errors for invalid inputs */
   errors: string[];
   /** Engineering warnings for extreme or edge conditions */
@@ -709,18 +711,13 @@ export function formatGeneratorSummaryForClipboard(
   lines.push("");
   lines.push("Generator Configuration Considerations:");
 
-  // Check for 240V or high power needs
-  const has240VAppliance = activeAppliances.some(
-    (a) =>
-      a.id.includes("well_pump") ||
-      a.id.includes("water_heater") ||
-      a.id.includes("central_ac") ||
-      a.name.toLowerCase().includes("240v")
+  const needs240V = checkNeeds240V(
+    activeAppliances,
+    result.totalRunningWatts,
+    result.planningCapacityWatts
   );
-  const isHighLoad =
-    result.totalRunningWatts >= 5000 || result.planningCapacityWatts >= 6000;
 
-  if (has240VAppliance || isHighLoad) {
+  if (needs240V) {
     lines.push(
       "• Voltage & Connection: Selected loads or total continuous demand require dual-voltage 120V/240V split-phase capacity (such as a 120V/240V transfer switch or panel interlock kit). Standard 120V-only generators cannot power 240V circuits or energize both split-phase panel bus bars."
     );
@@ -747,6 +744,23 @@ export function formatGeneratorSummaryForClipboard(
   lines.push("https://calcmypower.com/generator-size-calculator");
 
   return lines.join("\n");
+}
+
+function checkNeeds240V(
+  activeAppliances: SelectedAppliance[],
+  totalRunningWatts: number,
+  planningCapacityWatts: number
+): boolean {
+  const has240VAppliance = activeAppliances.some(
+    (a) =>
+      a.id.includes("well_pump") ||
+      a.id.includes("water_heater") ||
+      a.id.includes("central_ac") ||
+      a.name.toLowerCase().includes("240v")
+  );
+  const isHighLoad =
+    totalRunningWatts >= 5000 || planningCapacityWatts >= 6000;
+  return has240VAppliance || isHighLoad;
 }
 
 /**
@@ -843,6 +857,13 @@ export function calculateGeneratorSize(
 
   const isValid = errors.length === 0;
 
+  const activeAppliances = inputs.appliances.filter((a) => Number(a.quantity) > 0);
+  const needs240V = checkNeeds240V(
+    activeAppliances,
+    totalRunningWatts,
+    planningCapacityWatts
+  );
+
   return {
     totalRunningWatts,
     largestAdditionalStartingWatts,
@@ -854,6 +875,7 @@ export function calculateGeneratorSize(
     runningKva,
     peakKva,
     powerFactorUsed,
+    needs240V,
     errors,
     warnings,
     isValid,

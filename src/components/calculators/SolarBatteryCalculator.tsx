@@ -631,6 +631,11 @@ export const SolarBatteryCalculator: React.FC = () => {
               <ResultHardwareMatchBar
                 calculatorSlug="solar-battery-calculator"
                 calculatedValue={result.batteryBankAh}
+                productRequirement={{
+                  kind: "battery",
+                  requiredAh: result.batteryBankAh,
+                  bankVoltage: systemVoltage,
+                }}
               />
             }
           />

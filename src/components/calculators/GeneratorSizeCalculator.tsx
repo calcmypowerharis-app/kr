@@ -21,6 +21,7 @@ import { DisclaimerSection } from "./DisclaimerSection";
 import { FaqSection } from "./FaqSection";
 import { RelatedCalculators } from "./RelatedCalculators";
 import { ResultHardwareMatchBar } from "@/components/monetization/ResultHardwareMatchBar";
+import { asWatts } from "@/lib/monetization/product-picks";
 import {
   calculateGeneratorSize,
   getEssentialOutagePreset,
@@ -1001,6 +1002,11 @@ export const GeneratorSizeCalculator: React.FC = () => {
         <ResultHardwareMatchBar
           calculatorSlug="generator-size-calculator"
           calculatedValue={calculation.planningCapacityWatts}
+          productRequirement={{
+            kind: "generator",
+            planningWatts: asWatts(calculation.planningCapacityWatts),
+            needs240V: calculation.needs240V,
+          }}
         />
       </div>
 

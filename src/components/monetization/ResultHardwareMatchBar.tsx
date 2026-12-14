@@ -11,6 +11,7 @@ import {
 import {
   PRODUCT_PICKS_ENABLED,
   PRODUCT_PICK_SELECTION_NOTE,
+  ProductMatchRequirement,
   getAmazonProductUrl,
   matchProductPickForResult,
 } from "@/lib/monetization/product-picks";
@@ -19,6 +20,7 @@ interface ResultHardwareMatchBarProps {
   calculatorSlug?: string;
   calculatedValue?: number;
   controllerType?: MatchControllerType;
+  productRequirement?: ProductMatchRequirement;
   className?: string;
 }
 
@@ -211,6 +213,7 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
   calculatorSlug,
   calculatedValue,
   controllerType,
+  productRequirement,
   className = "",
 }) => {
   const [isMounted, setIsMounted] = useState(false);
@@ -220,7 +223,7 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
 
   const affiliateCluster = getAffiliateClusterForSlug(calculatorSlug);
   const productPick = PRODUCT_PICKS_ENABLED
-    ? matchProductPickForResult(calculatorSlug, calculatedValue, { controllerType })
+    ? matchProductPickForResult(productRequirement)
     : null;
 
   const isController = calculatorSlug === "solar-charge-controller-calculator";
