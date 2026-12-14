@@ -885,7 +885,7 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "Privacy Policy",
     metaDescription:
       "CalcMyPower privacy policy. Learn how we handle cookies, analytics, and advertising data in accordance with GDPR, CCPA, and Google AdSense guidelines.",
-    lastModified: "2026-10-14",
+    lastModified: "2026-12-14",
   },
   {
     path: "/terms",

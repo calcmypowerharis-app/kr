@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { AUTHOR } from "@/lib/seo/author";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://calcmypower.com"),
@@ -77,6 +78,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
         <SiteShell>{children}</SiteShell>
+        <Analytics />
       </body>
     </html>
   );

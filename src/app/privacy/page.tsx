@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
-            Last Updated: October 14, 2026 • Effective Date: September 28, 2026
+            Last Updated: December 14, 2026 • Effective Date: September 28, 2026
           </p>
         </header>
 
@@ -69,6 +69,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               This log information is used strictly to diagnose technical server problems, prevent denial-of-service attacks, and ensure website uptime. It is not linked to personally identifiable information.
+            </p>
+            <p>
+              CalcMyPower also uses Vercel Web Analytics to understand site traffic. Vercel Web Analytics does not use cookies and collects only aggregated page views and referrers.
             </p>
           </section>
 
