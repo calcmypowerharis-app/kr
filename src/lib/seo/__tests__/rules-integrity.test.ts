@@ -13,7 +13,7 @@ describe("Zero-Truncation Rulebook Sentinel", () => {
   const ANTIGRAVITY_MAX_BYTES = 24000;
   const MODULAR_MAX_BYTES = 22000;
   const ROOT_MAX_BYTES = 20000;
-  const EXPECTED_RULES_COUNT = 29;
+  const EXPECTED_RULES_COUNT = 30;
 
   const EXPECTED_FILES = [
     "00_core_identity_and_guardrails.md",
@@ -24,6 +24,7 @@ describe("Zero-Truncation Rulebook Sentinel", () => {
     "05_design_system_and_images.md",
     "06_architecture_devops_git.md",
     "07_autonomous_execution_quality_gates.md",
+    "08_monetization_integrity.md",
   ];
 
   it("guarantees GEMINI.md and AGENTS.md exist and are strictly under 20KB", () => {
@@ -44,7 +45,7 @@ describe("Zero-Truncation Rulebook Sentinel", () => {
     expect(geminiMd5).toBe(agentsMd5);
   });
 
-  it("guarantees all 8 category files exist in .agents/rules/ and are strictly <= 22KB", () => {
+  it("guarantees all 9 category files exist in .agents/rules/ and are strictly <= 22KB", () => {
     expect(fs.existsSync(rulesDir)).toBe(true);
 
     const files = fs.readdirSync(rulesDir).filter((f) => f.endsWith(".md"));
@@ -58,16 +59,16 @@ describe("Zero-Truncation Rulebook Sentinel", () => {
     }
   });
 
-  it("guarantees 100% full-text coverage of all 29 rules with zero dropped rules", () => {
-    const ruleHeaderRegex = /^##\s+(\d+)\.\s+(.*)$/gm;
+  it("guarantees 100% full-text coverage of all 30 rules with zero dropped rules", () => {
+    const ruleHeaderRegex = /^(?:##\s+(\d+)\.|#\s+Rule\s+(\d+):)\s+(.*)$/gm;
     const detectedRules = new Map<number, { title: string; file: string }>();
 
     for (const file of EXPECTED_FILES) {
       const content = fs.readFileSync(path.join(rulesDir, file), "utf-8");
       let match: RegExpExecArray | null;
       while ((match = ruleHeaderRegex.exec(content)) !== null) {
-        const ruleNum = parseInt(match[1], 10);
-        const title = match[2].trim();
+        const ruleNum = parseInt(match[1] ?? match[2], 10);
+        const title = match[3].trim();
         expect(detectedRules.has(ruleNum)).toBe(false);
         detectedRules.set(ruleNum, { title, file });
       }
