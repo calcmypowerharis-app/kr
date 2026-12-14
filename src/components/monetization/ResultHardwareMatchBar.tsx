@@ -8,6 +8,12 @@ import {
   AMAZON_LINK_REL,
   AMAZON_DISCLOSURE_TEXT,
 } from "@/config/affiliate";
+import {
+  PRODUCT_PICKS_ENABLED,
+  PRODUCT_PICK_SELECTION_NOTE,
+  getAmazonProductUrl,
+  matchProductPickForResult,
+} from "@/lib/monetization/product-picks";
 
 interface ResultHardwareMatchBarProps {
   calculatorSlug?: string;
@@ -212,16 +218,25 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
     setIsMounted(true);
   }, []);
 
+  const affiliateCluster = getAffiliateClusterForSlug(calculatorSlug);
+  const productPick = PRODUCT_PICKS_ENABLED
+    ? matchProductPickForResult(calculatorSlug, calculatedValue, { controllerType })
+    : null;
+
   const isController = calculatorSlug === "solar-charge-controller-calculator";
   const match = isController
     ? getControllerMatch(calculatedValue ?? 0, controllerType ?? "mppt")
     : getMatchRecommendation(calculatorSlug, calculatedValue);
 
-  if (!isMounted || !match) return null;
-  const searchUrl = getAmazonSearchUrl(
-    match.searchQuery,
-    getAffiliateClusterForSlug(calculatorSlug)
-  );
+  if (!isMounted || (!match && !productPick)) return null;
+
+  const targetUrl = productPick
+    ? getAmazonProductUrl(productPick.asin, affiliateCluster)
+    : getAmazonSearchUrl(match!.searchQuery, affiliateCluster);
+  const displayLabel = productPick
+    ? `${productPick.brand} ${productPick.model} (${productPick.specSummary})`
+    : match!.label;
+  const buttonLabel = productPick ? "Check price on Amazon" : match!.buttonText;
 
   return (
     <div className={`bg-slate-50 border-t border-slate-200 p-3.5 sm:p-4 rounded-b-lg space-y-2.5 ${className}`}>
@@ -232,20 +247,25 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
               Matched Hardware
             </span>
             <p className="text-sm text-slate-900 font-medium leading-snug">
-              {match.label}
+              {displayLabel}
             </p>
           </div>
         </div>
         <a
-          href={searchUrl}
+          href={targetUrl}
           target="_blank"
           rel={AMAZON_LINK_REL}
           className="inline-flex items-center justify-center gap-1.5 shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3.5 py-2 rounded-lg text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
-          <span>{match.buttonText}</span>
+          <span>{buttonLabel}</span>
           <ExternalLink className="w-3.5 h-3.5 " />
         </a>
       </div>
+      {productPick && (
+        <p className="text-xs text-slate-600">
+          {PRODUCT_PICK_SELECTION_NOTE}
+        </p>
+      )}
       <p className="text-xs text-slate-600">
         {AMAZON_DISCLOSURE_TEXT}
       </p>
