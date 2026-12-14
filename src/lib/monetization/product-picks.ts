@@ -244,10 +244,29 @@ export function getAmazonProductUrl(
   return `https://www.amazon.com/dp/${encodeURIComponent(asin)}?tag=${tag}`;
 }
 
+function pickSmallestQualifying(
+  category: ProductCategory,
+  getRating: (pick: ProductPick) => number | undefined,
+  requiredValue: number
+): ProductPick | null {
+  const candidates = PRODUCT_PICKS.filter((p) => {
+    if (p.category !== category) return false;
+    const rating = getRating(p);
+    return (
+      typeof rating === "number" &&
+      Number.isFinite(rating) &&
+      rating >= requiredValue
+    );
+  });
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => (getRating(a) ?? 0) - (getRating(b) ?? 0));
+  return candidates[0];
+}
+
 /**
- * Selects a result-matched ProductPick for the given calculator slug and
- * calculated numeric output, or returns null when no verified class fits
- * (caller should fall back to the existing Amazon search link).
+ * Selects the smallest verified ProductPick whose rating meets or exceeds the
+ * calculated requirement, or returns null when no verified product is large
+ * enough (caller falls back to the existing Amazon search link).
  */
 export function matchProductPickForResult(
   slug: string | undefined,
@@ -260,89 +279,31 @@ export function matchProductPickForResult(
 
   switch (slug) {
     case "generator-size-calculator":
-    case "generator-fuel-consumption-calculator": {
-      if (value <= 2500) {
-        return (
-          PRODUCT_PICKS.find(
-            (p) => p.category === "generator" && p.sizeClass === "2,000 to 2,500 W"
-          ) ?? null
-        );
-      }
-      if (value <= 4500) {
-        return (
-          PRODUCT_PICKS.find(
-            (p) => p.category === "generator" && p.sizeClass === "3,500 to 4,500 W"
-          ) ?? null
-        );
-      }
-      if (value <= 7500) {
-        if (value <= 6250) {
-          return (
-            PRODUCT_PICKS.find((p) => p.id === "gen-champion-100519") ??
-            PRODUCT_PICKS.find(
-              (p) => p.category === "generator" && p.sizeClass === "5,000 to 7,500 W"
-            ) ??
-            null
-          );
-        }
-        return (
-          PRODUCT_PICKS.find((p) => p.id === "gen-westinghouse-wgen7500c") ??
-          PRODUCT_PICKS.find(
-            (p) => p.category === "generator" && p.sizeClass === "5,000 to 7,500 W"
-          ) ??
-          null
-        );
-      }
-      return (
-        PRODUCT_PICKS.find(
-          (p) => p.category === "generator" && p.sizeClass === "9,000 W and up"
-        ) ?? null
+    case "generator-fuel-consumption-calculator":
+      return pickSmallestQualifying(
+        "generator",
+        (p) => p.ratedRunningWatts,
+        value
       );
-    }
 
     case "battery-capacity-calculator":
-    case "solar-battery-calculator": {
-      if (value <= 150) {
-        return (
-          PRODUCT_PICKS.find(
-            (p) => p.category === "lifepo4_battery" && p.sizeClass === "100 Ah"
-          ) ?? null
-        );
-      }
-      if (value <= 300) {
-        return (
-          PRODUCT_PICKS.find(
-            (p) => p.category === "lifepo4_battery" && p.sizeClass === "200 Ah"
-          ) ?? null
-        );
-      }
-      return null;
-    }
-
-    case "ups-battery-backup-calculator": {
-      let sizeClass: string | null = null;
-      if (value <= 1000) sizeClass = "500 to 1,000 Wh";
-      else if (value <= 2000) sizeClass = "1,000 to 2,000 Wh";
-      else sizeClass = "2,000 Wh and up";
-      return (
-        PRODUCT_PICKS.find(
-          (p) => p.category === "power_station" && p.sizeClass === sizeClass
-        ) ?? null
+    case "solar-battery-calculator":
+      return pickSmallestQualifying(
+        "lifepo4_battery",
+        (p) => p.capacityAh,
+        value
       );
-    }
 
-    case "solar-charge-controller-calculator": {
+    case "ups-battery-backup-calculator":
+      return pickSmallestQualifying("power_station", (p) => p.capacityWh, value);
+
+    case "solar-charge-controller-calculator":
       if (options?.controllerType === "pwm") return null;
-      let sizeClass: string | null = null;
-      if (value <= 30) sizeClass = "30 A";
-      else if (value <= 45) sizeClass = "40 A";
-      else sizeClass = "60 A";
-      return (
-        PRODUCT_PICKS.find(
-          (p) => p.category === "mppt_controller" && p.sizeClass === sizeClass
-        ) ?? null
+      return pickSmallestQualifying(
+        "mppt_controller",
+        (p) => p.ratedAmps,
+        value
       );
-    }
 
     default:
       return null;
