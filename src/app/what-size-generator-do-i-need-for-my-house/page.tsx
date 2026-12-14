@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     url: "https://calcmypower.com/what-size-generator-do-i-need-for-my-house",
     type: "article",
     publishedTime: "2026-09-27T08:00:00Z",
-    modifiedTime: "2026-12-13T00:00:00Z",
+    modifiedTime: "2026-12-14T00:00:00Z",
     images: [
       {
         url: "https://calcmypower.com/images/articles/standby-generator-home-installation.webp",
@@ -79,7 +79,7 @@ export default function GeneratorSizingGuidePage() {
       "Determine the right generator size for your house. Compare essential vs whole-home wattage, calculate motor surge inrush, and avoid square-footage sizing traps.",
     url: "https://calcmypower.com/what-size-generator-do-i-need-for-my-house",
     datePublished: "2026-09-27T08:00:00Z",
-    dateModified: "2026-12-13T00:00:00Z",
+    dateModified: "2026-12-14T00:00:00Z",
     images: [
       "https://calcmypower.com/images/articles/standby-generator-home-installation.webp",
       "https://calcmypower.com/images/articles/portable-generator-outdoor-safety.webp",
@@ -166,7 +166,7 @@ export default function GeneratorSizingGuidePage() {
                 <span className="text-slate-400">•</span>
                 <ArticleDateByline
                   datePublished="2026-09-27"
-                  lastModified="2026-12-13"
+                  lastModified="2026-12-14"
                   codeStandard="NFPA 70 (NEC) & NFPA 110"
                 />
               </div>
@@ -442,7 +442,7 @@ export default function GeneratorSizingGuidePage() {
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Water supply</td>
                       <td className="p-3">City water, none</td>
-                      <td className="p-3">Well pump, 1,500 W running, 3,500 W starting</td>
+                      <td className="p-3">Well pump (1/2 HP, 240V), 1,000 W running, 2,500 W starting</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Cooking</td>

@@ -553,7 +553,7 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     primaryKeyword: "what size generator do i need for my house",
     readingTime: "11 min read",
     datePublished: "2026-09-27",
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-14",
     heroImage: "/images/articles/standby-generator-home-installation.webp",
     relatedCalculatorPaths: [
       '/generator-size-calculator',
