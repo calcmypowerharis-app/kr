@@ -15,9 +15,9 @@ import { ArticleDateByline } from "@/components/article/ArticleDateByline";
 import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 
 export const metadata: Metadata = {
-  title: "What Is a Watt-Hour (Wh)? Watts vs Wh Guide",
+  title: "What Is a Watt-Hour? Wh vs W vs kWh Guide",
   description:
-    "A 100W laptop charger running 3 hours uses 300 Wh; a 50W CPAP for 8 hours uses 400 Wh. Free watts vs watt-hours guide.",
+    "A watt-hour (Wh) is 1 watt used for 1 hour (100W x 3h = 300 Wh). See W vs Wh vs kWh examples, then calculate appliance energy use and battery runtime free.",
   alternates: {
     canonical: "https://calcmypower.com/what-is-a-watt-hour",
   },
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "What Is a Watt-Hour (Wh)? Watts vs Wh Guide | CalcMyPower",
+    title: "What Is a Watt-Hour? Wh vs W vs kWh Guide | CalcMyPower",
     description:
-      "A 100W laptop charger running 3 hours uses 300 Wh; a 50W CPAP for 8 hours uses 400 Wh. Free watts vs watt-hours guide.",
+      "A watt-hour (Wh) is 1 watt used for 1 hour (100W x 3h = 300 Wh). See W vs Wh vs kWh examples, then calculate appliance energy use and battery runtime free.",
     url: "https://calcmypower.com/what-is-a-watt-hour",
     type: "article",
     publishedTime: "2026-09-28T00:00:00Z",
-    modifiedTime: "2026-09-28T00:00:00Z",
+    modifiedTime: "2026-12-14T00:00:00Z",
     images: [
       {
         url: "https://calcmypower.com/images/articles/watt-hour-energy-monitor.webp",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What Is a Watt-Hour (Wh)? Watts vs Wh Guide | CalcMyPower",
+    title: "What Is a Watt-Hour? Wh vs W vs kWh Guide | CalcMyPower",
     description:
-      "A 100W laptop charger running 3 hours uses 300 Wh; a 50W CPAP for 8 hours uses 400 Wh. Free watts vs watt-hours guide.",
+      "A watt-hour (Wh) is 1 watt used for 1 hour (100W x 3h = 300 Wh). See W vs Wh vs kWh examples, then calculate appliance energy use and battery runtime free.",
     images: [
       "https://calcmypower.com/images/articles/watt-hour-energy-monitor.webp",
     ],
@@ -117,10 +117,10 @@ export default function WattHoursExplainedPage() {
   const articleSchema = generateArticleSchema({
     headline: "What Is a Watt-Hour (Wh)? Watts vs. Watt-Hours Explained",
     description:
-      "Understand what a Watt-hour (Wh) measures, the difference between Watts and Watt-hours, how to convert Ah to Wh, and how energy determines battery runtime.",
+      "A watt-hour (Wh) is 1 watt used for 1 hour (100W x 3h = 300 Wh). See W vs Wh vs kWh examples, then calculate appliance energy use and battery runtime free.",
     url: "https://calcmypower.com/what-is-a-watt-hour",
     datePublished: "2026-09-28T00:00:00Z",
-    dateModified: "2026-09-28T00:00:00Z",
+    dateModified: "2026-12-14T00:00:00Z",
     images: [
       "https://calcmypower.com/images/articles/watt-hour-energy-monitor.webp",
     ],
@@ -200,7 +200,7 @@ export default function WattHoursExplainedPage() {
                 <span className="text-slate-400">•</span>
                 <ArticleDateByline
                   datePublished="2026-09-28"
-                  lastModified="2026-09-28"
+                  lastModified="2026-12-14"
                   codeStandard="NFPA 70 (NEC) & IEEE Std 485"
                 />
               </div>
@@ -268,6 +268,22 @@ export default function WattHoursExplainedPage() {
                 <li>A <strong>100-Watt</strong> laptop charger running for <strong>3 hours</strong> consumes <strong>300 Watt-hours</strong> (100W × 3h = 300Wh).</li>
                 <li>A <strong>1,200-Watt</strong> portable microwave running for <strong>5 minutes</strong> (0.0833 hours) consumes <strong>100 Watt-hours</strong> (1,200W × 0.0833h = 100Wh).</li>
               </ul>
+
+              <p>
+                To total daily Wh across multiple devices, use our{" "}
+                <Link href="/electricity-use-calculator" className="text-blue-600 font-semibold hover:underline">
+                  electricity usage calculator
+                </Link>
+                , or size a backup bank with the{" "}
+                <Link href="/battery-capacity-calculator" className="text-blue-600 font-semibold hover:underline">
+                  battery capacity calculator
+                </Link>{" "}
+                and{" "}
+                <Link href="/ups-battery-backup-calculator" className="text-blue-600 font-semibold hover:underline">
+                  UPS battery backup calculator
+                </Link>
+                .
+              </p>
             </section>
 
             {/* Section 2: Watts vs Watt-Hours */}
