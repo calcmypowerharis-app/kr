@@ -11,10 +11,11 @@ describe("Result-Matched Product Picks (Task F)", () => {
     expect(PRODUCT_PICKS_ENABLED).toBe(false);
   });
 
-  it("ensures every product pick has an ASIN, specSourceUrl, specCheckedDate, and no prices", () => {
+  it("ensures every product pick has an ASIN, verifiedTitle, specSourceUrl, specCheckedDate, and no prices", () => {
     expect(PRODUCT_PICKS.length).toBeGreaterThanOrEqual(10);
     for (const pick of PRODUCT_PICKS) {
       expect(pick.asin).toMatch(/^[A-Z0-9]{10}$/);
+      expect(pick.verifiedTitle.trim().length).toBeGreaterThan(10);
       expect(pick.specSourceUrl.startsWith("https://")).toBe(true);
       expect(pick.specCheckedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(pick.specSummary).not.toMatch(/\$\d/);
@@ -23,7 +24,7 @@ describe("Result-Matched Product Picks (Task F)", () => {
     }
   });
 
-  it("matches generator size boundaries and falls back when a class has no verified ASIN", () => {
+  it("matches generator size boundaries including both ends of the 5,000 to 7,500 W class", () => {
     expect(matchProductPickForResult("generator-size-calculator", 2000)?.sizeClass).toBe(
       "2,000 to 2,500 W"
     );
@@ -36,8 +37,21 @@ describe("Result-Matched Product Picks (Task F)", () => {
     expect(matchProductPickForResult("generator-size-calculator", 4500)?.sizeClass).toBe(
       "3,500 to 4,500 W"
     );
-    // 5,000-7,500 W currently has no verified ASIN -> returns null (search fallback)
-    expect(matchProductPickForResult("generator-size-calculator", 5188)).toBeNull();
+    expect(matchProductPickForResult("generator-size-calculator", 5000)?.id).toBe(
+      "gen-champion-100519"
+    );
+    expect(matchProductPickForResult("generator-size-calculator", 5188)?.id).toBe(
+      "gen-champion-100519"
+    );
+    expect(matchProductPickForResult("generator-size-calculator", 6250)?.id).toBe(
+      "gen-champion-100519"
+    );
+    expect(matchProductPickForResult("generator-size-calculator", 6500)?.id).toBe(
+      "gen-westinghouse-wgen7500c"
+    );
+    expect(matchProductPickForResult("generator-size-calculator", 7500)?.id).toBe(
+      "gen-westinghouse-wgen7500c"
+    );
     expect(matchProductPickForResult("generator-size-calculator", 9500)?.sizeClass).toBe(
       "9,000 W and up"
     );
@@ -48,15 +62,12 @@ describe("Result-Matched Product Picks (Task F)", () => {
     expect(matchProductPickForResult("battery-capacity-calculator", 200)?.capacityAh).toBe(200);
     expect(matchProductPickForResult("battery-capacity-calculator", 500)).toBeNull();
 
-    expect(matchProductPickForResult("ups-battery-backup-calculator", 600)?.sizeClass).toBe(
-      "500 to 1,000 Wh"
-    );
+    // Discontinued power station classes fall back to Amazon search (null)
+    expect(matchProductPickForResult("ups-battery-backup-calculator", 600)).toBeNull();
     expect(matchProductPickForResult("ups-battery-backup-calculator", 1200)?.sizeClass).toBe(
       "1,000 to 2,000 Wh"
     );
-    expect(matchProductPickForResult("ups-battery-backup-calculator", 2500)?.sizeClass).toBe(
-      "2,000 Wh and up"
-    );
+    expect(matchProductPickForResult("ups-battery-backup-calculator", 2500)).toBeNull();
 
     expect(
       matchProductPickForResult("solar-charge-controller-calculator", 30, {

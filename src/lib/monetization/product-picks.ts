@@ -21,6 +21,7 @@ export interface ProductPick {
   category: ProductCategory;
   sizeClass: string;
   asin: string;
+  verifiedTitle: string;
   brand: string;
   model: string;
   ratedRunningWatts?: number;
@@ -41,31 +42,70 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "generator",
     sizeClass: "2,000 to 2,500 W",
     asin: "B08L47G374",
+    verifiedTitle:
+      "Champion Power Equipment 2500-Watt Ultralight Portable Inverter Generator with Quiet Technology",
     brand: "Champion Power Equipment",
     model: "200951 2500W Ultralight Inverter",
     ratedRunningWatts: 1850,
     surgeWatts: 2500,
     outputVoltage: "120V AC",
     fuelOrChemistry: "Gasoline",
-    specSummary: "1,850W running / 2,500W starting, 120V, Gasoline",
+    specSummary: "1,850W running / 2,500W starting, 120V AC, Gasoline",
     specSourceUrl:
-      "https://www.championpowerequipment.com/product/200951-2500w-inverter-generator/",
+      "https://www.championpowerequipment.com/wp-content/uploads/2020/11/200951-om-english.pdf",
     specCheckedDate: "2026-12-14",
   },
   {
-    id: "gen-westinghouse-igen4500dfc",
+    id: "gen-westinghouse-igen5000dfc",
     category: "generator",
     sizeClass: "3,500 to 4,500 W",
     asin: "B099KSY4XG",
+    verifiedTitle:
+      "Westinghouse 5000 Peak Watt Super Quiet Dual Fuel Portable Inverter Generator, Remote Electric Start, Gas & Propane Powered, RV Ready, CO Sensor, Parallel Capable",
     brand: "Westinghouse",
-    model: "iGen4500DFc Dual Fuel Inverter",
-    ratedRunningWatts: 3700,
-    surgeWatts: 4500,
+    model: "iGen5000DFc Dual Fuel Inverter",
+    ratedRunningWatts: 3900,
+    surgeWatts: 5000,
     outputVoltage: "120V AC (TT-30R)",
     fuelOrChemistry: "Dual Fuel (Gasoline / Propane)",
-    specSummary: "3,700W running / 4,500W peak, 120V TT-30R, Dual Fuel",
+    specSummary: "3,900W rated / 5,000W peak (gas), 120V TT-30R, Dual Fuel",
     specSourceUrl:
-      "https://westinghouseoutdoorpower.com/products/igen4500dfc-inverter-generator-dual-fuel-with-co-sensor",
+      "https://westinghouse.com/products/igen5000dfc-inverter-generator-dual-fuel-with-co-sensor",
+    specCheckedDate: "2026-12-14",
+  },
+  {
+    id: "gen-champion-100519",
+    category: "generator",
+    sizeClass: "5,000 to 7,500 W",
+    asin: "B0BD418LZ3",
+    verifiedTitle:
+      "Champion Power Equipment 100519 6250-Watt Open Frame Inverter with Quiet Technology & Champion Weather-Resistant Storage Cover for 4800-11,500-Watt Portable Generators",
+    brand: "Champion Power Equipment",
+    model: "100519 6250W Open Frame Inverter (with Storage Cover)",
+    ratedRunningWatts: 5000,
+    surgeWatts: 6250,
+    outputVoltage: "120V/240V AC (L14-30R)",
+    fuelOrChemistry: "Gasoline",
+    specSummary: "5,000W running / 6,250W starting, 120V/240V L14-30R, Gasoline",
+    specSourceUrl:
+      "https://www.championpowerequipment.com/wp-content/uploads/2018/08/100519-om-english.pdf",
+    specCheckedDate: "2026-12-14",
+  },
+  {
+    id: "gen-westinghouse-wgen7500c",
+    category: "generator",
+    sizeClass: "5,000 to 7,500 W",
+    asin: "B0HMDCM7QC",
+    verifiedTitle: "Westinghouse WGen7500c 9500 Peak Watt Portable Generators.",
+    brand: "Westinghouse",
+    model: "WGen7500c Portable Generator",
+    ratedRunningWatts: 7500,
+    surgeWatts: 9500,
+    outputVoltage: "120V/240V AC (L14-30R)",
+    fuelOrChemistry: "Gasoline",
+    specSummary: "7,500W running / 9,500W peak, 120V/240V L14-30R, Gasoline",
+    specSourceUrl:
+      "https://westinghouse.com/products/wgen7500c-generator-with-co-sensor",
     specCheckedDate: "2026-12-14",
   },
   {
@@ -73,32 +113,17 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "generator",
     sizeClass: "9,000 W and up",
     asin: "B07Q1DLKBG",
+    verifiedTitle:
+      "Westinghouse 12500 Watt Dual Fuel Home Backup Portable Generator, Remote Electric Start, Transfer Switch Ready, Gas and Propane Powered",
     brand: "Westinghouse",
     model: "WGen9500DF Dual Fuel Portable",
     ratedRunningWatts: 9500,
     surgeWatts: 12500,
     outputVoltage: "120V/240V AC (L14-30R & 14-50R)",
     fuelOrChemistry: "Dual Fuel (Gasoline / Propane)",
-    specSummary: "9,500W running / 12,500W peak, 120V/240V, Dual Fuel",
+    specSummary: "9,500W running / 12,500W peak, 120V/240V L14-30R & 14-50R, Dual Fuel",
     specSourceUrl:
-      "https://westinghouseoutdoorpower.com/products/wgen9500df-dual-fuel-portable-generator",
-    specCheckedDate: "2026-12-14",
-  },
-  {
-    id: "ps-jackery-500",
-    category: "power_station",
-    sizeClass: "500 to 1,000 Wh",
-    asin: "B07SM5HBK1",
-    brand: "Jackery",
-    model: "Explorer 500",
-    ratedRunningWatts: 500,
-    surgeWatts: 1000,
-    capacityWh: 518,
-    outputVoltage: "120V AC / 12V DC",
-    fuelOrChemistry: "Lithium-ion (NMC)",
-    specSummary: "518 Wh, 500W AC (1,000W surge), 120V",
-    specSourceUrl:
-      "https://www.jackery.com/products/explorer-500w-portable-power-station",
+      "https://westinghouse.com/products/wgen9500df-generator-dual-fuel",
     specCheckedDate: "2026-12-14",
   },
   {
@@ -106,33 +131,17 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "power_station",
     sizeClass: "1,000 to 2,000 Wh",
     asin: "B0D7PPG25F",
+    verifiedTitle:
+      "Jackery Explorer 1000 v2 Portable Power Station, 1024Wh LiFePO4 Battery",
     brand: "Jackery",
     model: "Explorer 1000 v2",
     ratedRunningWatts: 1500,
-    surgeWatts: 3000,
-    capacityWh: 1070,
+    capacityWh: 1024,
     outputVoltage: "120V AC / 12V DC",
     fuelOrChemistry: "LiFePO4",
-    specSummary: "1,070 Wh, 1,500W AC (3,000W surge), LiFePO4",
+    specSummary: "1,024 Wh, 1,500W AC output, LiFePO4",
     specSourceUrl:
       "https://www.jackery.com/products/jackery-explorer-1000-v2",
-    specCheckedDate: "2026-12-14",
-  },
-  {
-    id: "ps-jackery-2000-plus",
-    category: "power_station",
-    sizeClass: "2,000 Wh and up",
-    asin: "B0C6DHK68Q",
-    brand: "Jackery",
-    model: "Explorer 2000 Plus",
-    ratedRunningWatts: 3000,
-    surgeWatts: 6000,
-    capacityWh: 2042.8,
-    outputVoltage: "120V AC / 12V DC",
-    fuelOrChemistry: "LiFePO4",
-    specSummary: "2,042.8 Wh, 3,000W AC (6,000W surge), LiFePO4",
-    specSourceUrl:
-      "https://www.jackery.com/products/jackery-explorer-2000-plus",
     specCheckedDate: "2026-12-14",
   },
   {
@@ -140,15 +149,17 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "lifepo4_battery",
     sizeClass: "100 Ah",
     asin: "B084DB36KW",
+    verifiedTitle:
+      "LiTime 12V 100Ah Group 31 LiFePO4 Deep Cycle Battery for RV Marine Solar",
     brand: "LiTime",
-    model: "12V 100Ah LiFePO4 (100A BMS)",
+    model: "12V 100Ah Group 31 LiFePO4 (100A BMS)",
     capacityWh: 1280,
     capacityAh: 100,
     outputVoltage: "12.8V DC",
     fuelOrChemistry: "LiFePO4",
-    specSummary: "12.8V 100Ah (1,280 Wh), 100A BMS, LiFePO4",
+    specSummary: "12.8V 100Ah (1,280 Wh), 100A BMS, Group 31 LiFePO4",
     specSourceUrl:
-      "https://www.litime.com/products/litime-12v-100ah-lifepo4-battery",
+      "https://www.litime.com/products/litime-12v-100ah-lithium-lifepo4-battery",
     specCheckedDate: "2026-12-14",
   },
   {
@@ -156,15 +167,17 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "lifepo4_battery",
     sizeClass: "200 Ah",
     asin: "B0DG2RHMC4",
+    verifiedTitle:
+      "Litime 12V 200Ah Mini Lithium LiFePO4 Bluetooth Battery for RV Solar Marine",
     brand: "LiTime",
-    model: "12V 200Ah Mini Bluetooth LiFePO4 (200A BMS)",
+    model: "12V 200Ah Xtra Mini Bluetooth LiFePO4 (200A BMS)",
     capacityWh: 2560,
     capacityAh: 200,
     outputVoltage: "12.8V DC",
     fuelOrChemistry: "LiFePO4",
-    specSummary: "12.8V 200Ah (2,560 Wh), 200A BMS, LiFePO4",
+    specSummary: "12.8V 200Ah (2,560 Wh), 200A BMS, Bluetooth LiFePO4",
     specSourceUrl:
-      "https://www.litime.com/products/litime-12v-200ah-mini-bluetooth-lifepo4-battery",
+      "https://www.litime.com/products/12v-200ah-xtra-mini-rv-lithium-battery",
     specCheckedDate: "2026-12-14",
   },
   {
@@ -172,6 +185,8 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "mppt_controller",
     sizeClass: "30 A",
     asin: "B073ZJ3L13",
+    verifiedTitle:
+      "Victron Energy SmartSolar MPPT 100V 30 amp 12/24-Volt Solar Charge Controller (Bluetooth)",
     brand: "Victron Energy",
     model: "SmartSolar MPPT 100/30",
     ratedAmps: 30,
@@ -187,6 +202,8 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "mppt_controller",
     sizeClass: "40 A",
     asin: "B073ZJ43L1",
+    verifiedTitle:
+      "Victron Energy SmartSolar MPPT Solar Charge Controller 100V, 50A, 12/24V",
     brand: "Victron Energy",
     model: "SmartSolar MPPT 100/50",
     ratedAmps: 50,
@@ -202,6 +219,8 @@ export const PRODUCT_PICKS: ProductPick[] = [
     category: "mppt_controller",
     sizeClass: "60 A",
     asin: "B09KJ33MFS",
+    verifiedTitle:
+      "Victron Energy SmartSolar MPPT Tr Charge Controller 150V, 60A, 12/24/36/48V",
     brand: "Victron Energy",
     model: "SmartSolar MPPT 150/60-Tr",
     ratedAmps: 60,
@@ -242,15 +261,41 @@ export function matchProductPickForResult(
   switch (slug) {
     case "generator-size-calculator":
     case "generator-fuel-consumption-calculator": {
-      let sizeClass: string | null = null;
-      if (value <= 2500) sizeClass = "2,000 to 2,500 W";
-      else if (value <= 4500) sizeClass = "3,500 to 4,500 W";
-      else if (value <= 7500) sizeClass = "5,000 to 7,500 W";
-      else sizeClass = "9,000 W and up";
-
+      if (value <= 2500) {
+        return (
+          PRODUCT_PICKS.find(
+            (p) => p.category === "generator" && p.sizeClass === "2,000 to 2,500 W"
+          ) ?? null
+        );
+      }
+      if (value <= 4500) {
+        return (
+          PRODUCT_PICKS.find(
+            (p) => p.category === "generator" && p.sizeClass === "3,500 to 4,500 W"
+          ) ?? null
+        );
+      }
+      if (value <= 7500) {
+        if (value <= 6250) {
+          return (
+            PRODUCT_PICKS.find((p) => p.id === "gen-champion-100519") ??
+            PRODUCT_PICKS.find(
+              (p) => p.category === "generator" && p.sizeClass === "5,000 to 7,500 W"
+            ) ??
+            null
+          );
+        }
+        return (
+          PRODUCT_PICKS.find((p) => p.id === "gen-westinghouse-wgen7500c") ??
+          PRODUCT_PICKS.find(
+            (p) => p.category === "generator" && p.sizeClass === "5,000 to 7,500 W"
+          ) ??
+          null
+        );
+      }
       return (
         PRODUCT_PICKS.find(
-          (p) => p.category === "generator" && p.sizeClass === sizeClass
+          (p) => p.category === "generator" && p.sizeClass === "9,000 W and up"
         ) ?? null
       );
     }
@@ -275,7 +320,6 @@ export function matchProductPickForResult(
     }
 
     case "ups-battery-backup-calculator": {
-      // value in Wh
       let sizeClass: string | null = null;
       if (value <= 1000) sizeClass = "500 to 1,000 Wh";
       else if (value <= 2000) sizeClass = "1,000 to 2,000 Wh";
