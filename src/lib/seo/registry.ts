@@ -855,7 +855,7 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
 ];
 
 export interface CoreRouteRegistryEntry {
-  path: "/" | "/calculators" | "/privacy" | "/terms" | "/about" | "/contact" | "/embed";
+  path: "/" | "/calculators" | "/privacy" | "/terms" | "/about" | "/contact";
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -869,7 +869,7 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "CalcMyPower | Power, Energy & Electrical Calculators",
     metaDescription:
       "15 free power calculators - generator sizing, battery backup, solar PV and watts to amps, with worked examples and NEC rules. No sign-up.",
-    lastModified: "2026-09-28",
+    lastModified: "2026-12-13",
   },
   {
     path: "/calculators",
@@ -877,7 +877,7 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "Electrical & Power Calculators Directory",
     metaDescription:
       "15 free calculators - generator sizing, battery backup, solar PV and amps/watts conversions, each with worked examples and NEC rules.",
-    lastModified: "2026-09-28",
+    lastModified: "2026-12-13",
   },
   {
     path: "/privacy",
@@ -909,14 +909,6 @@ export const CORE_ROUTE_REGISTRY: CoreRouteRegistryEntry[] = [
     metaTitle: "Contact Us: Support & Editorial Inquiries",
     metaDescription:
       "Contact the CalcMyPower engineering and publishing team for technical feedback, formula suggestions, errata corrections, or editorial inquiries.",
-    lastModified: "2026-12-13",
-  },
-  {
-    path: "/embed",
-    title: "Embed Generator Size Calculator Widget",
-    metaTitle: "Embed Generator Size Calculator Widget",
-    metaDescription:
-      "Embed the free CalcMyPower generator size calculator on your solar, RV, or home backup blog with a single iframe snippet.",
     lastModified: "2026-12-13",
   },
 ];

@@ -53,6 +53,8 @@ describe("CalcMyPower SEO Foundation Guardrails", () => {
         if (!entry.isDirectory()) continue;
         const pagePath = path.join(APP_DIR, entry.name, "page.tsx");
         if (fs.existsSync(pagePath)) {
+          const content = fs.readFileSync(pagePath, "utf8");
+          if (/index:\s*false/.test(content)) continue;
           discoveredRoutes.push(`/${entry.name}`);
         }
       }
@@ -70,6 +72,20 @@ describe("CalcMyPower SEO Foundation Guardrails", () => {
       const sitemapUrls = sitemapEntries.map((e) => e.url);
 
       expect(sitemapEntries.length).toBe(indexablePaths.length);
+
+      for (const entry of sitemapEntries) {
+        const rel = entry.url.replace("https://calcmypower.com", "") || "/";
+        const pagePath =
+          rel === "/"
+            ? path.join(APP_DIR, "page.tsx")
+            : path.join(APP_DIR, rel.slice(1), "page.tsx");
+        expect(fs.existsSync(pagePath)).toBe(true);
+        const content = fs.readFileSync(pagePath, "utf8");
+        expect(
+          /index:\s*false/.test(content),
+          `Sitemap URL ${entry.url} has robots index: false`
+        ).toBe(false);
+      }
 
       for (const routePath of indexablePaths) {
         const expectedUrl =
@@ -377,7 +393,7 @@ describe("CalcMyPower SEO Foundation Guardrails", () => {
     const allFiles = getAllSourceFiles(SRC_DIR);
 
     it("verifies all internal href=\"/...\" links resolve to valid registered routes", () => {
-      const validPaths = new Set(indexablePaths);
+      const validPaths = new Set([...indexablePaths, "/embed"]);
 
       for (const file of allFiles) {
         const content = fs.readFileSync(file, "utf8");
@@ -484,7 +500,6 @@ describe("CalcMyPower SEO Foundation Guardrails", () => {
         "/terms",
         "/about",
         "/contact",
-        "/embed",
       ]);
     });
   });

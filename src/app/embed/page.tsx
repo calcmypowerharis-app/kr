@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: "https://calcmypower.com/embed",
   },
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 };

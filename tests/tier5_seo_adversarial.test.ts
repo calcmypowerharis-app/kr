@@ -420,8 +420,8 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
             });
           }
 
-          // 5. Check route existence in registry
-          if (!registeredPathSet.has(pathname)) {
+          // 5. Check route existence in registry (allow intentional noindex /embed page)
+          if (!registeredPathSet.has(pathname) && pathname !== "/embed") {
             violations.push({
               file: path.relative(process.cwd(), file),
               link: rawHref,
@@ -591,10 +591,10 @@ describe("Tier 5 Adversarial SEO Hardening Suite", () => {
       ])
     );
 
-    it("verifies sitemap returns exactly 33 unique canonical URLs", () => {
-      expect(sitemapEntries.length).toBe(33);
+    it("verifies sitemap returns exactly 32 unique canonical URLs", () => {
+      expect(sitemapEntries.length).toBe(32);
       const urlSet = new Set(sitemapEntries.map((e) => e.url));
-      expect(urlSet.size).toBe(33);
+      expect(urlSet.size).toBe(32);
     });
 
     it.each(indexablePaths)(
