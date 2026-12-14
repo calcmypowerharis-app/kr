@@ -229,6 +229,13 @@ Routine commit and push are considered part of normal execution for an explicitl
 
 Separate human approval is NOT required for ordinary commits and pushes of verified task-related changes.
 
+### 16. TABLE-FIRST REPLY FORMAT WITH IMPACT
+
+Always present replies, reviews, audits, and final reports in clean Markdown table format so the user can scan them quickly.
+- Every primary summary table MUST include an **Impact** column explaining the practical effect, risk reduction, or user/SEO outcome of each item.
+- Keep surrounding prose to 1 or 2 short lines max (only when context or a direct question is needed).
+- Avoid long bullet-point walls when a structured table (e.g., `Item / Area | Status / Change | Impact`) communicates the same facts more cleanly.
+
 However, explicit Lead approval remains mandatory for:
 
 - Production deployment when it is not an automatic consequence of the approved Git push.

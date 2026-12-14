@@ -2,14 +2,14 @@
 
 > **Antigravity Zero-Truncation Architecture Notice:**
 > Antigravity enforces a strict per-file rulebook ceiling of 24,000 bytes (24 KB). Any monolithic rule file exceeding this limit is silently truncated at runtime.
-> To guarantee **100% zero-truncation rule loading**, the complete CalcMyPower operating rulebook is organized into 8 domain-specific category modules under `.agents/rules/`.
+> To guarantee **100% zero-truncation rule loading**, the complete CalcMyPower operating rulebook is organized into 9 domain-specific category modules under `.agents/rules/`.
 > Every rule file is strictly under 22,000 bytes. This root file provides executive core guardrails and the Master Navigation Table.
 
 ---
 
 ## Master Rulebook Navigation Table
 
-The authoritative, full-text rules (Rules 1 through 29) are modularized across 8 category files in `.agents/rules/`:
+The authoritative, full-text rules (Rules 1 through 30) are modularized across 9 category files in `.agents/rules/`:
 
 | Rule # | Rule Title | Category Domain File | Scope / Focus |
 | :---: | :--- | :--- | :--- |
@@ -42,6 +42,7 @@ The authoritative, full-text rules (Rules 1 through 29) are modularized across 8
 | **27** | Autonomous Execution & Final-Report-Only Standard | `.agents/rules/07_autonomous_execution_quality_gates.md` | End-to-end execution, no routine questions, stop only on blockers |
 | **28** | Article Image Context & Non-Repetition Standard | `.agents/rules/05_design_system_and_images.md` | Unique visual per article, descriptive alt text, context match |
 | **29** | Automated Quality Gates & Scenario Single Source of Truth | `.agents/rules/07_autonomous_execution_quality_gates.md` | Multi-gate CI automation, single scenario truth, live verification |
+| **30** | Monetization Integrity & White-Hat Growth | `.agents/rules/08_monetization_integrity.md` | No fake reviews or testing claims, no bought links, no typed prices, disclosure, result-matched products |
 
 ---
 
@@ -77,6 +78,7 @@ The authoritative, full-text rules (Rules 1 through 29) are modularized across 8
 - Do NOT pause for routine questions, intermediate acknowledgments, or trivial confirmations.
 - Stop only for genuine technical blockers, critical security risks, destructive actions, or explicit lead approval gates.
 - Deliver work via a concise, structured Final Report covering exact changes, test passes, build verification, and deployment status.
+- **Table-First Reply Format (with Impact):** Always present replies, reviews, and status reports in clean Markdown table format with an explicit **Impact** column (what each item changes, prevents, or achieves), keeping surrounding prose minimal for fast scanning.
 
 ### 6. Definition of Done (Rule 19 & Rule 29)
 A task is DONE only when all eight quality gates pass:
@@ -133,6 +135,7 @@ A task is DONE only when all eight quality gates pass:
   - Never disable TLS verification (`-k`, `CERT_NONE`) in tests, scripts, or production probes.
   - Never treat `robots.txt` as authentication, authorization, or an access-control mechanism.
   - Never paste or extract GitHub credentials or tokens into prompts, scripts, or repository files.
+  - Never publish fake reviews, ratings or testing claims, never buy links, and never type Amazon prices by hand (Rule 30; one shared Amazon account covers two sites).
 
 ---
 
@@ -147,3 +150,4 @@ For complete verbatim text and detailed sub-rules, consult the domain files:
 - `.agents/rules/05_design_system_and_images.md` (Rules 13, 14, 25, 28)
 - `.agents/rules/06_architecture_devops_git.md` (Rules 15, 16, 17, 18, 23)
 - `.agents/rules/07_autonomous_execution_quality_gates.md` (Rules 27, 29)
+- `.agents/rules/08_monetization_integrity.md` (Rule 30)
