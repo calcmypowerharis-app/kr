@@ -130,14 +130,14 @@ describe("Result-Matched Product Picks (Task F)", () => {
       })?.id
     ).toBe("gen-westinghouse-igen5000dfc");
 
-    // 3. generator 5,188 W without 240V -> Westinghouse WGen7500c
-    expect(
-      matchProductPickForResult({
-        kind: "generator",
-        planningWatts: asWatts(5188),
-        needs240V: false,
-      })?.id
-    ).toBe("gen-westinghouse-wgen7500c");
+    // 3. generator 5,188 W without 240V -> Westinghouse WGen9500DF (after WGen7500c removal)
+    const rvPick = matchProductPickForResult({
+      kind: "generator",
+      planningWatts: asWatts(5188),
+      needs240V: false,
+    });
+    expect(rvPick?.id).toBe("gen-westinghouse-wgen9500df");
+    expect(rvPick?.ratedRunningWatts).toBeGreaterThanOrEqual(5188);
 
     // 4. generator 21,181 W -> null
     expect(
