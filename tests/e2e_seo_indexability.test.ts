@@ -114,10 +114,10 @@ describe("E2E SEO & Indexability Test Suite", () => {
   // =========================================================================
   describe("Tier 1: Canonical URLs, Robots Configuration & Route Census", () => {
     it("verifies route census returns exactly 32 indexable static routes (6 core, 15 calculators, 11 guides)", () => {
-      expect(indexablePaths.length).toBe(32);
+      expect(indexablePaths.length).toBe(34);
       expect(CORE_ROUTE_REGISTRY.length).toBe(6);
       expect(CALCULATOR_REGISTRY.length).toBe(15);
-      expect(GUIDE_REGISTRY.length).toBe(11);
+      expect(GUIDE_REGISTRY.length).toBe(13);
     });
 
     it("discovers every physical route page.tsx in src/app and ensures 100% registration in registry.ts", () => {
@@ -134,7 +134,7 @@ describe("E2E SEO & Indexability Test Suite", () => {
         }
       }
 
-      expect(discoveredRoutes.length).toBe(32);
+      expect(discoveredRoutes.length).toBe(34);
       for (const route of discoveredRoutes) {
         expect(
           indexablePaths,

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
 import {
@@ -14,6 +15,7 @@ import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
 import {
   calculateSolarSystemSize,
+  REGIONAL_SUN_PRESETS,
   SOLAR_SYSTEM_SIZE_DEFAULTS,
 } from "@/lib/calculators/solar-system-size";
 
@@ -26,10 +28,11 @@ const HERO_ALT =
   "CAD technical flow diagram showing how to calculate home solar panel count from annual kWh, peak sun hours, 22 percent system losses, and module wattage.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
+  title: "How to Calculate Solar Panels for Your Home",
+  description:
+    "Calculate home solar panel needs step by step: 12-month kWh, NREL peak sun hours, 22% system losses, array kW, and 400W panel count.",
   alternates: {
-    canonical: PAGE_URL,
+    canonical: "https://calcmypower.com/how-to-calculate-solar-panels-for-home",
   },
   robots: {
     index: true,
@@ -62,7 +65,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${PAGE_TITLE} | CalcMyPower`,
     description: PAGE_DESCRIPTION,
-    images: [`https://calcmypower.com${HERO_IMAGE}`],
+    images: [
+      "https://calcmypower.com/images/articles/how-to-calculate-solar-panels-for-home-cad.svg",
+    ],
   },
 };
 
@@ -72,7 +77,7 @@ const DEFAULT_PR_DECIMAL = DEFAULT_PR_PERCENT / 100;
 const DEFAULT_PANEL_WATTS = SOLAR_SYSTEM_SIZE_DEFAULTS.panelWattage ?? 400;
 const DEFAULT_DAYS = SOLAR_SYSTEM_SIZE_DEFAULTS.daysInMonth ?? 30;
 
-export const SOLAR_HOME_WORKED_EXAMPLES = [
+const SOLAR_HOME_WORKED_EXAMPLES = [
   {
     id: "low-use-sunny",
     label: "Low-Use Home (Southeast, 5.0 PSH)",
@@ -196,14 +201,11 @@ export default function HowToCalculateSolarPanelsForHomePage() {
     headline: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    imageUrl: `https://calcmypower.com${HERO_IMAGE}`,
+    images: [
+      "https://calcmypower.com/images/articles/how-to-calculate-solar-panels-for-home-cad.svg",
+    ],
     datePublished: "2026-12-15",
     dateModified: "2026-12-15",
-    about: [
-      { name: "Solar Panel Sizing" },
-      { name: "Peak Sun Hours" },
-      { name: "Residential Photovoltaic Systems" },
-    ],
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -251,27 +253,33 @@ export default function HowToCalculateSolarPanelsForHomePage() {
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
               Size a home solar array from 12 months of electric bills, local NREL peak sun hours, and realistic {DEFAULT_LOSS_PERCENT}% system losses.
             </p>
-            <ArticleDateByline datePublished="2026-12-15" dateModified="2026-12-15" />
+            <ArticleDateByline datePublished="2026-12-15" lastModified="2026-12-15" />
           </div>
 
           <div className="max-w-4xl">
             <ZoomableArticleImage
               src={HERO_IMAGE}
               alt={HERO_ALT}
-              width={1200}
-              height={675}
               aspectRatio="video"
               objectFit="contain"
               caption="Figure 1: Four-step residential solar sizing workflow from 12-month kWh usage to rounded panel count."
-            />
+            >
+              <Image
+                src={HERO_IMAGE}
+                alt="CAD technical flow diagram showing how to calculate home solar panel count from annual kWh, peak sun hours, 22 percent system losses, and module wattage."
+                fill
+                className="object-contain"
+                priority
+              />
+            </ZoomableArticleImage>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <article id="article-content" className="lg:col-span-8 space-y-10 min-w-0">
-            <MobileArticleNavigator items={TOC_ITEMS} cluster="solar" />
+            <MobileArticleNavigator items={TOC_ITEMS} />
 
             <section id="quick-answer" className="space-y-4 scroll-mt-24">
               <div className="p-6 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 space-y-3">
@@ -357,6 +365,32 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 </a>
                 . Across the contiguous United States, annual averages typically span from 3.5 PSH in northern cloudy regions to 6.0 PSH in the desert Southwest.
               </p>
+              <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+                    <tr>
+                      <th className="p-3">U.S. Solar Region Baseline</th>
+                      <th className="p-3">Peak Sun Hours</th>
+                      <th className="p-3">Representative States / Climate</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 text-slate-700">
+                    {REGIONAL_SUN_PRESETS.map((reg) => (
+                      <tr key={reg.id}>
+                        <td className="p-3 font-medium text-slate-900">{reg.label}</td>
+                        <td className="p-3 font-mono">{reg.peakSunHours.toFixed(1)} hrs/day</td>
+                        <td className="p-3">{reg.regionDescription}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-slate-700 leading-relaxed">
+                Winter peak sun hours can drop to half of summer levels in northern latitudes. If your utility bills peak in winter or you live off-grid without net metering, size against winter irradiance or consult our{" "}
+                <Link href="/solar-battery-calculator" className="text-blue-700 font-medium hover:underline">
+                  Solar Battery Calculator
+                </Link>.
+              </p>
             </section>
 
             <section id="system-losses" className="space-y-4 scroll-mt-24">
@@ -370,6 +404,12 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 Real-world arrays also lose energy in DC-to-AC inverter conversion, DC and AC wiring resistance, module mismatch, and surface dust. Our calculator applies a default{" "}
                 <strong>{DEFAULT_PR_PERCENT}% planning performance factor</strong>, representing{" "}
                 <strong>{DEFAULT_LOSS_PERCENT}% total system losses</strong>.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                Temperature derating is often the largest single loss component. Crystalline silicon modules typically lose around 0.3% to 0.4% of output per degree Celsius above 25°C, which matters on dark roofs in warm southern states.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                Inverter clipping and DC-to-AC ratio also matter during peak spring noon hours. Pairing an {avgEx.result.actualArraySizeKw.toFixed(2)} kW DC array with a 7.6 kW AC inverter gives a 1.16 DC-to-AC ratio, harvesting more morning and afternoon energy with minimal midday clipping.
               </p>
               <p className="text-slate-700 leading-relaxed">
                 You can adjust this factor if your roof has partial shading or older microinverters, or read how a single module performs in our{" "}
@@ -443,6 +483,33 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 <strong>{SOLAR_HOME_WORKED_EXAMPLES[2].result.roundedPanelCount} panels</strong> at 4.5 PSH, versus{" "}
                 <strong>{SOLAR_HOME_WORKED_EXAMPLES[3].result.roundedPanelCount} panels</strong> at 3.5 PSH.
               </p>
+              <p className="text-slate-700 leading-relaxed">
+                Choosing higher-wattage modules reduces total panel count and racking labor for the same target kW. For the {avgEx.monthlyKwh.toLocaleString()} kWh/month average home, here is how panel wattage changes the module count:
+              </p>
+              <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+                    <tr>
+                      <th className="p-3">Module Rating</th>
+                      <th className="p-3">Exact Count</th>
+                      <th className="p-3">Rounded Panels</th>
+                      <th className="p-3">Installed kW DC</th>
+                      <th className="p-3">Est. Roof Area</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 text-slate-700">
+                    {avgEx.result.comparisonRows.map((row) => (
+                      <tr key={row.panelWattage}>
+                        <td className="p-3 font-medium text-slate-900">{row.label}</td>
+                        <td className="p-3 font-mono">{row.rawCount.toFixed(2)}</td>
+                        <td className="p-3 font-mono font-semibold text-blue-700">{row.roundedCount} panels</td>
+                        <td className="p-3 font-mono">{row.installedKw.toFixed(2)} kW</td>
+                        <td className="p-3 font-mono">{row.estimatedRoofSqFt.toLocaleString()} sq ft</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <section id="roof-space" className="space-y-4 scroll-mt-24">
@@ -462,6 +529,15 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 <Link href="/solar-panel-tilt-calculator" className="text-blue-700 font-medium hover:underline">
                   Solar Panel Angle Calculator
                 </Link>.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                Avoid trees, chimneys, and dormer shadows whenever possible, because shading even a small corner of a series string can reduce output across the entire circuit unless microinverters or optimizers are used. For DC array string planning, read our{" "}
+                <Link href="/solar-panels-series-vs-parallel" className="text-blue-700 font-medium hover:underline">
+                  solar panels in series vs. parallel guide
+                </Link>.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                Before finalizing your layout, verify structural roof condition and shingle age. Replacing an aging roof after solar modules are mounted requires detaching and reinstalling racking, which adds unnecessary labor cost.
               </p>
             </section>
 
@@ -548,7 +624,7 @@ export default function HowToCalculateSolarPanelsForHomePage() {
             <TableOfContents items={TOC_ITEMS} cluster="solar" />
           </aside>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

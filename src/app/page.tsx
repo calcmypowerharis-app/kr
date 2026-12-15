@@ -292,6 +292,11 @@ export default function Home() {
               summary="30A vs. 50A shore power limits, rooftop AC startup surge, and worked RV load examples."
             />
             <GuideRow
+              href="/home-standby-generator-sizes"
+              title="Home Standby Generator Sizes: 10 kW to 26 kW+"
+              summary="Compare 10 to 26 kW air-cooled and 30 kW+ liquid-cooled standby classes, natural gas vs. LP ratings, and NEC 702."
+            />
+            <GuideRow
               href="/how-long-will-a-100ah-battery-last"
               title="How Long Will a 100Ah Battery Last?"
               summary="Delivered runtime for common loads on LiFePO4 and lead-acid batteries."
@@ -320,6 +325,11 @@ export default function Home() {
               href="/how-much-energy-does-a-solar-panel-produce"
               title="How Much Energy Does a Solar Panel Produce?"
               summary="Daily and yearly kWh for a 400W panel across US peak sun hour ranges."
+            />
+            <GuideRow
+              href="/how-to-calculate-solar-panels-for-home"
+              title="How to Calculate Solar Panels for Your Home"
+              summary="Step-by-step array sizing from 12-month kWh, NREL peak sun hours, and 22% system losses."
             />
             <GuideRow
               href="/how-long-does-it-take-to-charge-a-battery-with-solar-panels"

@@ -236,5 +236,27 @@ describe("Solar System Size Calculator Engine", () => {
       expect(REGIONAL_SUN_PRESETS.length).toBeGreaterThanOrEqual(5);
       expect(SOLAR_SYSTEM_SIZE_FAQS.length).toBeGreaterThanOrEqual(6);
     });
+
+    test("computes the 3 worked home sizing examples across two sun climates consistently", () => {
+      const cases = [
+        { monthlyKwh: 500, peakSunHours: 5.0 },
+        { monthlyKwh: 500, peakSunHours: 3.5 },
+        { monthlyKwh: 900, peakSunHours: 4.5 },
+        { monthlyKwh: 900, peakSunHours: 3.5 },
+        { monthlyKwh: 1800, peakSunHours: 5.5 },
+        { monthlyKwh: 1800, peakSunHours: 4.0 },
+      ];
+      for (const c of cases) {
+        const res = calculateSolarSystemSize({
+          monthlyKwh: c.monthlyKwh,
+          peakSunHours: c.peakSunHours,
+          panelWattage: SOLAR_SYSTEM_SIZE_DEFAULTS.panelWattage,
+          performanceRatioPercent: SOLAR_SYSTEM_SIZE_DEFAULTS.performanceRatioPercent,
+        });
+        expect(res.isValid).toBe(true);
+        expect(res.roundedPanelCount).toBe(Math.ceil(res.systemSizeWatts / 400));
+        expect(res.actualArraySizeKw).toBeCloseTo((res.roundedPanelCount * 400) / 1000, 4);
+      }
+    });
   });
 });

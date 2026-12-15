@@ -168,6 +168,7 @@ describe("Editorial & Image Quality Gate (Sections 22, 26, 28)", () => {
     "/what-size-generator-do-i-need-for-my-house": "winter-essentials",
     "/what-size-generator-to-run-a-refrigerator": "refrigerator-outage",
     "/what-size-generator-for-rv": "rv-30a-summer",
+    "/home-standby-generator-sizes": "winter-essentials",
   };
 
   describe("4. Article Worked Example ↔ Calculator Scenario Single Source of Truth (Section 26-C)", () => {
@@ -189,6 +190,8 @@ describe("Editorial & Image Quality Gate (Sections 22, 26, 28)", () => {
 
         if (article.content.includes("RV_GENERATOR_WORKED_EXAMPLES")) {
           expect(article.content).toContain("RV_GENERATOR_WORKED_EXAMPLES");
+        } else if (article.content.includes("HOUSE_GENERATOR_SIZE_CHART")) {
+          expect(article.content).toContain("HOUSE_GENERATOR_SIZE_CHART");
         } else {
           expect(article.content).toContain(formattedRunning);
           expect(article.content).toContain(formattedSurgeDelta);

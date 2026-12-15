@@ -236,7 +236,7 @@ describe("Milestone 3 Adversarial Empirical Challenge Suite", () => {
 
   describe("4. Static Route Conformance Audit across all 25 Content Routes", () => {
     it("verifies all 11 sizing guides render ArticleDateByline and invoke generateArticleSchema", () => {
-      expect(GUIDE_REGISTRY.length).toBe(11);
+      expect(GUIDE_REGISTRY.length).toBe(13);
 
       for (const guide of GUIDE_REGISTRY) {
         const pageFile = path.join(

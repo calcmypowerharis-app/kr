@@ -1353,6 +1353,13 @@ export const GeneratorSizeCalculator: React.FC = () => {
               category: "Sizing Guide",
             },
             {
+              title: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+              description:
+                "Compare air-cooled and liquid-cooled standby classes, NG vs. LP ratings, and NEC 702.",
+              href: "/home-standby-generator-sizes",
+              category: "Standby Guide",
+            },
+            {
               title: "Refrigerator Generator Sizing Guide",
               description:
                 "Running watts and startup surge for refrigerators and freezers.",
