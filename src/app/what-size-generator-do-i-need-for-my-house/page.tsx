@@ -261,7 +261,13 @@ export default function GeneratorSizingGuidePage() {
                 >
                   generator size calculator
                 </Link>{" "}
-                for your exact total.
+                for your exact total, or compare standard residential tiers in our{" "}
+                <Link
+                  href="/home-standby-generator-sizes"
+                  className="text-blue-600 font-semibold hover:underline"
+                >
+                  home standby generator sizes guide
+                </Link>.
               </p>
             </section>
 

@@ -563,6 +563,34 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
     ],
     relatedGuidePaths: [
       '/what-size-generator-to-run-a-refrigerator',
+      '/what-size-generator-for-rv',
+      '/home-standby-generator-sizes'
+    ],
+  },
+  {
+    slug: "home-standby-generator-sizes",
+    path: "/home-standby-generator-sizes",
+    title: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+    shortTitle: "Home Standby Generator Sizes",
+    metaTitle: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+    metaDescription:
+      "Compare home standby generator sizes (10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled), NG vs LP ratings, load management, and NEC 702.",
+    cluster: "generators",
+    parentCalculatorPath: "/generator-size-calculator",
+    scenarioLink: "/generator-size-calculator",
+    primaryKeyword: "home standby generator sizes",
+    readingTime: "8 min read",
+    datePublished: "2026-12-15",
+    lastModified: "2026-12-15",
+    heroImage: "/images/articles/home-standby-generator-sizes-cad.svg",
+    relatedCalculatorPaths: [
+      '/generator-size-calculator',
+      '/watts-to-amps-calculator',
+      '/ups-battery-backup-calculator'
+    ],
+    relatedGuidePaths: [
+      '/what-size-generator-do-i-need-for-my-house',
+      '/what-size-generator-to-run-a-refrigerator',
       '/what-size-generator-for-rv'
     ],
   },

@@ -420,6 +420,24 @@ export default function CalculatorsDirectoryPage() {
             </Link>
 
             <Link
+              href="/home-standby-generator-sizes"
+              className="group block p-4 rounded-lg bg-white border border-slate-200 hover:border-slate-400 transition space-y-2"
+            >
+              <p className="text-xs font-medium text-slate-600">
+                Standby Size Classes · 8 min read
+              </p>
+              <h3 className="text-base font-semibold text-slate-900">
+                Home Standby Generator Sizes: 10 kW to 26 kW+
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Compare 10 to 26 kW air-cooled and 30 kW+ liquid-cooled standby classes, natural gas vs. LP ratings, and NEC 702 load management.
+              </p>
+              <div className="text-sm font-semibold text-blue-700 group-hover:underline underline-offset-2 pt-1">
+                <span>Read Standby Sizes Guide</span>
+              </div>
+            </Link>
+
+            <Link
               href="/what-size-generator-to-run-a-refrigerator"
               className="group block p-4 rounded-lg bg-white border border-slate-200 hover:border-slate-400 transition space-y-2"
             >
