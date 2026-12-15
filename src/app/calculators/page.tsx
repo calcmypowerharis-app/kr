@@ -528,6 +528,24 @@ export default function CalculatorsDirectoryPage() {
             </Link>
 
             <Link
+              href="/how-to-calculate-solar-panels-for-home"
+              className="group block p-4 rounded-lg bg-white border border-slate-200 hover:border-slate-400 transition space-y-2"
+            >
+              <p className="text-xs font-medium text-slate-600">
+                Solar Sizing Method Guide · 8 min read
+              </p>
+              <h3 className="text-base font-semibold text-slate-900">
+                How to Calculate Solar Panels for Your Home
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Step-by-step method using 12-month kWh, NREL peak sun hours, 22% system losses, and worked 400W panel examples.
+              </p>
+              <div className="text-sm font-semibold text-blue-700 group-hover:underline underline-offset-2 pt-1">
+                <span>Read Solar Sizing Guide</span>
+              </div>
+            </Link>
+
+            <Link
               href="/how-much-energy-does-a-solar-panel-produce"
               className="group block p-4 rounded-lg bg-white border border-slate-200 hover:border-slate-400 transition space-y-2"
             >

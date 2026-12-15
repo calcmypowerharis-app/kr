@@ -92,13 +92,22 @@ export const SolarSystemSizingGuideSection: React.FC = () => {
             <span className="font-bold">Need exact daily and monthly kilowatt-hour benchmarks?</span>{" "}
             <span>See real-world output calculations across seasonal sun hours in our companion guide:</span>
           </div>
-          <Link
-            href="/how-much-energy-does-a-solar-panel-produce"
-            className="font-bold text-blue-700 hover:text-blue-900 underline inline-flex items-center gap-1 shrink-0"
-          >
-            <span>How Much Energy Does a Solar Panel Produce?</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap gap-4 shrink-0">
+            <Link
+              href="/how-to-calculate-solar-panels-for-home"
+              className="font-bold text-blue-700 hover:text-blue-900 underline inline-flex items-center gap-1"
+            >
+              <span>How to Calculate Home Solar Panels</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/how-much-energy-does-a-solar-panel-produce"
+              className="font-bold text-blue-700 hover:text-blue-900 underline inline-flex items-center gap-1"
+            >
+              <span>How Much Energy Does a Solar Panel Produce?</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
 

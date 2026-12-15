@@ -405,6 +405,7 @@ export const CALCULATOR_REGISTRY: CalculatorRegistryEntry[] = [
       '/watts-to-amps-calculator'
     ],
     relatedGuidePaths: [
+      '/how-to-calculate-solar-panels-for-home',
       '/how-much-energy-does-a-solar-panel-produce',
       '/solar-panels-series-vs-parallel',
       '/what-is-a-watt-hour',
@@ -758,8 +759,38 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
       '/voltage-drop-calculator'
     ],
     relatedGuidePaths: [
+      '/how-to-calculate-solar-panels-for-home',
       '/solar-panels-series-vs-parallel',
       '/how-long-does-it-take-to-charge-a-battery-with-solar-panels',
+      '/what-is-a-watt-hour'
+    ],
+  },
+  {
+    slug: "how-to-calculate-solar-panels-for-home",
+    path: "/how-to-calculate-solar-panels-for-home",
+    title: "How to Calculate Solar Panels for Your Home",
+    shortTitle: "Calculate Home Solar Panels",
+    metaTitle: "How to Calculate Solar Panels for Your Home",
+    metaDescription:
+      "Calculate home solar panel needs step by step: 12-month kWh, NREL peak sun hours, 22% system losses, array kW, and 400W panel count.",
+    cluster: "solar",
+    parentCalculatorPath: "/solar-system-size-calculator",
+    scenarioLink: "/solar-system-size-calculator",
+    primaryKeyword: "how to calculate solar panel needs for home",
+    readingTime: "8 min read",
+    datePublished: "2026-12-15",
+    lastModified: "2026-12-15",
+    heroImage: "/images/articles/how-to-calculate-solar-panels-for-home-cad.svg",
+    relatedCalculatorPaths: [
+      '/solar-system-size-calculator',
+      '/solar-panel-tilt-calculator',
+      '/solar-battery-calculator',
+      '/solar-charge-controller-calculator',
+      '/electricity-use-calculator'
+    ],
+    relatedGuidePaths: [
+      '/how-much-energy-does-a-solar-panel-produce',
+      '/solar-panels-series-vs-parallel',
       '/what-is-a-watt-hour'
     ],
   },

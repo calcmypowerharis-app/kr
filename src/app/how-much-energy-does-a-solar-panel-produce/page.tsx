@@ -261,7 +261,10 @@ export default function HowMuchEnergyDoesASolarPanelProducePage() {
                   For example, a standard <strong>400-watt (0.40 kW)</strong> residential panel exposed to <strong>4.5 peak sun hours</strong> has a simple theoretical planning calculation of about <strong>1.80 kilowatt-hours (kWh) per day</strong> before applying system-performance assumptions.
                 </p>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  When applying a realistic <strong>78% planning performance factor</strong> to account for real-world balance-of-system losses (thermal cell heating, inverter conversion efficiency, wiring voltage drop, and surface soiling), that 400W panel produces approximately <strong>1.40 kWh per day</strong>, or roughly <strong>42 kWh per month</strong> (about 512 kWh annually).
+                  When applying a realistic <strong>78% planning performance factor</strong> to account for real-world balance-of-system losses (thermal cell heating, inverter conversion efficiency, wiring voltage drop, and surface soiling), that 400W panel produces approximately <strong>1.40 kWh per day</strong>, or roughly <strong>42 kWh per month</strong> (about 512 kWh annually). To size a full array from your 12-month utility bills, see our step-by-step guide on{" "}
+                  <Link href="/how-to-calculate-solar-panels-for-home" className="text-blue-700 font-semibold hover:underline">
+                    how to calculate solar panels for your home
+                  </Link>.
                 </p>
                 <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-900 font-medium gap-2">
                   <span>Power Rating: 400 Watts (Instantaneous DC Capacity)</span>
