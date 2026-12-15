@@ -768,10 +768,6 @@ const RV_COMPATIBLE_120V_IDS = new Set([
   "toaster_2slice",
 ]);
 
-function planningCapacityWattsOrFallback(result: GeneratorSizeOutputs): number {
-  return result.planningCapacityWatts;
-}
-
 /**
  * Determines whether the selected appliances or active preset represent an RV load
  * rather than a residential backup panel.
