@@ -11,7 +11,6 @@ import {
 import {
   getHardwareClusterForSlug,
 } from "@/lib/monetization/hardware-catalog";
-import { HardwareIcon } from "@/components/monetization/HardwareIcons";
 
 interface RecommendedHardwareBoxProps {
   calculatorSlug?: string;
@@ -61,17 +60,12 @@ export const RecommendedHardwareBox: React.FC<RecommendedHardwareBoxProps> = ({
               className="relative flex flex-col justify-between rounded-lg border border-slate-200 bg-white hover:border-slate-400 transition overflow-hidden group"
             >
               {/* Category label (plain text) */}
-              <p className="pt-3 px-4 text-xs font-medium text-slate-600">
+              <p className="pt-4 px-5 text-xs font-medium text-slate-600">
                 {item.badge}
               </p>
 
-              {/* Product Visual Showcase Header with Polish */}
-              <div className="my-3 mx-4 p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center relative overflow-hidden">
-                <HardwareIcon name={item.iconName} className="w-full h-28 max-w-[200px]" />
-              </div>
-
               {/* Product Info & Specs */}
-              <div className="px-5 pb-5 flex-1 flex flex-col justify-between space-y-4">
+              <div className="px-5 pt-2 pb-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-600">
