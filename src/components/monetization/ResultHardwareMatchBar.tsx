@@ -227,8 +227,16 @@ export const ResultHardwareMatchBar: React.FC<ResultHardwareMatchBarProps> = ({
     : null;
 
   const isController = calculatorSlug === "solar-charge-controller-calculator";
+  const isRvGenerator =
+    productRequirement?.kind === "generator" && Boolean(productRequirement.isRvLoad);
   const match = isController
     ? getControllerMatch(calculatedValue ?? 0, controllerType ?? "mppt")
+    : isRvGenerator
+    ? {
+        label: "Matched for your RV load: RV-Ready Inverter Generators (TT-30R / Parallel Capable)",
+        buttonText: "View RV Generators on Amazon",
+        searchQuery: "RV ready inverter generator TT-30R",
+      }
     : getMatchRecommendation(calculatorSlug, calculatedValue);
 
   if (!isMounted || (!match && !productPick)) return null;

@@ -106,8 +106,9 @@ export const GeneratorSizeCalculator: React.FC = () => {
     return calculateGeneratorSize({
       appliances: selectedAppliances,
       powerFactor,
+      activePresetId,
     });
-  }, [selectedAppliances, powerFactor]);
+  }, [selectedAppliances, powerFactor, activePresetId]);
 
   // Preset Handlers
   const handleApplyPreset = (presetId: string) => {
@@ -1006,6 +1007,7 @@ export const GeneratorSizeCalculator: React.FC = () => {
             kind: "generator",
             planningWatts: asWatts(calculation.planningCapacityWatts),
             needs240V: calculation.needs240V,
+            isRvLoad: calculation.isRvLoad,
           }}
         />
       </div>

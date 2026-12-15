@@ -47,6 +47,8 @@ export interface GeneratorSizeInputs {
   appliances: SelectedAppliance[];
   /** Illustrative Power Factor (typically 0.80 for standby generators, 1.0 for inverter generators) */
   powerFactor?: number;
+  /** Active preset identifier when a scenario preset is selected */
+  activePresetId?: string | null;
 }
 
 export interface GeneratorSizeOutputs {
@@ -72,6 +74,8 @@ export interface GeneratorSizeOutputs {
   powerFactorUsed: number;
   /** True when any selected appliance requires 240V or total load requires 120V/240V split-phase */
   needs240V: boolean;
+  /** True when the load represents an RV / camping setup rather than a residential panel */
+  isRvLoad: boolean;
   /** Non-silent validation errors for invalid inputs */
   errors: string[];
   /** Engineering warnings for extreme or edge conditions */
@@ -711,13 +715,19 @@ export function formatGeneratorSummaryForClipboard(
   lines.push("");
   lines.push("Generator Configuration Considerations:");
 
+  const isRvLoad = result.isRvLoad ?? detectRvLoad(activeAppliances);
   const needs240V = checkNeeds240V(
     activeAppliances,
     result.totalRunningWatts,
-    result.planningCapacityWatts
+    result.planningCapacityWatts,
+    isRvLoad
   );
 
-  if (needs240V) {
+  if (isRvLoad) {
+    lines.push(
+      "• RV Shore Power & Outlet Match: A 30A RV inlet (NEMA TT-30) is 120V single-leg and limited to 3,600 W. A 50A RV inlet (NEMA 14-50) uses two 120V legs for up to 12,000 W combined. Match the generator outlet (TT-30R or 14-50R) to your RV inlet."
+    );
+  } else if (needs240V) {
     lines.push(
       "• Voltage & Connection: Selected loads or total continuous demand require dual-voltage 120V/240V split-phase capacity (such as a 120V/240V transfer switch or panel interlock kit). Standard 120V-only generators cannot power 240V circuits or energize both split-phase panel bus bars."
     );
@@ -746,11 +756,50 @@ export function formatGeneratorSummaryForClipboard(
   return lines.join("\n");
 }
 
+const RV_COMPATIBLE_120V_IDS = new Set([
+  "microwave_oven",
+  "led_lighting_room",
+  "smart_phone_charger",
+  "wifi_router_modem",
+  "laptop_computer",
+  "television_led_65",
+  "medical_cpap",
+  "coffee_maker",
+  "toaster_2slice",
+]);
+
+function planningCapacityWattsOrFallback(result: GeneratorSizeOutputs): number {
+  return result.planningCapacityWatts;
+}
+
+/**
+ * Determines whether the selected appliances or active preset represent an RV load
+ * rather than a residential backup panel.
+ */
+export function detectRvLoad(
+  activeAppliances: SelectedAppliance[],
+  activePresetId?: string | null
+): boolean {
+  if (activePresetId && activePresetId.toLowerCase().includes("rv")) {
+    return true;
+  }
+  if (activeAppliances.length === 0) return false;
+  const hasRvAppliance = activeAppliances.some(
+    (a) => a.category === "rv" || a.id.startsWith("rv_")
+  );
+  if (!hasRvAppliance) return false;
+  return activeAppliances.every(
+    (a) => a.category === "rv" || a.id.startsWith("rv_") || RV_COMPATIBLE_120V_IDS.has(a.id)
+  );
+}
+
 function checkNeeds240V(
   activeAppliances: SelectedAppliance[],
   totalRunningWatts: number,
-  planningCapacityWatts: number
+  planningCapacityWatts: number,
+  isRvLoad = false
 ): boolean {
+  if (isRvLoad) return false;
   const has240VAppliance = activeAppliances.some(
     (a) =>
       a.id.includes("well_pump") ||
@@ -858,10 +907,12 @@ export function calculateGeneratorSize(
   const isValid = errors.length === 0;
 
   const activeAppliances = inputs.appliances.filter((a) => Number(a.quantity) > 0);
+  const isRvLoad = detectRvLoad(activeAppliances, inputs.activePresetId);
   const needs240V = checkNeeds240V(
     activeAppliances,
     totalRunningWatts,
-    planningCapacityWatts
+    planningCapacityWatts,
+    isRvLoad
   );
 
   return {
@@ -876,6 +927,7 @@ export function calculateGeneratorSize(
     peakKva,
     powerFactorUsed,
     needs240V,
+    isRvLoad,
     errors,
     warnings,
     isValid,

@@ -39,6 +39,7 @@ export interface ProductPick {
   ratedRunningWatts?: Watts;
   surgeWatts?: Watts;
   has240V?: boolean;
+  rvOutlet?: "TT-30R" | "14-50R" | null;
   continuousAcWatts?: Watts;
   capacityWh?: WattHours;
   capacityAh?: number;
@@ -58,6 +59,7 @@ export type ProductMatchRequirement =
       kind: "generator";
       planningWatts: Watts;
       needs240V: boolean;
+      isRvLoad?: boolean;
     }
   | {
       kind: "battery";
@@ -89,6 +91,7 @@ export const PRODUCT_PICKS: ProductPick[] = [
     ratedRunningWatts: asWatts(1850),
     surgeWatts: asWatts(2500),
     has240V: false,
+    rvOutlet: null,
     outputVoltage: "120V AC",
     fuelOrChemistry: "Gasoline",
     specSummary: "1,850W running / 2,500W starting, 120V AC, Gasoline",
@@ -108,6 +111,7 @@ export const PRODUCT_PICKS: ProductPick[] = [
     ratedRunningWatts: asWatts(3900),
     surgeWatts: asWatts(5000),
     has240V: false,
+    rvOutlet: "TT-30R",
     outputVoltage: "120V AC (TT-30R)",
     fuelOrChemistry: "Dual Fuel (Gasoline / Propane)",
     specSummary: "3,900W rated / 5,000W peak (gas), 120V TT-30R, Dual Fuel",
@@ -127,6 +131,7 @@ export const PRODUCT_PICKS: ProductPick[] = [
     ratedRunningWatts: asWatts(5000),
     surgeWatts: asWatts(6250),
     has240V: true,
+    rvOutlet: null,
     outputVoltage: "120V/240V AC (L14-30R)",
     fuelOrChemistry: "Gasoline",
     specSummary: "5,000W running / 6,250W starting, 120V/240V L14-30R, Gasoline",
@@ -146,6 +151,7 @@ export const PRODUCT_PICKS: ProductPick[] = [
     ratedRunningWatts: asWatts(9500),
     surgeWatts: asWatts(12500),
     has240V: true,
+    rvOutlet: "14-50R",
     outputVoltage: "120V/240V AC (L14-30R & 14-50R)",
     fuelOrChemistry: "Dual Fuel (Gasoline / Propane)",
     specSummary: "9,500W running / 12,500W peak, 120V/240V L14-30R & 14-50R, Dual Fuel",
@@ -311,6 +317,9 @@ export function matchProductPickForResult(
         if (p.category !== "generator") return false;
         if (!isPositiveFinite(p.ratedRunningWatts)) return false;
         if (p.ratedRunningWatts < requirement.planningWatts) return false;
+        if (requirement.isRvLoad) {
+          return p.rvOutlet === "TT-30R";
+        }
         if (requirement.needs240V && !p.has240V) return false;
         return true;
       });

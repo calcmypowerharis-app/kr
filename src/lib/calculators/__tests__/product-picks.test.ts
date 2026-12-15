@@ -25,24 +25,39 @@ describe("Result-Matched Product Picks (Task F)", () => {
     }
   });
 
-  it("property sweep: generator picks satisfy ratedRunningWatts >= need and 240V capability", () => {
-    for (const needs240V of [false, true]) {
-      for (let w = 1; w <= 30000; w += 50) {
-        const pick = matchProductPickForResult({
-          kind: "generator",
-          planningWatts: asWatts(w),
-          needs240V,
-        });
-        if (pick !== null) {
-          expect(pick.category).toBe("generator");
-          expect(pick.ratedRunningWatts).toBeTypeOf("number");
-          expect(pick.ratedRunningWatts!).toBeGreaterThanOrEqual(w);
-          if (needs240V) {
-            expect(pick.has240V).toBe(true);
+  it("property sweep: generator picks satisfy ratedRunningWatts >= need, 240V, and RV outlet rules", () => {
+    for (const isRvLoad of [false, true]) {
+      for (const needs240V of [false, true]) {
+        for (let w = 1; w <= 30000; w += 50) {
+          const pick = matchProductPickForResult({
+            kind: "generator",
+            planningWatts: asWatts(w),
+            needs240V,
+            isRvLoad,
+          });
+          if (pick !== null) {
+            expect(pick.category).toBe("generator");
+            expect(pick.ratedRunningWatts).toBeTypeOf("number");
+            expect(pick.ratedRunningWatts!).toBeGreaterThanOrEqual(w);
+            if (isRvLoad) {
+              expect(pick.rvOutlet).toBe("TT-30R");
+            } else if (needs240V) {
+              expect(pick.has240V).toBe(true);
+            }
           }
         }
       }
     }
+
+    // RV 30-Amp Summer (~6,688 W) must return null (search fallback), never WGen9500DF
+    expect(
+      matchProductPickForResult({
+        kind: "generator",
+        planningWatts: asWatts(6688),
+        needs240V: false,
+        isRvLoad: true,
+      })
+    ).toBeNull();
   });
 
   it("property sweep: battery picks match 12V only and return null for 24V and 48V banks", () => {

@@ -2,9 +2,12 @@ import { describe, it, expect } from "vitest";
 import {
   calculateGeneratorSize,
   getEssentialOutagePreset,
+  GENERATOR_PRESETS,
+  DEFAULT_APPLIANCES,
   GENERATOR_SCENARIO_PRESETS,
   getGeneratorScenario,
   formatGeneratorSummaryForClipboard,
+  detectRvLoad,
   SelectedAppliance,
 } from "../generator-size";
 
@@ -446,6 +449,86 @@ describe("Generator Size Calculator Engine", () => {
       expect(summary).toContain("Total Running Load: 0 W");
       expect(summary).toContain("(No appliances currently selected)");
       expect(summary).toContain("CalcMyPower Generator Sizing Summary");
+    });
+  });
+
+  describe("RV Load Detection & 240V Gating (Brief 6)", () => {
+    it("marks RV 30-Amp Summer preset as RV load with needs240V === false and RV summary text", () => {
+      const rvPreset = GENERATOR_PRESETS.find((p) => p.id === "rv_30amp_summer")!;
+      const appliances: SelectedAppliance[] = rvPreset.items.map((item) => {
+        const def = DEFAULT_APPLIANCES.find((d) => d.id === item.id)!;
+        return {
+          id: def.id,
+          name: def.name,
+          category: def.category,
+          quantity: item.quantity,
+          runningWatts: def.defaultRunningWatts,
+          startingWatts: def.defaultStartingWatts,
+          isCustom: false,
+        };
+      });
+
+      const result = calculateGeneratorSize({
+        appliances,
+        activePresetId: "rv_30amp_summer",
+      });
+
+      expect(result.isRvLoad).toBe(true);
+      expect(result.needs240V).toBe(false);
+      expect(detectRvLoad(appliances)).toBe(true);
+
+      const summary = formatGeneratorSummaryForClipboard(result, appliances);
+      expect(summary).toContain("3,600 W");
+      expect(summary).toContain("12,000 W");
+      expect(summary).toContain("TT-30");
+      expect(summary).toContain("14-50");
+      expect(summary).not.toContain("120V/240V split-phase");
+    });
+
+    it("preserves isRvLoad === false and existing needs240V behavior for residential loads", () => {
+      const essential = getEssentialOutagePreset();
+      const essentialResult = calculateGeneratorSize({
+        appliances: essential,
+        activePresetId: "essential_outage",
+      });
+      expect(essentialResult.isRvLoad).toBe(false);
+      expect(essentialResult.needs240V).toBe(false);
+
+      const winter = getGeneratorScenario("winter-essentials")!;
+      const winterResult = calculateGeneratorSize({
+        appliances: winter.appliances,
+        activePresetId: "winter-essentials",
+      });
+      expect(winterResult.isRvLoad).toBe(false);
+      expect(winterResult.needs240V).toBe(false);
+
+      const wellPumpDef = DEFAULT_APPLIANCES.find((d) => d.id === "well_pump_half_hp")!;
+      const fridgeDef = DEFAULT_APPLIANCES.find(
+        (d) => d.id === "refrigerator_freezer_modern"
+      )!;
+      const wholeHouseAppliances: SelectedAppliance[] = [
+        {
+          id: wellPumpDef.id,
+          name: wellPumpDef.name,
+          category: wellPumpDef.category,
+          quantity: 1,
+          runningWatts: wellPumpDef.defaultRunningWatts,
+          startingWatts: wellPumpDef.defaultStartingWatts,
+        },
+        {
+          id: fridgeDef.id,
+          name: fridgeDef.name,
+          category: fridgeDef.category,
+          quantity: 1,
+          runningWatts: fridgeDef.defaultRunningWatts,
+          startingWatts: fridgeDef.defaultStartingWatts,
+        },
+      ];
+      const wholeHouseResult = calculateGeneratorSize({
+        appliances: wholeHouseAppliances,
+      });
+      expect(wholeHouseResult.isRvLoad).toBe(false);
+      expect(wholeHouseResult.needs240V).toBe(true);
     });
   });
 });
