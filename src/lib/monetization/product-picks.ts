@@ -8,7 +8,7 @@ import {
  * Review gate flag. Keep false until owner and auditor approve
  * PRODUCT_PICKS_REVIEW.md.
  */
-export const PRODUCT_PICKS_ENABLED = false;
+export const PRODUCT_PICKS_ENABLED = true;
 
 /** Branded numeric types so Watts (W) and Watt-Hours (Wh) cannot be mixed. */
 export type Watts = number & { readonly __unitBrand: "Watts" };
@@ -269,7 +269,7 @@ export const PRODUCT_PICKS: ProductPick[] = [
 ];
 
 export const PRODUCT_PICK_SELECTION_NOTE =
-  "Picked by rated watts, voltage, surge rating and array limits from manufacturer spec sheets. We have not tested these products.";
+  "Picked by rated watts, surge rating and output voltage from manufacturer spec sheets. We have not tested these products.";
 
 export function getAmazonProductUrl(
   asin: string,

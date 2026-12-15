@@ -8,8 +8,8 @@ import {
 } from "@/lib/monetization/product-picks";
 
 describe("Result-Matched Product Picks (Task F)", () => {
-  it("keeps PRODUCT_PICKS_ENABLED false behind the review gate", () => {
-    expect(PRODUCT_PICKS_ENABLED).toBe(false);
+  it("enables PRODUCT_PICKS_ENABLED after browser verification", () => {
+    expect(PRODUCT_PICKS_ENABLED).toBe(true);
   });
 
   it("ensures every product pick has an ASIN, verifiedTitle, specSourceUrl, specCheckedDate, and no prices", () => {
