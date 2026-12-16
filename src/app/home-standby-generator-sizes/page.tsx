@@ -13,7 +13,15 @@ import { MobileArticleNavigator } from "@/components/article/MobileArticleNaviga
 import { TocItem } from "@/components/article/tocData";
 import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
-import { HOUSE_GENERATOR_SIZE_CHART } from "@/lib/calculators/generator-size-chart";
+import {
+  HOUSE_GENERATOR_SIZE_CHART,
+  HOUSE_CHART_SPECS,
+  buildAppliancesFromSpec,
+} from "@/lib/calculators/generator-size-chart";
+import {
+  calculateGeneratorSize,
+  DEFAULT_APPLIANCES,
+} from "@/lib/calculators/generator-size";
 
 const PAGE_URL = "https://calcmypower.com/home-standby-generator-sizes";
 const PAGE_TITLE = "Home Standby Generator Sizes: 10 kW to 26 kW+";
@@ -21,7 +29,7 @@ const PAGE_DESCRIPTION =
   "Compare home standby generator sizes (10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled), NG vs LP ratings, load management, and NEC 702.";
 const HERO_IMAGE = "/images/articles/home-standby-generator-sizes-cad.svg";
 const HERO_ALT =
-  "CAD technical diagram comparing air-cooled 10 kW to 26 kW and liquid-cooled 30 kW+ home standby generator sizes, fuel derating, and automatic transfer switch load management.";
+  "CAD technical diagram comparing residential backup load tiers from 1,700 W essentials to 22,000 W load-managed whole-house standby and liquid-cooled systems.";
 
 export const metadata: Metadata = {
   title: "Home Standby Generator Sizes: 10 kW to 26 kW+",
@@ -50,7 +58,7 @@ export const metadata: Metadata = {
     modifiedTime: "2026-12-15T00:00:00Z",
     images: [
       {
-        url: `https://calcmypower.com${HERO_IMAGE}`,
+        url: "https://calcmypower.com/images/articles/home-standby-generator-sizes-cad.svg",
         width: 1200,
         height: 675,
         alt: HERO_ALT,
@@ -71,8 +79,10 @@ const STANDBY_BRAND_SPECS = [
   {
     brand: "Generac",
     model: "Guardian 26 kW (G0072900)",
-    lpRating: "26.0 kW (108.3 A @ 240V)",
-    ngRating: "22.5 kW (93.8 A @ 240V)",
+    lpKw: 26.0,
+    lpAmps: 108.3,
+    ngKw: 22.5,
+    ngAmps: 93.8,
     cooling: "Air-cooled",
     sourceLabel: "Generac Spec Sheet",
     sourceUrl: "https://productmanuals.generac.com/api/manualfiles/G0072900/A0002026894/0",
@@ -81,8 +91,10 @@ const STANDBY_BRAND_SPECS = [
   {
     brand: "Kohler (Rehlko)",
     model: "14RCA",
-    lpRating: "14.0 kW (58 A @ 240V)",
-    ngRating: "12.0 kW (50 A @ 240V)",
+    lpKw: 14.0,
+    lpAmps: 58,
+    ngKw: 12.0,
+    ngAmps: 50,
     cooling: "Air-cooled",
     sourceLabel: "Kohler G4-270",
     sourceUrl: "https://techcomm.rehlko.com/techcomm/pdf/g4270.pdf",
@@ -91,8 +103,10 @@ const STANDBY_BRAND_SPECS = [
   {
     brand: "Kohler (Rehlko)",
     model: "20RCA",
-    lpRating: "20.0 kW (83 A @ 240V)",
-    ngRating: "18.0 kW (75 A @ 240V)",
+    lpKw: 20.0,
+    lpAmps: 83,
+    ngKw: 18.0,
+    ngAmps: 75,
     cooling: "Air-cooled",
     sourceLabel: "Kohler G4-272",
     sourceUrl: "https://techcomm.rehlko.com/techcomm/pdf/g4272.pdf",
@@ -101,8 +115,10 @@ const STANDBY_BRAND_SPECS = [
   {
     brand: "Kohler (Rehlko)",
     model: "26RCA",
-    lpRating: "26.0 kW (109 A @ 240V)",
-    ngRating: "24.0 kW (100 A @ 240V)",
+    lpKw: 26.0,
+    lpAmps: 109,
+    ngKw: 24.0,
+    ngAmps: 100,
     cooling: "Air-cooled",
     sourceLabel: "Kohler G4-315",
     sourceUrl: "https://techcomm.rehlko.com/techcomm/pdf/g4315.pdf",
@@ -111,8 +127,10 @@ const STANDBY_BRAND_SPECS = [
   {
     brand: "Champion",
     model: "18 kW fleX (201249)",
-    lpRating: "18.0 kW (75.0 A @ 240V)",
-    ngRating: "16.2 kW (67.5 A @ 240V)",
+    lpKw: 18.0,
+    lpAmps: 75.0,
+    ngKw: 16.2,
+    ngAmps: 67.5,
     cooling: "Air-cooled",
     sourceLabel: "Champion Fact Sheet",
     sourceUrl: "https://www.championpowerequipment.com/wp-content/uploads/2025/07/201249-FactSheet.pdf",
@@ -120,13 +138,18 @@ const STANDBY_BRAND_SPECS = [
   },
 ];
 
+function smallestNaturalGasMatch(planningWatts: number) {
+  const sorted = [...STANDBY_BRAND_SPECS].sort((a, b) => a.ngKw - b.ngKw);
+  return sorted.find((s) => s.ngKw * 1000 >= planningWatts) ?? null;
+}
+
 const TOC_ITEMS: TocItem[] = [
-  { id: "quick-answer", label: "Quick Answer: Common Standby Sizes" },
-  { id: "size-classes", label: "Standby Size Classes & Preset Loads" },
-  { id: "air-vs-liquid", label: "Air-Cooled (10-26 kW) vs. Liquid-Cooled" },
+  { id: "quick-answer", label: "Quick Answer: Load Tiers & Standby Match" },
+  { id: "size-classes", label: "House Load Tiers & Standby Size Match" },
+  { id: "air-vs-liquid", label: "Air-Cooled vs. Liquid-Cooled Standby" },
   { id: "brand-ratings", label: "Published Manufacturer Ratings (LP vs. NG)" },
-  { id: "load-management", label: "200A Service & Load Management (NEC 702)" },
-  { id: "installation-basics", label: "Transfer Switch, Permits & NFPA 37" },
+  { id: "load-management", label: "200A Service & Worked Load-Shed Example" },
+  { id: "installation-basics", label: "Transfer Switch, Fuel & NFPA 37" },
   { id: "faq", label: "Frequently Asked Questions" },
 ];
 
@@ -134,47 +157,64 @@ const FAQ_DATA = [
   {
     question: "What are the most common home standby generator sizes?",
     answer:
-      "Residential air-cooled standby generators typically range from 10 kW to 26 kW, with 14 kW, 18 kW, 20 kW, 22 kW, and 26 kW as the most common tiers. Larger homes with multiple central air conditioners or unmanaged electric heat step up to 30 kW and larger liquid-cooled units.",
+      "Published air-cooled residential standby models from Generac, Kohler, and Champion span 14 kW to 26 kW on liquid propane, with natural gas ratings from 12.0 kW to 24.0 kW. Homes whose unmanaged loads exceed 24.0 kW step up to liquid-cooled standby models.",
   },
   {
-    question: "Can a 20 kW or 22 kW generator run a 200-amp house?",
+    question: "Can an air-cooled standby generator run a 200-amp house?",
     answer:
-      "Yes, when paired with automatic load management modules under NEC 702. A 200-amp service panel does not draw 200 amps continuously. Load shedding pauses high-draw non-essential circuits such as electric water heaters or EV chargers while central air conditioning starts.",
+      "Yes, when paired with automatic load management modules under NEC 702. A 200-amp service panel does not draw 200 amps continuously. Load shedding drops non-essential heavy 240V circuits such as an electric water heater while central air conditioning starts.",
   },
   {
     question: "Why is a standby generator rated lower on natural gas than propane?",
     answer:
-      "Natural gas has lower volumetric energy density than liquid propane vapor, so the same engine displacement produces less peak horsepower on natural gas. For example, a 26 kW LP unit may deliver 22.5 kW to 24.0 kW on natural gas depending on the manufacturer.",
+      "Natural gas has lower volumetric energy density than liquid propane vapor, so the same engine produces less peak power on natural gas. For example, Kohler 26RCA is rated 26.0 kW on LP and 24.0 kW on natural gas, while Generac 26 kW is 26.0 kW LP and 22.5 kW NG.",
   },
   {
     question: "What is the difference between air-cooled and liquid-cooled standby generators?",
     answer:
-      "Air-cooled standby units (10 kW to 26 kW) run at 3,600 RPM using a fan-cooled twin-cylinder engine in a compact enclosure. Liquid-cooled models (typically 30 kW and up) use radiator cooling and 1,800 RPM engines for heavier continuous loads.",
+      "Air-cooled standby units rely on fan-cooled enclosures and top out at 22.5 kW to 24.0 kW on natural gas in the cited spec sheets. Liquid-cooled units use a radiator cooling loop to support higher continuous residential or estate loads.",
   },
   {
-    question: "How close to a house can a standby generator be installed?",
+    question: "Where can a home standby generator be placed near a house?",
     answer:
-      "NFPA 37 and manufacturer UL listings allow many residential enclosures as close as 18 inches from a combustible wall, provided they maintain 5 feet of clearance from operable windows, doors, and fresh-air vents. Always confirm local building codes.",
+      "Standby enclosures must follow NFPA 37 and the manufacturer's installation manual for clearances from building walls, operable windows, doors, and fresh-air intakes. Always confirm exact placement distances with your local building inspector.",
   },
   {
     question: "Do I need a permit and transfer switch for a standby generator?",
     answer:
-      "Yes. Hardwired home standby generators require an automatic transfer switch (ATS) sized to your service or sub-panel, electrical and fuel-gas permits, and installation by licensed electrical and plumbing professionals.",
-  },
-  {
-    question: "Do I need to upgrade my natural gas meter for a 22 kW or 26 kW standby generator?",
-    answer:
-      "Often yes. Many older homes have 250 CFH natural gas meters that cannot supply both a 22 kW to 26 kW generator at full load and existing gas furnaces or water heaters. Your gas utility or plumber checks total BTU demand before installation.",
+      "Yes. Hardwired home standby generators require a UL-listed automatic transfer switch (ATS) sized to your service or sub-panel, electrical and fuel-gas permits, and installation by licensed electrical and plumbing professionals.",
   },
 ];
 
 export default function HomeStandbyGeneratorSizesPage() {
-  const centralAcRow = HOUSE_GENERATOR_SIZE_CHART.find(
-    (r) => r.id === "central_ac_managed"
-  )!;
-  const wholeHouseRow = HOUSE_GENERATOR_SIZE_CHART.find(
-    (r) => r.id === "whole_house_managed"
-  )!;
+  const minimalRow = HOUSE_GENERATOR_SIZE_CHART.find((r) => r.id === "minimal_essentials")!;
+  const essentialsPumpRow = HOUSE_GENERATOR_SIZE_CHART.find((r) => r.id === "essentials_well_pump")!;
+  const centralAcRow = HOUSE_GENERATOR_SIZE_CHART.find((r) => r.id === "central_ac_managed")!;
+  const wholeHouseRow = HOUSE_GENERATOR_SIZE_CHART.find((r) => r.id === "whole_house_managed")!;
+
+  const centralAcMatch = smallestNaturalGasMatch(centralAcRow.planningWatts)!;
+  const wholeHouseMatch = smallestNaturalGasMatch(wholeHouseRow.planningWatts)!;
+
+  // Worked un-shed comparison: whole_house_managed + 4,500 W electric water heater running simultaneously
+  const wholeHouseSpec = HOUSE_CHART_SPECS.find((s) => s.id === "whole_house_managed")!;
+  const waterHeaterDef = DEFAULT_APPLIANCES.find((a) => a.id === "water_heater_electric")!;
+  const unshedAppliances = [
+    ...buildAppliancesFromSpec(wholeHouseSpec.items),
+    {
+      id: waterHeaterDef.id,
+      name: waterHeaterDef.name,
+      category: waterHeaterDef.category,
+      quantity: 1,
+      runningWatts: waterHeaterDef.defaultRunningWatts,
+      startingWatts: waterHeaterDef.defaultStartingWatts,
+      isCustom: false,
+    },
+  ];
+  const unshedCalc = calculateGeneratorSize({
+    appliances: unshedAppliances,
+    powerFactor: 1.0,
+  });
+  const unshedMatch = smallestNaturalGasMatch(unshedCalc.planningCapacityWatts);
 
   const articleSchema = generateArticleSchema({
     headline: PAGE_TITLE,
@@ -230,7 +270,7 @@ export default function HomeStandbyGeneratorSizesPage() {
               {PAGE_TITLE}
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-              Compare standard residential standby size classes from 10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled units, including natural gas vs. LP ratings and NEC 702 load management.
+              Match residential load tiers to published air-cooled and liquid-cooled standby generator ratings, natural gas vs. LP derating, and NEC 702 load management.
             </p>
             <ArticleDateByline datePublished="2026-12-15" lastModified="2026-12-15" />
             <p className="text-xs font-medium text-slate-600">
@@ -244,11 +284,11 @@ export default function HomeStandbyGeneratorSizesPage() {
               alt={HERO_ALT}
               aspectRatio="video"
               objectFit="contain"
-              caption="Figure 1: Residential standby generator tiers from 10 kW essential-circuit backup to 30 kW+ liquid-cooled systems."
+              caption="Figure 1: Residential backup load tiers matched against published natural gas standby generator ratings."
             >
               <Image
                 src={HERO_IMAGE}
-                alt="CAD technical diagram comparing air-cooled 10 kW to 26 kW and liquid-cooled 30 kW+ home standby generator sizes, fuel derating, and automatic transfer switch load management."
+                alt="CAD technical diagram comparing residential backup load tiers from 1,700 W essentials to 22,000 W load-managed whole-house standby and liquid-cooled systems."
                 fill
                 className="object-contain"
                 priority
@@ -266,17 +306,20 @@ export default function HomeStandbyGeneratorSizesPage() {
             <section id="quick-answer" className="space-y-4 scroll-mt-24">
               <div className="p-6 rounded-lg bg-white border border-slate-200 border-l-4 border-l-blue-600 space-y-3">
                 <h2 className="text-xl font-bold text-slate-900">
-                  Quick Answer: Standard Home Standby Size Classes
+                  Quick Answer: Matching Standby Sizes to House Load Tiers
                 </h2>
                 <p className="text-slate-700 leading-relaxed">
-                  Residential air-cooled standby generators span from <strong>10 kW to 26 kW</strong> (on liquid propane). Units from 10 kW to 14 kW cover essential circuits, 14 kW to 18 kW handle a single 3-ton central AC with load management, and 20 kW to 26 kW cover managed whole-house backup.
+                  For any load tier, pick the smallest common standby unit whose natural gas rating from its published specification sheet meets or exceeds the tier&apos;s planning watts. Essential-circuit loads span {minimalRow.minWatts.toLocaleString()} to {essentialsPumpRow.maxWatts.toLocaleString()} W, while managed whole-house loads span {centralAcRow.minWatts.toLocaleString()} to {wholeHouseRow.maxWatts.toLocaleString()} W.
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Homes with 400-amp service, multiple central HVAC systems, or unmanaged electric heat require <strong>30 kW and larger liquid-cooled</strong> units. For step-by-step load math, read our{" "}
+                  In our published standby table, a {centralAcRow.suggestedClass} load ({Math.round(centralAcRow.planningWatts).toLocaleString()} W planning) fits a {centralAcMatch.brand} {centralAcMatch.model} ({centralAcMatch.ngKw.toFixed(1)} kW NG). A {wholeHouseRow.suggestedClass} load ({Math.round(wholeHouseRow.planningWatts).toLocaleString()} W planning) fits a {wholeHouseMatch.brand} {wholeHouseMatch.model} ({wholeHouseMatch.ngKw.toFixed(1)} kW NG).
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Read our{" "}
                   <Link href="/what-size-generator-do-i-need-for-my-house" className="text-blue-700 font-semibold hover:underline">
                     house generator sizing guide
                   </Link>{" "}
-                  or model your own circuits in the{" "}
+                  or model your exact circuits in the{" "}
                   <Link href="/generator-size-calculator" className="text-blue-700 font-semibold hover:underline">
                     Generator Size Calculator
                   </Link>.
@@ -286,10 +329,10 @@ export default function HomeStandbyGeneratorSizesPage() {
 
             <section id="size-classes" className="space-y-4 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-                Standby Size Classes &amp; Preset Load Benchmarks
+                House Load Tiers &amp; Standby Size Match
               </h2>
               <p className="text-slate-700 leading-relaxed">
-                The table below uses CalcMyPower&apos;s verified preset engine (`calculateGeneratorSize`) to connect real appliance loads to standby and portable generator classes. Notice how central AC startup surge drives planning demand upward.
+                The table below is computed with the same formula as our Generator Size Calculator. Each row sums running watts, adds the single largest motor startup surge, and applies a 1.25x planning factor.
               </p>
               <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs sm:text-sm">
@@ -299,7 +342,7 @@ export default function HomeStandbyGeneratorSizesPage() {
                       <th className="p-3">Running</th>
                       <th className="p-3">Peak Surge</th>
                       <th className="p-3">Planning (1.25x)</th>
-                      <th className="p-3">Generator Class</th>
+                      <th className="p-3">Chart Load Class</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 text-slate-700">
@@ -316,64 +359,54 @@ export default function HomeStandbyGeneratorSizesPage() {
                 </table>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Under our managed central-AC preset, planning demand is{" "}
-                <strong>{Math.round(centralAcRow.planningWatts).toLocaleString()} W</strong>, fitting the{" "}
-                <strong>{centralAcRow.suggestedClass}</strong> tier. With a 4-ton AC, well pump, and kitchen circuits (water heater shed), planning demand is{" "}
-                <strong>{Math.round(wholeHouseRow.planningWatts).toLocaleString()} W</strong>, fitting the{" "}
-                <strong>{wholeHouseRow.suggestedClass}</strong> tier.
+                Essential-circuit presets ({minimalRow.suggestedClass} through {essentialsPumpRow.suggestedClass}) can run on portable generators or an entry-level {STANDBY_BRAND_SPECS[1].lpKw.toFixed(0)} kW standby unit ({STANDBY_BRAND_SPECS[1].ngKw.toFixed(1)} kW NG) wired to a sub-panel transfer switch.
               </p>
             </section>
 
             <section id="air-vs-liquid" className="space-y-4 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-                Air-Cooled (10 to 26 kW) vs. Liquid-Cooled (30 kW+)
+                Air-Cooled vs. Liquid-Cooled Standby Units
               </h2>
               <p className="text-slate-700 leading-relaxed">
-                Air-cooled standby generators cover most single-family homes from 10 kW to 26 kW. They use twin-cylinder engines turning at 3,600 RPM, require no radiator coolant checks, and fit inside a roughly 4-foot-long aluminum enclosure.
+                Air-cooled standby generators cover most single-family residential backup tiers. In the published specification sheets below, air-cooled models span {STANDBY_BRAND_SPECS[1].lpKw.toFixed(0)} kW to {STANDBY_BRAND_SPECS[0].lpKw.toFixed(0)} kW on liquid propane, delivering {STANDBY_BRAND_SPECS[1].ngKw.toFixed(1)} kW to {STANDBY_BRAND_SPECS[3].ngKw.toFixed(1)} kW on natural gas.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Liquid-cooled standby generators begin around 30 kW and extend above 60 kW for residential estates. They use automotive-style radiator cooling and often operate at 1,800 RPM for quieter sustained heavy-load output.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                Jumping from air-cooled to liquid-cooled increases pad footprint, gas-meter capacity requirements, and transfer-switch hardware complexity. Many 200-amp homes avoid that jump by using smart load management on a 20 kW to 26 kW air-cooled unit.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                Operating speed also shapes acoustic comfort and service intervals. Air-cooled 3,600 RPM engines are compact and cost-effective for occasional residential outages, while 1,800 RPM liquid-cooled engines run cooler under multi-day continuous loads in hot climates.
+                Liquid-cooled standby generators use a radiator cooling loop and serve larger homes whose connected loads exceed the {STANDBY_BRAND_SPECS[0].ngKw.toFixed(1)} kW to {STANDBY_BRAND_SPECS[3].ngKw.toFixed(1)} kW natural gas ceiling of air-cooled models.
               </p>
               <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
                     <tr>
-                      <th className="p-3">Standby Architecture</th>
-                      <th className="p-3">Typical Output Range</th>
-                      <th className="p-3">Engine Speed &amp; Cooling</th>
-                      <th className="p-3">Best-Fit Home Profile</th>
+                      <th className="p-3">Backup Tier</th>
+                      <th className="p-3">Chart Range</th>
+                      <th className="p-3">Planning Watts</th>
+                      <th className="p-3">Smallest Cited NG Match</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 text-slate-700">
                     <tr>
-                      <td className="p-3 font-medium text-slate-900">Essential-Circuit Air-Cooled</td>
-                      <td className="p-3 font-mono">10 to 14 kW</td>
-                      <td className="p-3">3,600 RPM air-cooled V-twin</td>
-                      <td className="p-3">Fridge, furnace, well pump, sump, lights via sub-panel ATS</td>
+                      <td className="p-3 font-medium text-slate-900">Essentials + Well Pump</td>
+                      <td className="p-3 font-mono">{essentialsPumpRow.suggestedClass}</td>
+                      <td className="p-3 font-mono">{Math.round(essentialsPumpRow.planningWatts).toLocaleString()} W</td>
+                      <td className="p-3">{STANDBY_BRAND_SPECS[1].brand} {STANDBY_BRAND_SPECS[1].model} ({STANDBY_BRAND_SPECS[1].ngKw.toFixed(1)} kW NG)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-medium text-slate-900">Single-HVAC Air-Cooled</td>
-                      <td className="p-3 font-mono">14 to 18 kW</td>
-                      <td className="p-3">3,600 RPM air-cooled V-twin</td>
-                      <td className="p-3">Essential circuits plus one 3-ton central AC (managed)</td>
+                      <td className="p-3 font-medium text-slate-900">3-Ton Central AC (Managed)</td>
+                      <td className="p-3 font-mono">{centralAcRow.suggestedClass}</td>
+                      <td className="p-3 font-mono">{Math.round(centralAcRow.planningWatts).toLocaleString()} W</td>
+                      <td className="p-3">{centralAcMatch.brand} {centralAcMatch.model} ({centralAcMatch.ngKw.toFixed(1)} kW NG)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-medium text-slate-900">Whole-House Managed Air-Cooled</td>
-                      <td className="p-3 font-mono">20 to 26 kW</td>
-                      <td className="p-3">3,600 RPM air-cooled V-twin</td>
-                      <td className="p-3">200A panel with 4-ton AC, well pump, and load shedding</td>
+                      <td className="p-3 font-medium text-slate-900">Whole-House (Managed)</td>
+                      <td className="p-3 font-mono">{wholeHouseRow.suggestedClass}</td>
+                      <td className="p-3 font-mono">{Math.round(wholeHouseRow.planningWatts).toLocaleString()} W</td>
+                      <td className="p-3">{wholeHouseMatch.brand} {wholeHouseMatch.model} ({wholeHouseMatch.ngKw.toFixed(1)} kW NG)</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-medium text-slate-900">Estate / Commercial Liquid-Cooled</td>
-                      <td className="p-3 font-mono">30 kW and up</td>
-                      <td className="p-3">1,800 RPM radiator liquid-cooled</td>
-                      <td className="p-3">400A service, dual HVAC, or unmanaged heavy electric loads</td>
+                      <td className="p-3 font-medium text-slate-900">Whole-House (Un-Shed Example)</td>
+                      <td className="p-3 font-mono">Above {STANDBY_BRAND_SPECS[3].ngKw.toFixed(1)} kW NG</td>
+                      <td className="p-3 font-mono">{Math.round(unshedCalc.planningCapacityWatts).toLocaleString()} W</td>
+                      <td className="p-3">{unshedMatch ? `${unshedMatch.brand} ${unshedMatch.model}` : "Liquid-cooled standby tier"}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -403,8 +436,12 @@ export default function HomeStandbyGeneratorSizesPage() {
                         <td className="p-3 font-medium text-slate-900">
                           {spec.brand} {spec.model}
                         </td>
-                        <td className="p-3 font-mono">{spec.lpRating}</td>
-                        <td className="p-3 font-mono">{spec.ngRating}</td>
+                        <td className="p-3 font-mono">
+                          {spec.lpKw.toFixed(1)} kW ({spec.lpAmps} A @ 240V)
+                        </td>
+                        <td className="p-3 font-mono">
+                          {spec.ngKw.toFixed(1)} kW ({spec.ngAmps} A @ 240V)
+                        </td>
                         <td className="p-3">
                           <a
                             href={spec.sourceUrl}
@@ -423,17 +460,11 @@ export default function HomeStandbyGeneratorSizesPage() {
               <p className="text-sm text-slate-600 leading-relaxed">
                 When sizing for a natural gas hookup, always compare your NEC 220 load against the <strong>Natural Gas column</strong> rather than the headline LP badge number.
               </p>
-              <p className="text-slate-700 leading-relaxed">
-                Fuel supply volume also scales sharply with kW. A 22 kW to 26 kW standby generator can demand over 300 cubic feet per hour of natural gas at full load, which often exceeds older residential 250 CFH gas meters.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                For liquid propane (LP) installations, cold winter weather reduces tank vaporization rates. Larger generators often require 500-gallon or twin 120-gallon ASME tanks so propane pressure stays steady when outdoor temperatures drop below freezing.
-              </p>
             </section>
 
             <section id="load-management" className="space-y-4 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-                How Load Management Fits a 200A Service Under NEC 702
+                200A Service &amp; Worked Load-Shed Example (NEC 702)
               </h2>
               <p className="text-slate-700 leading-relaxed">
                 Under National Electrical Code (NEC) Article 702 for optional standby systems, a generator must carry the entire connected load unless automatic energy management equipment sheds lower-priority circuits. Load calculation itself follows NEC Article 220.
@@ -441,46 +472,57 @@ export default function HomeStandbyGeneratorSizesPage() {
               <p className="text-slate-700 leading-relaxed">
                 A 200-amp main service panel sets the upper ampacity of the automatic transfer switch (200 A), not the required generator wattage. Most 200-amp homes run far fewer amps continuously than the breaker rating.
               </p>
-              <p className="text-slate-700 leading-relaxed">
-                Load-shedding modules monitor generator frequency and current. If your central air conditioner starts while an electric water heater, dryer, or EV charger is active, the controller temporarily drops those non-essential 240V loads so a{" "}
-                <strong>{wholeHouseRow.suggestedClass}</strong> unit keeps voltage stable.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                Adding a soft-start kit to a 3-ton or 4-ton central air conditioner can also cut compressor locked-rotor startup surge substantially. Lowering startup surge prevents nuisance frequency dips when multiple motors cycle during an outage.
-              </p>
+              <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 text-sm text-slate-700">
+                <h3 className="font-bold text-slate-900">
+                  Worked Example: Shedding One 4,500 W Water Heater
+                </h3>
+                <p className="leading-relaxed">
+                  With load management shedding the {waterHeaterDef.defaultRunningWatts.toLocaleString()} W electric water heater while the 4-ton central AC starts, our whole-house preset totals{" "}
+                  <strong>{wholeHouseRow.runningWatts.toLocaleString()} W running</strong>,{" "}
+                  <strong>{wholeHouseRow.startingWatts.toLocaleString()} W peak</strong>, and{" "}
+                  <strong>{Math.round(wholeHouseRow.planningWatts).toLocaleString()} W planning</strong>. That fits inside the {wholeHouseMatch.brand} {wholeHouseMatch.model} ({wholeHouseMatch.ngKw.toFixed(1)} kW NG).
+                </p>
+                <p className="leading-relaxed">
+                  Without load shedding, adding the {waterHeaterDef.defaultRunningWatts.toLocaleString()} W water heater raises running load to{" "}
+                  <strong>{unshedCalc.totalRunningWatts.toLocaleString()} W</strong>, peak demand to{" "}
+                  <strong>{unshedCalc.peakStartingDemand.toLocaleString()} W</strong>, and planning capacity to{" "}
+                  <strong>{Math.round(unshedCalc.planningCapacityWatts).toLocaleString()} W</strong>, exceeding every air-cooled natural gas model in our table.
+                </p>
+              </div>
             </section>
 
             <section id="installation-basics" className="space-y-4 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-                Installation Basics: Transfer Switch, Permits &amp; NFPA 37
+                Transfer Switch, Fuel Pressure &amp; NFPA 37 Basics
               </h2>
               <p className="text-slate-700 leading-relaxed">
-                Every permanent standby generator connects through a UL-listed Automatic Transfer Switch (ATS). Whole-house systems use a service-entrance-rated ATS upstream of the main panel, while 10 kW to 14 kW essential-circuit setups often use a smaller sub-panel ATS.
+                Every permanent standby generator connects through a UL-listed Automatic Transfer Switch (ATS). Whole-house systems use a service-entrance-rated ATS upstream of the main panel, while essential-circuit setups often use a smaller sub-panel ATS.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                A service-entrance ATS must match your utility main breaker ampacity, typically 100 A or 200 A for single-panel homes, or twin 200 A switches on a 400 A split service. Inside the switch, utility and generator contactors are mechanically and electrically interlocked so they can never backfeed utility lines.
+                A service-entrance ATS must match your utility main breaker ampacity, such as 100 A or 200 A on single-panel homes, or twin 200 A switches on a 400 A split service. Inside the switch, utility and generator contactors are interlocked so they cannot backfeed utility lines.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                An essential-circuit sub-panel ATS moves only 8 to 16 critical branch circuits onto dedicated backup breakers. That keeps a 10 kW to 14 kW air-cooled unit from ever seeing central air conditioning or electric range loads during an outage.
+                An essential-circuit sub-panel ATS moves only selected critical branch circuits onto dedicated backup breakers. That keeps a smaller air-cooled standby unit isolated from central air conditioning or electric water heating during an outage.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Placement must follow NFPA 37 and the manufacturer&apos;s installation manual. Many UL-listed residential enclosures permit 18-inch clearance from a building wall, while requiring 5 feet from operable windows, doors, and fresh-air intakes to keep exhaust out.
+                Placement must follow NFPA 37 and the manufacturer&apos;s installation manual for distances from building walls, operable windows, doors, and fresh-air intakes so exhaust cannot enter living spaces.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Fuel piping and utility meter capacity are just as critical as electrical sizing. A 22 kW or 26 kW unit requires high-volume natural gas flow at 5 to 7 inches water column, so utility meter upgrades and licensed gas-fitter permitting are standard steps.
+                Fuel supply pressure and volume are equally critical. Kohler&apos;s 26RCA sheet (G4-315) specifies{" "}
+                <strong>3.5 to 11 inches water column</strong> for natural gas and{" "}
+                <strong>7 to 11 inches water column</strong> for LP, while Champion&apos;s 18 kW fleX sheet (201249) lists{" "}
+                <strong>292.6 cubic feet per hour (ft3/hr)</strong> of natural gas at full load.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Once installed, standby generators run a weekly or bi-weekly automated self-test exercise cycle for 5 to 12 minutes to keep battery voltage charged and engine seals lubricated. Air-cooled units also need annual oil, filter, and spark-plug service, plus oil changes after extended outage runs.
+                Have your gas utility or licensed plumber verify meter capacity, pipe diameter, and cold-weather LP tank vaporization before ordering equipment. After installation, automated exercise modes keep the unit ready, such as Kohler&apos;s{" "}
+                <strong>90-second Eco-Exercise</strong> or{" "}
+                <strong>20-minute exercise</strong> options listed in G4-315.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Concrete or composite mounting pads should sit level above local flood grade with solid drainage. Keep snow, leaves, and shrubs clear of intake louvers so air-cooled engines do not overheat under sustained summer or winter loads.
-              </p>
-              <p className="text-slate-700 leading-relaxed">
-                If your outage plan focuses on essential circuits rather than whole-home automation, compare permanent standby units against dual-voltage portable options in our{" "}
+                If your outage plan focuses on essential circuits rather than whole-home automation, compare permanent standby units against portable options in our{" "}
                 <Link href="/generator-fuel-consumption-calculator" className="text-blue-700 font-medium hover:underline">
                   Generator Fuel Consumption Calculator
-                </Link>{" "}
-                to estimate multi-day fuel storage needs.
+                </Link>.
               </p>
             </section>
 

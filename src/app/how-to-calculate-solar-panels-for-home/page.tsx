@@ -15,7 +15,6 @@ import ZoomableArticleImage from "@/components/article/ZoomableArticleImage";
 import { ArticleDateByline } from "@/components/article/ArticleDateByline";
 import {
   calculateSolarSystemSize,
-  REGIONAL_SUN_PRESETS,
   SOLAR_SYSTEM_SIZE_DEFAULTS,
 } from "@/lib/calculators/solar-system-size";
 
@@ -25,7 +24,7 @@ const PAGE_DESCRIPTION =
   "Calculate home solar panel needs step by step: 12-month kWh, NREL peak sun hours, 22% system losses, array kW, and 400W panel count.";
 const HERO_IMAGE = "/images/articles/how-to-calculate-solar-panels-for-home-cad.svg";
 const HERO_ALT =
-  "CAD technical flow diagram showing how to calculate home solar panel count from annual kWh, peak sun hours, 22 percent system losses, and module wattage.";
+  "CAD technical flow diagram showing how to calculate home solar panel count from monthly kWh, peak sun hours, 22 percent system losses, and module wattage.";
 
 export const metadata: Metadata = {
   title: "How to Calculate Solar Panels for Your Home",
@@ -154,7 +153,7 @@ const SOLAR_HOME_WORKED_EXAMPLES = [
 
 const TOC_ITEMS: TocItem[] = [
   { id: "quick-answer", label: "Quick Answer & Core Formula" },
-  { id: "annual-kwh", label: "Step 1: Find Your Annual kWh" },
+  { id: "annual-kwh", label: "Step 1: Monthly kWh Baseline" },
   { id: "peak-sun-hours", label: "Step 2: Look Up Peak Sun Hours" },
   { id: "system-losses", label: "Step 3: Apply System Losses" },
   { id: "array-and-panels", label: "Step 4: Array kW & Panel Count" },
@@ -287,10 +286,10 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                   Quick Answer: The 4-Step Solar Sizing Method
                 </h2>
                 <p className="text-slate-700 leading-relaxed">
-                  To calculate home solar panel needs, divide your daily electricity use (annual kWh divided by 365) by your local peak sun hours and a {DEFAULT_PR_DECIMAL.toFixed(2)} performance factor ({DEFAULT_LOSS_PERCENT}% losses). Then divide that array wattage by one panel&apos;s wattage and round up.
+                  To calculate home solar panel needs, divide your daily electricity use (monthly kWh divided by {DEFAULT_DAYS}) by your local peak sun hours and a {DEFAULT_PR_DECIMAL.toFixed(2)} performance factor ({DEFAULT_LOSS_PERCENT}% losses). If you have an annual total, divide it by 12 first. Then divide that array wattage by one panel&apos;s wattage and round up.
                 </p>
                 <div className="p-3 rounded bg-slate-50 border border-slate-200 font-mono text-xs sm:text-sm text-slate-900">
-                  Array kW = Annual kWh / (365 x Peak Sun Hours x {DEFAULT_PR_DECIMAL.toFixed(2)}) | Panels = Ceil(Array Watts / {DEFAULT_PANEL_WATTS} W)
+                  Array kW = (Monthly kWh / {DEFAULT_DAYS}) / (Peak Sun Hours x {DEFAULT_PR_DECIMAL.toFixed(2)}) | Panels = Ceil(Array Watts / {DEFAULT_PANEL_WATTS} W)
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   For a {avgEx.monthlyKwh.toLocaleString()} kWh/month home at {avgEx.peakSunHours} peak sun hours, the math gives{" "}
@@ -305,13 +304,13 @@ export default function HowToCalculateSolarPanelsForHomePage() {
 
             <section id="annual-kwh" className="space-y-4 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-                Step 1: Find Your Annual kWh from 12 Months of Bills
+                Step 1: Find Your Monthly kWh Baseline from 12 Months of Bills
               </h2>
               <p className="text-slate-700 leading-relaxed">
                 Start with kilowatt-hours (kWh), not dollar totals. Utility bills bundle fixed customer fees, tiered rate steps, and seasonal surcharges that obscure how much actual energy your home consumes.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Add up 12 consecutive monthly kWh readings from your utility portal or paper statements. Twelve full months capture both summer air conditioning peaks and winter heating or lighting demand.
+                Add up 12 consecutive monthly kWh readings from your utility portal or paper statements, then divide that annual total by 12 to get your average monthly usage. Twelve full months capture both summer air conditioning peaks and winter heating or lighting demand.
               </p>
               <p className="text-slate-700 leading-relaxed">
                 According to{" "}
@@ -321,16 +320,19 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                   rel="noopener noreferrer"
                   className="text-blue-700 font-medium hover:underline"
                 >
-                  U.S. Energy Information Administration (EIA) Table 5.A
-                </a>
-                , the average U.S. residential customer uses roughly 10,500 to 10,800 kWh per year, or about 880 to 900 kWh per month. Homes with electric heating or cooling in hot climates often exceed 1,200 kWh per month.
+                  2022 U.S. Energy Information Administration (EIA) Table 5.A
+                </a>{" "}
+                data, the average U.S. residential customer uses 10,791 kWh per year, or about 899 kWh per month. Homes with electric heating or cooling in hot climates often exceed 1,200 kWh per month.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                If you only have a monthly average, multiply by 12 for an annual estimate or divide by {DEFAULT_DAYS} days for daily kWh. Our{" "}
+                Once you have your monthly average, divide by {DEFAULT_DAYS} days to get your daily kWh target. If you only have an annual kWh total, divide it by 12 first before entering it into the{" "}
+                <Link href="/solar-system-size-calculator" className="text-blue-700 font-medium hover:underline">
+                  Solar System Size Calculator
+                </Link>
+                , or sum individual appliances in our{" "}
                 <Link href="/electricity-use-calculator" className="text-blue-700 font-medium hover:underline">
                   Electricity Use Calculator
-                </Link>{" "}
-                can also sum individual appliance loads if you lack utility history.
+                </Link>.
               </p>
             </section>
 
@@ -365,26 +367,9 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 </a>
                 . Across the contiguous United States, annual averages typically span from 3.5 PSH in northern cloudy regions to 6.0 PSH in the desert Southwest.
               </p>
-              <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
-                    <tr>
-                      <th className="p-3">U.S. Solar Region Baseline</th>
-                      <th className="p-3">Peak Sun Hours</th>
-                      <th className="p-3">Representative States / Climate</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-slate-700">
-                    {REGIONAL_SUN_PRESETS.map((reg) => (
-                      <tr key={reg.id}>
-                        <td className="p-3 font-medium text-slate-900">{reg.label}</td>
-                        <td className="p-3 font-mono">{reg.peakSunHours.toFixed(1)} hrs/day</td>
-                        <td className="p-3">{reg.regionDescription}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <p className="text-slate-700 leading-relaxed">
+                Pulling your own ZIP code from NREL PVWatts avoids regional guesswork because local cloud cover, elevation, and coastal fog shift daily irradiance across short distances. Enter the annual average peak sun hours for grid-tied net-metered homes.
+              </p>
               <p className="text-slate-700 leading-relaxed">
                 Winter peak sun hours can drop to half of summer levels in northern latitudes. If your utility bills peak in winter or you live off-grid without net metering, size against winter irradiance or consult our{" "}
                 <Link href="/solar-battery-calculator" className="text-blue-700 font-medium hover:underline">
@@ -424,10 +409,10 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 Step 4: Calculate Array kW and Panel Count
               </h2>
               <p className="text-slate-700 leading-relaxed">
-                Once you have annual kWh, peak sun hours, and the {DEFAULT_PR_DECIMAL.toFixed(2)} performance factor, compute your required DC nameplate capacity in kilowatts:
+                Once you have monthly kWh, peak sun hours, and the {DEFAULT_PR_DECIMAL.toFixed(2)} performance factor, compute your required DC nameplate capacity in kilowatts. If you have an annual total, divide it by 12 first:
               </p>
               <div className="p-4 rounded-lg bg-white border border-slate-200 font-mono text-xs sm:text-sm text-slate-900 space-y-2">
-                <div>1. Daily Target (kWh/day) = Monthly kWh / {DEFAULT_DAYS} (or Annual kWh / 365)</div>
+                <div>1. Daily Target (kWh/day) = Monthly kWh / {DEFAULT_DAYS}</div>
                 <div>2. Required Array (kW DC) = Daily Target / (Peak Sun Hours x {DEFAULT_PR_DECIMAL.toFixed(2)})</div>
                 <div>3. Panel Count = Ceil((Required Array kW x 1,000) / {DEFAULT_PANEL_WATTS} W)</div>
               </div>
@@ -484,7 +469,7 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 <strong>{SOLAR_HOME_WORKED_EXAMPLES[3].result.roundedPanelCount} panels</strong> at 3.5 PSH.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Choosing higher-wattage modules reduces total panel count and racking labor for the same target kW. For the {avgEx.monthlyKwh.toLocaleString()} kWh/month average home, here is how panel wattage changes the module count:
+                Choosing higher-wattage modules reduces total panel count and racking labor for the same target kW. For the {avgEx.monthlyKwh.toLocaleString()} kWh/month average home, here is how panel wattage changes the module count and installed DC capacity:
               </p>
               <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs sm:text-sm">
@@ -494,7 +479,6 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                       <th className="p-3">Exact Count</th>
                       <th className="p-3">Rounded Panels</th>
                       <th className="p-3">Installed kW DC</th>
-                      <th className="p-3">Est. Roof Area</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 text-slate-700">
@@ -504,12 +488,14 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                         <td className="p-3 font-mono">{row.rawCount.toFixed(2)}</td>
                         <td className="p-3 font-mono font-semibold text-blue-700">{row.roundedCount} panels</td>
                         <td className="p-3 font-mono">{row.installedKw.toFixed(2)} kW</td>
-                        <td className="p-3 font-mono">{row.estimatedRoofSqFt.toLocaleString()} sq ft</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Note that higher-wattage panels are often physically larger per module, so roof layout still depends on exact module dimensions from the manufacturer datasheet rather than panel count alone.
+              </p>
             </section>
 
             <section id="roof-space" className="space-y-4 scroll-mt-24">

@@ -258,5 +258,20 @@ describe("Solar System Size Calculator Engine", () => {
         expect(res.actualArraySizeKw).toBeCloseTo((res.roundedPanelCount * 400) / 1000, 4);
       }
     });
+
+    test("matches the solar guide Quick Answer example using monthlyKwh / 30", () => {
+      const quickAnswer = calculateSolarSystemSize({
+        monthlyKwh: 900,
+        daysInMonth: 30,
+        peakSunHours: 4.5,
+        performanceRatioPercent: 78,
+        panelWattage: 400,
+      });
+
+      expect(quickAnswer.isValid).toBe(true);
+      expect(quickAnswer.dailyEnergyKwh).toBe(30);
+      expect(formatKw(quickAnswer.systemSizeKw)).toBe("8.55");
+      expect(quickAnswer.roundedPanelCount).toBe(22);
+    });
   });
 });

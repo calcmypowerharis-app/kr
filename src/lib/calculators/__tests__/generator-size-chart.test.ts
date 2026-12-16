@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import {
   HOUSE_CHART_SPECS,
   HOUSE_GENERATOR_SIZE_CHART,
@@ -104,5 +106,45 @@ describe("House & RV Generator Size Charts (Single Source of Truth)", () => {
       expect(row.startingWatts).toBe(expected.peakStartingDemand);
       expect(row.planningWatts).toBe(expected.planningCapacityWatts);
     });
+  });
+
+  it("ensures every literal W or kW range in home-standby-generator-sizes/page.tsx overlaps HOUSE_GENERATOR_SIZE_CHART", () => {
+    const pagePath = path.join(
+      process.cwd(),
+      "src",
+      "app",
+      "home-standby-generator-sizes",
+      "page.tsx"
+    );
+    const source = fs.readFileSync(pagePath, "utf8");
+    const overlaps = (a: [number, number], b: [number, number]) =>
+      a[0] <= b[1] && b[0] <= a[1];
+
+    const wMatches = [...source.matchAll(/(\d[\d,]*)\s+to\s+(\d[\d,]*)\s+W\b/g)];
+    const kwMatches = [...source.matchAll(/(\d[\d,]*)\s+to\s+(\d[\d,]*)\s+kW\b/g)];
+    const ranges: [number, number][] = [
+      ...wMatches.map(
+        (m): [number, number] => [
+          Number(m[1].replace(/,/g, "")),
+          Number(m[2].replace(/,/g, "")),
+        ]
+      ),
+      ...kwMatches.map(
+        (m): [number, number] => [
+          Number(m[1].replace(/,/g, "")) * 1000,
+          Number(m[2].replace(/,/g, "")) * 1000,
+        ]
+      ),
+    ];
+
+    for (const range of ranges) {
+      const matchesChart = HOUSE_GENERATOR_SIZE_CHART.some((row) =>
+        overlaps(range, [row.minWatts, row.maxWatts])
+      );
+      expect(
+        matchesChart,
+        `Range ${range[0]}-${range[1]} W in standby guide does not match HOUSE_GENERATOR_SIZE_CHART`
+      ).toBe(true);
+    }
   });
 });
