@@ -103,7 +103,7 @@ const SOLAR_HOME_WORKED_EXAMPLES = [
   },
   {
     id: "avg-national",
-    label: "Average U.S. Home (National Avg, 4.5 PSH)",
+    label: "900 kWh/mo Home (Close to U.S. Avg, 4.5 PSH)",
     monthlyKwh: 900,
     peakSunHours: 4.5,
     result: calculateSolarSystemSize({
@@ -115,7 +115,7 @@ const SOLAR_HOME_WORKED_EXAMPLES = [
   },
   {
     id: "avg-north",
-    label: "Average U.S. Home (Northern U.S., 3.5 PSH)",
+    label: "900 kWh/mo Home (Close to U.S. Avg, Northern U.S., 3.5 PSH)",
     monthlyKwh: 900,
     peakSunHours: 3.5,
     result: calculateSolarSystemSize({
@@ -320,9 +320,9 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                   rel="noopener noreferrer"
                   className="text-blue-700 font-medium hover:underline"
                 >
-                  2022 U.S. Energy Information Administration (EIA) Table 5.A
+                  2024 U.S. Energy Information Administration (EIA) Table 5.A
                 </a>{" "}
-                data, the average U.S. residential customer uses 10,791 kWh per year, or about 899 kWh per month. Homes with electric heating or cooling in hot climates often exceed 1,200 kWh per month.
+                data, the average U.S. residential customer uses 863 kWh per month, or about 10,356 kWh per year. Homes with electric heating or cooling in hot climates often exceed 1,200 kWh per month.
               </p>
               <p className="text-slate-700 leading-relaxed">
                 Once you have your monthly average, divide by {DEFAULT_DAYS} days to get your daily kWh target. If you only have an annual kWh total, divide it by 12 first before entering it into the{" "}
@@ -469,7 +469,7 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 <strong>{SOLAR_HOME_WORKED_EXAMPLES[3].result.roundedPanelCount} panels</strong> at 3.5 PSH.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                Choosing higher-wattage modules reduces total panel count and racking labor for the same target kW. For the {avgEx.monthlyKwh.toLocaleString()} kWh/month average home, here is how panel wattage changes the module count and installed DC capacity:
+                Choosing higher-wattage modules reduces total panel count and racking labor for the same target kW. For a {avgEx.monthlyKwh.toLocaleString()} kWh/month home (close to the U.S. average), here is how panel wattage changes the module count and installed DC capacity:
               </p>
               <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs sm:text-sm">
@@ -506,7 +506,7 @@ export default function HowToCalculateSolarPanelsForHomePage() {
                 Panel count means nothing if the array does not fit your unshaded roof planes. In our calculator baseline, each {DEFAULT_PANEL_WATTS} W module occupies roughly 21 square feet, or about 25 square feet when including perimeter fire setbacks.
               </p>
               <p className="text-slate-700 leading-relaxed">
-                For the {avgEx.result.roundedPanelCount}-panel average home example, module area alone is{" "}
+                For the {avgEx.result.roundedPanelCount}-panel, {avgEx.monthlyKwh.toLocaleString()} kWh/month home example, module area alone is{" "}
                 <strong>{avgEx.result.estimatedRoofAreaModulesSqFt.toLocaleString()} sq ft</strong>, and total setback allowance is{" "}
                 <strong>{avgEx.result.estimatedRoofAreaTotalSqFt.toLocaleString()} sq ft</strong>.
               </p>

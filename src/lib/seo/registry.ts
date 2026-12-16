@@ -570,11 +570,11 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   {
     slug: "home-standby-generator-sizes",
     path: "/home-standby-generator-sizes",
-    title: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+    title: "Home Standby Generator Sizes: 14 kW to 26 kW",
     shortTitle: "Home Standby Generator Sizes",
-    metaTitle: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+    metaTitle: "Home Standby Generator Sizes: 14 kW to 26 kW",
     metaDescription:
-      "Compare home standby generator sizes (10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled), NG vs LP ratings, load management, and NEC 702.",
+      "Compare home standby generator sizes from 14 kW to 26 kW air-cooled models, natural gas vs. LP ratings, load management, and NEC 702.",
     cluster: "generators",
     parentCalculatorPath: "/generator-size-calculator",
     scenarioLink: "/generator-size-calculator",

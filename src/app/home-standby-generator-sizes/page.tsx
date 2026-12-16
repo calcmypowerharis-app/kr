@@ -24,17 +24,17 @@ import {
 } from "@/lib/calculators/generator-size";
 
 const PAGE_URL = "https://calcmypower.com/home-standby-generator-sizes";
-const PAGE_TITLE = "Home Standby Generator Sizes: 10 kW to 26 kW+";
+const PAGE_TITLE = "Home Standby Generator Sizes: 14 kW to 26 kW";
 const PAGE_DESCRIPTION =
-  "Compare home standby generator sizes (10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled), NG vs LP ratings, load management, and NEC 702.";
+  "Compare home standby generator sizes from 14 kW to 26 kW air-cooled models, natural gas vs. LP ratings, load management, and NEC 702.";
 const HERO_IMAGE = "/images/articles/home-standby-generator-sizes-cad.svg";
 const HERO_ALT =
   "CAD technical diagram comparing residential backup load tiers from 1,700 W essentials to 22,000 W load-managed whole-house standby and liquid-cooled systems.";
 
 export const metadata: Metadata = {
-  title: "Home Standby Generator Sizes: 10 kW to 26 kW+",
+  title: "Home Standby Generator Sizes: 14 kW to 26 kW",
   description:
-    "Compare home standby generator sizes (10 kW to 26 kW air-cooled and 30 kW+ liquid-cooled), NG vs LP ratings, load management, and NEC 702.",
+    "Compare home standby generator sizes from 14 kW to 26 kW air-cooled models, natural gas vs. LP ratings, load management, and NEC 702.",
   alternates: {
     canonical: "https://calcmypower.com/home-standby-generator-sizes",
   },
