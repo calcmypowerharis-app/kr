@@ -411,6 +411,14 @@ export default function HomeStandbyGeneratorSizesPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-slate-700 leading-relaxed">
+                Notice how moving from essential circuits with a well pump to a managed 3-ton central air conditioner raises planning capacity from{" "}
+                <strong>{Math.round(essentialsPumpRow.planningWatts).toLocaleString()} W</strong> to{" "}
+                <strong>{Math.round(centralAcRow.planningWatts).toLocaleString()} W</strong>. That jump reflects motor locked-rotor surge plus continuous compressor load.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                If your goal is keeping refrigerators, lights, Wi-Fi, and a sump or well pump running without backing up central cooling, the smaller air-cooled tier saves fuel and gas-meter upgrade costs. Whole-house tiers become necessary once central HVAC or electric heat is included.
+              </p>
             </section>
 
             <section id="brand-ratings" className="space-y-4 scroll-mt-24">
@@ -460,6 +468,12 @@ export default function HomeStandbyGeneratorSizesPage() {
               <p className="text-sm text-slate-600 leading-relaxed">
                 When sizing for a natural gas hookup, always compare your NEC 220 load against the <strong>Natural Gas column</strong> rather than the headline LP badge number.
               </p>
+              <p className="text-slate-700 leading-relaxed">
+                For example, {STANDBY_BRAND_SPECS[2].brand}&apos;s {STANDBY_BRAND_SPECS[2].model} carries a {STANDBY_BRAND_SPECS[2].lpKw.toFixed(1)} kW LP nameplate rating ({STANDBY_BRAND_SPECS[2].lpAmps} A at 240V) and drops to {STANDBY_BRAND_SPECS[2].ngKw.toFixed(1)} kW on natural gas ({STANDBY_BRAND_SPECS[2].ngAmps} A at 240V).
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                That difference matters when a home sits near the top of an air-cooled tier. Checking the natural gas column prevents ordering a unit whose LP rating looks sufficient on paper while its natural gas output falls short during summer air conditioning startups.
+              </p>
             </section>
 
             <section id="load-management" className="space-y-4 scroll-mt-24">
@@ -471,6 +485,12 @@ export default function HomeStandbyGeneratorSizesPage() {
               </p>
               <p className="text-slate-700 leading-relaxed">
                 A 200-amp main service panel sets the upper ampacity of the automatic transfer switch (200 A), not the required generator wattage. Most 200-amp homes run far fewer amps continuously than the breaker rating.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                In a managed whole-house layout, load-shedding relays monitor generator frequency and temporarily pause high-draw resistive appliances such as electric water heaters, dryers, or EV chargers whenever a central air conditioner compressor starts.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
+                Once the compressor settles at its steady running wattage, the load controller restores power to the shed circuits sequentially. This keeps peak starting demand within an air-cooled natural gas generator&apos;s continuous rating without requiring manual breaker toggling.
               </p>
               <div className="p-5 rounded-lg bg-white border border-slate-200 space-y-2 text-sm text-slate-700">
                 <h3 className="font-bold text-slate-900">
@@ -508,6 +528,9 @@ export default function HomeStandbyGeneratorSizesPage() {
                 Placement must follow NFPA 37 and the manufacturer&apos;s installation manual for distances from building walls, operable windows, doors, and fresh-air intakes so exhaust cannot enter living spaces.
               </p>
               <p className="text-slate-700 leading-relaxed">
+                Check your local municipal noise ordinance, property-line setbacks, and concrete or composite pad specifications before pouring a base. Keep airflow clearances unobstructed around the intake and exhaust louvers so the enclosure does not recirculate hot exhaust air during multi-day summer outages.
+              </p>
+              <p className="text-slate-700 leading-relaxed">
                 Fuel supply pressure and volume are equally critical. Kohler&apos;s 26RCA sheet (G4-315) specifies{" "}
                 <strong>3.5 to 11 inches water column</strong> for natural gas and{" "}
                 <strong>7 to 11 inches water column</strong> for LP, while Champion&apos;s 18 kW fleX sheet (201249) lists{" "}
@@ -522,6 +545,14 @@ export default function HomeStandbyGeneratorSizesPage() {
                 If your outage plan focuses on essential circuits rather than whole-home automation, compare permanent standby units against portable options in our{" "}
                 <Link href="/generator-fuel-consumption-calculator" className="text-blue-700 font-medium hover:underline">
                   Generator Fuel Consumption Calculator
+                </Link>{" "}
+                or estimate total runtime current with our{" "}
+                <Link href="/amps-to-watts-calculator" className="text-blue-700 font-medium hover:underline">
+                  Amps to Watts Calculator
+                </Link>{" "}
+                and{" "}
+                <Link href="/watts-to-amps-calculator" className="text-blue-700 font-medium hover:underline">
+                  Watts to Amps Calculator
                 </Link>.
               </p>
             </section>
@@ -583,7 +614,7 @@ export default function HomeStandbyGeneratorSizesPage() {
               <ul className="list-disc pl-5 space-y-1">
                 <li>National Electrical Code (NFPA 70), Article 702 (Optional Standby Systems) and Article 220 (Branch-Circuit, Feeder, and Service Load Calculations).</li>
                 <li>NFPA 37, Standard for the Installation and Use of Stationary Combustion Engines and Gas Turbines.</li>
-                <li>Published manufacturer specification sheets from Generac (G0072900), Kohler/Rehlko (G4-270, G4-272, G4-315), and Champion Power Equipment (201249 Fact Sheet), verified 2026-12-15.</li>
+                <li>Published manufacturer specification sheets from Generac (G0072900), Kohler/Rehlko (G4-270, G4-272, G4-315), and Champion Power Equipment (201249 Fact Sheet), reviewed 2026-12-15.</li>
               </ul>
               <p>
                 Disclaimer: CalcMyPower is not affiliated with any generator manufacturer. This guide is for preliminary educational planning only. Always have a licensed electrician perform an NEC 220 load calculation and verify gas-line sizing, permits, and NFPA 37 clearances before purchasing or installing standby equipment.
