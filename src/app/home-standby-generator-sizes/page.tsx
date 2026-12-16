@@ -508,6 +508,9 @@ export default function HomeStandbyGeneratorSizesPage() {
                   <strong>{unshedCalc.peakStartingDemand.toLocaleString()} W</strong>, and planning capacity to{" "}
                   <strong>{Math.round(unshedCalc.planningCapacityWatts).toLocaleString()} W</strong>, exceeding every air-cooled natural gas model in our table.
                 </p>
+                <p className="leading-relaxed">
+                  Comparing those two totals shows why NEC 702 energy management is standard practice on 200-amp homes. Shedding a single resistive heater often avoids stepping up to a larger liquid-cooled unit and a higher-capacity gas meter.
+                </p>
               </div>
             </section>
 
